@@ -64,6 +64,9 @@ function withNews(p: ReportsPayload): ReportsPayload {
 
 export async function GET() {
   await connection(); // never prerender: this route reads live upstreams
+  if (process.env.ENABLE_PAID_REPORTS !== "true") {
+    return Response.json(withNews(snapshotPayload("Live X reports are paused.")));
+  }
   if (!hasKeys()) return Response.json(withNews(snapshotPayload()));
 
   if (cache) {

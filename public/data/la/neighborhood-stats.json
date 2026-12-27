@@ -1,0 +1,2594 @@
+{
+ "Adams-Normandie": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30246,
+   34.0291
+  ],
+  "bbox": [
+   -118.30896,
+   34.02551,
+   -118.29591,
+   34.03275
+  ],
+  "coastal": false
+ },
+ "Alsace": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.36233,
+   34.02955
+  ],
+  "bbox": [
+   -118.37703,
+   34.02549,
+   -118.35006,
+   34.03419
+  ],
+  "coastal": false
+ },
+ "Altadena": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.1357,
+   34.19352
+  ],
+  "bbox": [
+   -118.17898,
+   34.16756,
+   -118.09501,
+   34.22024
+  ],
+  "coastal": false
+ },
+ "Angelino Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.252,
+   34.06831
+  ],
+  "bbox": [
+   -118.25624,
+   34.06252,
+   -118.24751,
+   34.0742
+  ],
+  "coastal": false
+ },
+ "Arleta": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.43177,
+   34.24149
+  ],
+  "bbox": [
+   -118.45055,
+   34.22356,
+   -118.40976,
+   34.26484
+  ],
+  "coastal": false
+ },
+ "Atwater Village": {
+  "sfpucPct": 0,
+  "femaHighPct": 9.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.25834,
+   34.11947
+  ],
+  "bbox": [
+   -118.27835,
+   34.08268,
+   -118.22572,
+   34.15322
+  ],
+  "coastal": false
+ },
+ "Baldwin Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3561,
+   34.01483
+  ],
+  "bbox": [
+   -118.38139,
+   33.9971,
+   -118.3349,
+   34.02682
+  ],
+  "coastal": false
+ },
+ "Bel Air": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.46034,
+   34.09872
+  ],
+  "bbox": [
+   -118.48286,
+   34.07286,
+   -118.42279,
+   34.13109
+  ],
+  "coastal": false
+ },
+ "Beverly Crest": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.42445,
+   34.113
+  ],
+  "bbox": [
+   -118.45962,
+   34.08362,
+   -118.37284,
+   34.13289
+  ],
+  "coastal": false
+ },
+ "Beverly Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.40213,
+   34.0786
+  ],
+  "bbox": [
+   -118.42705,
+   34.05275,
+   -118.37204,
+   34.11243
+  ],
+  "coastal": false
+ },
+ "Beverlywood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.39453,
+   34.04476
+  ],
+  "bbox": [
+   -118.40321,
+   34.02901,
+   -118.38608,
+   34.0571
+  ],
+  "coastal": false
+ },
+ "Bixby Knolls (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.18662,
+   33.83279
+  ],
+  "bbox": [
+   -118.21681,
+   33.81862,
+   -118.16431,
+   33.85179
+  ],
+  "coastal": false
+ },
+ "Boyle Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.20534,
+   34.03818
+  ],
+  "bbox": [
+   -118.22275,
+   34.01263,
+   -118.1914,
+   34.06559
+  ],
+  "coastal": false
+ },
+ "Brentwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.48593,
+   34.08525
+  ],
+  "bbox": [
+   -118.5135,
+   34.04128,
+   -118.45661,
+   34.13122
+  ],
+  "coastal": false
+ },
+ "Brookside": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.33645,
+   34.05889
+  ],
+  "bbox": [
+   -118.34065,
+   34.05691,
+   -118.33212,
+   34.06098
+  ],
+  "coastal": false
+ },
+ "Burbank": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.32349,
+   34.18791
+  ],
+  "bbox": [
+   -118.37032,
+   34.14264,
+   -118.27995,
+   34.22165
+  ],
+  "coastal": false
+ },
+ "Cadillac-Corning": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3818,
+   34.04249
+  ],
+  "bbox": [
+   -118.38763,
+   34.03825,
+   -118.37641,
+   34.04678
+  ],
+  "coastal": false
+ },
+ "Canoga Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.6008,
+   34.20804
+  ],
+  "bbox": [
+   -118.61979,
+   34.18284,
+   -118.58702,
+   34.23547
+  ],
+  "coastal": false
+ },
+ "Carthay": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.37282,
+   34.07123
+  ],
+  "bbox": [
+   -118.39073,
+   34.06297,
+   -118.36139,
+   34.07672
+  ],
+  "coastal": false
+ },
+ "Central": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.25813,
+   34.0164
+  ],
+  "bbox": [
+   -118.27403,
+   34.00665,
+   -118.23966,
+   34.02771
+  ],
+  "coastal": false
+ },
+ "Central (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.17906,
+   33.78927
+  ],
+  "bbox": [
+   -118.20562,
+   33.78259,
+   -118.15024,
+   33.80444
+  ],
+  "coastal": false
+ },
+ "Century City": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.41941,
+   34.05272
+  ],
+  "bbox": [
+   -118.43295,
+   34.04194,
+   -118.40603,
+   34.06433
+  ],
+  "coastal": false
+ },
+ "Century Palms/Cove": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.26792,
+   33.9327
+  ],
+  "bbox": [
+   -118.28481,
+   33.92257,
+   -118.25354,
+   33.94195
+  ],
+  "coastal": false
+ },
+ "Chatsworth": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.59612,
+   34.25662
+  ],
+  "bbox": [
+   -118.63349,
+   34.23405,
+   -118.55616,
+   34.27789
+  ],
+  "coastal": false
+ },
+ "Cheviot Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.40879,
+   34.04131
+  ],
+  "bbox": [
+   -118.42467,
+   34.02955,
+   -118.39739,
+   34.05711
+  ],
+  "coastal": false
+ },
+ "Chinatown": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.24099,
+   34.06146
+  ],
+  "bbox": [
+   -118.24883,
+   34.05411,
+   -118.23411,
+   34.0675
+  ],
+  "coastal": false
+ },
+ "Cloverdale/Cochran": {
+  "sfpucPct": 0,
+  "femaHighPct": 12.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35602,
+   34.03895
+  ],
+  "bbox": [
+   -118.37078,
+   34.03245,
+   -118.34412,
+   34.04623
+  ],
+  "coastal": false
+ },
+ "Country Club Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 19.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.32555,
+   34.05432
+  ],
+  "bbox": [
+   -118.33698,
+   34.04717,
+   -118.31504,
+   34.06199
+  ],
+  "coastal": false
+ },
+ "Crenshaw District": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.33584,
+   34.023
+  ],
+  "bbox": [
+   -118.34605,
+   34.01088,
+   -118.32709,
+   34.03259
+  ],
+  "coastal": false
+ },
+ "Crestview": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.37872,
+   34.04961
+  ],
+  "bbox": [
+   -118.391,
+   34.0431,
+   -118.36665,
+   34.05711
+  ],
+  "coastal": false
+ },
+ "Culver City": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.39679,
+   34.00582
+  ],
+  "bbox": [
+   -118.4484,
+   33.97687,
+   -118.3696,
+   34.03507
+  ],
+  "coastal": false
+ },
+ "Del Rey": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.42433,
+   33.98976
+  ],
+  "bbox": [
+   -118.44704,
+   33.97502,
+   -118.3998,
+   34.00367
+  ],
+  "coastal": false
+ },
+ "Downtown": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.25782,
+   34.04474
+  ],
+  "bbox": [
+   -118.27451,
+   34.02648,
+   -118.2379,
+   34.06252
+  ],
+  "coastal": false
+ },
+ "Downtown (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.19318,
+   33.77208
+  ],
+  "bbox": [
+   -118.20625,
+   33.75661,
+   -118.17959,
+   33.78265
+  ],
+  "coastal": false
+ },
+ "Eagle Rock": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.20527,
+   34.13519
+  ],
+  "bbox": [
+   -118.2294,
+   34.11732,
+   -118.18044,
+   34.15164
+  ],
+  "coastal": false
+ },
+ "East Hollywood": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29259,
+   34.09219
+  ],
+  "bbox": [
+   -118.30055,
+   34.08357,
+   -118.28038,
+   34.10179
+  ],
+  "coastal": false
+ },
+ "Eastside (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.1208,
+   33.80927
+  ],
+  "bbox": [
+   -118.18063,
+   33.77414,
+   -118.06328,
+   33.84694
+  ],
+  "coastal": false
+ },
+ "Echo Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.25503,
+   34.08214
+  ],
+  "bbox": [
+   -118.26176,
+   34.06785,
+   -118.2462,
+   34.09566
+  ],
+  "coastal": false
+ },
+ "El Segundo": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.40214,
+   33.91689
+  ],
+  "bbox": [
+   -118.42996,
+   33.90166,
+   -118.37446,
+   33.93129
+  ],
+  "coastal": true
+ },
+ "El Sereno": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.17754,
+   34.08115
+  ],
+  "bbox": [
+   -118.19676,
+   34.06176,
+   -118.15537,
+   34.10193
+  ],
+  "coastal": false
+ },
+ "Elysian Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.24036,
+   34.07828
+  ],
+  "bbox": [
+   -118.25198,
+   34.06368,
+   -118.22481,
+   34.09565
+  ],
+  "coastal": false
+ },
+ "Elysian Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.23764,
+   34.09267
+  ],
+  "bbox": [
+   -118.25482,
+   34.08116,
+   -118.21905,
+   34.10841
+  ],
+  "coastal": false
+ },
+ "Encino": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.50169,
+   34.15598
+  ],
+  "bbox": [
+   -118.5453,
+   34.12283,
+   -118.46753,
+   34.18665
+  ],
+  "coastal": false
+ },
+ "Exposition": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.34979,
+   34.02668
+  ],
+  "bbox": [
+   -118.35563,
+   34.0215,
+   -118.34341,
+   34.03255
+  ],
+  "coastal": false
+ },
+ "Exposition Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29803,
+   34.01867
+  ],
+  "bbox": [
+   -118.31825,
+   34.01084,
+   -118.26942,
+   34.03087
+  ],
+  "coastal": false
+ },
+ "Faircrest Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.37174,
+   34.03871
+  ],
+  "bbox": [
+   -118.37873,
+   34.03167,
+   -118.3633,
+   34.04454
+  ],
+  "coastal": false
+ },
+ "Figueroa Park Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.28677,
+   33.93259
+  ],
+  "bbox": [
+   -118.29169,
+   33.92369,
+   -118.28004,
+   33.94236
+  ],
+  "coastal": false
+ },
+ "Florence-Firestone": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.26741,
+   33.97488
+  ],
+  "bbox": [
+   -118.28073,
+   33.96009,
+   -118.25628,
+   33.98949
+  ],
+  "coastal": false
+ },
+ "Glassell Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.23152,
+   34.11825
+  ],
+  "bbox": [
+   -118.25417,
+   34.10221,
+   -118.20691,
+   34.13561
+  ],
+  "coastal": false
+ },
+ "Glendale": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.2468,
+   34.18192
+  ],
+  "bbox": [
+   -118.30781,
+   34.11877,
+   -118.18159,
+   34.26723
+  ],
+  "coastal": false
+ },
+ "Gramercy Place": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3095,
+   33.95132
+  ],
+  "bbox": [
+   -118.31776,
+   33.93821,
+   -118.30027,
+   33.96002
+  ],
+  "coastal": false
+ },
+ "Granada Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.50414,
+   34.29106
+  ],
+  "bbox": [
+   -118.54712,
+   34.25727,
+   -118.4674,
+   34.3339
+  ],
+  "coastal": false
+ },
+ "Green Meadows": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.26315,
+   33.95071
+  ],
+  "bbox": [
+   -118.27169,
+   33.94188,
+   -118.25355,
+   33.96018
+  ],
+  "coastal": false
+ },
+ "Hancock Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.32897,
+   34.06969
+  ],
+  "bbox": [
+   -118.34467,
+   34.0604,
+   -118.30913,
+   34.08032
+  ],
+  "coastal": false
+ },
+ "Harbor City": {
+  "sfpucPct": 0,
+  "femaHighPct": 5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29639,
+   33.78199
+  ],
+  "bbox": [
+   -118.31169,
+   33.75378,
+   -118.2797,
+   33.81704
+  ],
+  "coastal": false
+ },
+ "Harbor Gateway": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29466,
+   33.86649
+  ],
+  "bbox": [
+   -118.30926,
+   33.81315,
+   -118.28121,
+   33.92372
+  ],
+  "coastal": false
+ },
+ "Harbor Industrial (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 23.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.2158,
+   33.76158
+  ],
+  "bbox": [
+   -118.24898,
+   33.73281,
+   -118.18526,
+   33.79034
+  ],
+  "coastal": false
+ },
+ "Harbor Pines": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30463,
+   33.78263
+  ],
+  "bbox": [
+   -118.30976,
+   33.77921,
+   -118.2975,
+   33.78686
+  ],
+  "coastal": false
+ },
+ "Harvard Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30472,
+   34.04351
+  ],
+  "bbox": [
+   -118.31773,
+   34.03992,
+   -118.29157,
+   34.04726
+  ],
+  "coastal": false
+ },
+ "Harvard Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29794,
+   33.98182
+  ],
+  "bbox": [
+   -118.31775,
+   33.97459,
+   -118.2783,
+   33.98917
+  ],
+  "coastal": false
+ },
+ "Hermosa Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.39665,
+   33.86524
+  ],
+  "bbox": [
+   -118.40962,
+   33.85177,
+   -118.38473,
+   33.87781
+  ],
+  "coastal": true
+ },
+ "Highland Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.18715,
+   34.11212
+  ],
+  "bbox": [
+   -118.208,
+   34.09106,
+   -118.16579,
+   34.12967
+  ],
+  "coastal": false
+ },
+ "Historic Filipinotown": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.27108,
+   34.07024
+  ],
+  "bbox": [
+   -118.28438,
+   34.06178,
+   -118.25944,
+   34.0765
+  ],
+  "coastal": false
+ },
+ "Hollywood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35395,
+   34.10028
+  ],
+  "bbox": [
+   -118.39653,
+   34.09073,
+   -118.30708,
+   34.11482
+  ],
+  "coastal": false
+ },
+ "Hollywood Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.34638,
+   34.12052
+  ],
+  "bbox": [
+   -118.37579,
+   34.10128,
+   -118.31603,
+   34.14784
+  ],
+  "coastal": false
+ },
+ "Hyde Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.32805,
+   33.98308
+  ],
+  "bbox": [
+   -118.34396,
+   33.96725,
+   -118.31713,
+   33.99634
+  ],
+  "coastal": false
+ },
+ "Jefferson Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.32274,
+   34.02433
+  ],
+  "bbox": [
+   -118.32835,
+   34.01828,
+   -118.31767,
+   34.02966
+  ],
+  "coastal": false
+ },
+ "Koreatown": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30435,
+   34.05462
+  ],
+  "bbox": [
+   -118.31948,
+   34.04718,
+   -118.29161,
+   34.0618
+  ],
+  "coastal": false
+ },
+ "Lafayette Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.33489,
+   34.0434
+  ],
+  "bbox": [
+   -118.34115,
+   34.03984,
+   -118.32843,
+   34.04719
+  ],
+  "coastal": false
+ },
+ "Lake Balboa": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.49824,
+   34.19897
+  ],
+  "bbox": [
+   -118.51861,
+   34.18662,
+   -118.47339,
+   34.22121
+  ],
+  "coastal": false
+ },
+ "Lakeview Terrace": {
+  "sfpucPct": 0,
+  "femaHighPct": 31.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.37407,
+   34.27469
+  ],
+  "bbox": [
+   -118.40816,
+   34.25434,
+   -118.31504,
+   34.2988
+  ],
+  "coastal": false
+ },
+ "Leimert Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3245,
+   34.00599
+  ],
+  "bbox": [
+   -118.3357,
+   33.99496,
+   -118.3171,
+   34.01968
+  ],
+  "coastal": false
+ },
+ "Lincoln Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.20537,
+   34.08117
+  ],
+  "bbox": [
+   -118.22725,
+   34.06025,
+   -118.18957,
+   34.10397
+  ],
+  "coastal": false
+ },
+ "Little Armenia": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30491,
+   34.09436
+  ],
+  "bbox": [
+   -118.30925,
+   34.09077,
+   -118.30049,
+   34.09813
+  ],
+  "coastal": false
+ },
+ "Little Bangladesh": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30045,
+   34.06529
+  ],
+  "bbox": [
+   -118.30913,
+   34.0617,
+   -118.29165,
+   34.06906
+  ],
+  "coastal": false
+ },
+ "Little Tokyo": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.2416,
+   34.04703
+  ],
+  "bbox": [
+   -118.24758,
+   34.04169,
+   -118.23805,
+   34.05246
+  ],
+  "coastal": false
+ },
+ "Longwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3436,
+   34.03604
+  ],
+  "bbox": [
+   -118.35092,
+   34.03252,
+   -118.33739,
+   34.03997
+  ],
+  "coastal": false
+ },
+ "Los Feliz": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29971,
+   34.13175
+  ],
+  "bbox": [
+   -118.33708,
+   34.10176,
+   -118.26332,
+   34.16145
+  ],
+  "coastal": false
+ },
+ "Malibu": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.78438,
+   34.03681
+  ],
+  "bbox": [
+   -118.92372,
+   34.0002,
+   -118.58444,
+   34.06721
+  ],
+  "coastal": true
+ },
+ "Manchester Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.31126,
+   33.96735
+  ],
+  "bbox": [
+   -118.31776,
+   33.95998,
+   -118.30463,
+   33.97459
+  ],
+  "coastal": false
+ },
+ "Mandeville Canyon": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.50864,
+   34.09179
+  ],
+  "bbox": [
+   -118.52147,
+   34.04623,
+   -118.49301,
+   34.12904
+  ],
+  "coastal": false
+ },
+ "Manhattan Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.39733,
+   33.88946
+  ],
+  "bbox": [
+   -118.42331,
+   33.87282,
+   -118.37867,
+   33.9062
+  ],
+  "coastal": true
+ },
+ "Mar Vista": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.43697,
+   34.01324
+  ],
+  "bbox": [
+   -118.45625,
+   33.9936,
+   -118.41736,
+   34.03559
+  ],
+  "coastal": false
+ },
+ "Marina del Rey": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.44769,
+   33.97657
+  ],
+  "bbox": [
+   -118.4633,
+   33.96424,
+   -118.43228,
+   33.98636
+  ],
+  "coastal": true
+ },
+ "Marina Peninsula": {
+  "sfpucPct": 0,
+  "femaHighPct": 43,
+  "femaModPct": 0,
+  "centroid": [
+   -118.46039,
+   33.97245
+  ],
+  "bbox": [
+   -118.46829,
+   33.96358,
+   -118.45308,
+   33.98105
+  ],
+  "coastal": true
+ },
+ "Melrose": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.33461,
+   34.08277
+  ],
+  "bbox": [
+   -118.37884,
+   34.06889,
+   -118.2917,
+   34.09439
+  ],
+  "coastal": false
+ },
+ "Mid-city": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35392,
+   34.04954
+  ],
+  "bbox": [
+   -118.3692,
+   34.04278,
+   -118.33333,
+   34.05819
+  ],
+  "coastal": false
+ },
+ "Midshore (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.16732,
+   33.77211
+  ],
+  "bbox": [
+   -118.18387,
+   33.73996,
+   -118.15242,
+   33.78261
+  ],
+  "coastal": false
+ },
+ "Miracle Mile": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35356,
+   34.05942
+  ],
+  "bbox": [
+   -118.37619,
+   34.05145,
+   -118.33374,
+   34.06918
+  ],
+  "coastal": false
+ },
+ "Mission Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.45758,
+   34.26692
+  ],
+  "bbox": [
+   -118.4722,
+   34.24996,
+   -118.43349,
+   34.29163
+  ],
+  "coastal": false
+ },
+ "Mt. Washington": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.21637,
+   34.09955
+  ],
+  "bbox": [
+   -118.23708,
+   34.07926,
+   -118.20057,
+   34.11496
+  ],
+  "coastal": false
+ },
+ "North Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.4782,
+   34.23877
+  ],
+  "bbox": [
+   -118.50242,
+   34.22065,
+   -118.45189,
+   34.25752
+  ],
+  "coastal": false
+ },
+ "North Hollywood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.39076,
+   34.19005
+  ],
+  "bbox": [
+   -118.4272,
+   34.13769,
+   -118.35631,
+   34.22708
+  ],
+  "coastal": false
+ },
+ "North Long Beach (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.18051,
+   33.8653
+  ],
+  "bbox": [
+   -118.20889,
+   33.83867,
+   -118.14661,
+   33.88555
+  ],
+  "coastal": false
+ },
+ "Northridge": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.52864,
+   34.23738
+  ],
+  "bbox": [
+   -118.56468,
+   34.20841,
+   -118.49153,
+   34.25764
+  ],
+  "coastal": false
+ },
+ "Pacific Palisades": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.53147,
+   34.04625
+  ],
+  "bbox": [
+   -118.57018,
+   34.02491,
+   -118.49246,
+   34.06581
+  ],
+  "coastal": true
+ },
+ "Pacoima": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.41678,
+   34.26575
+  ],
+  "bbox": [
+   -118.44328,
+   34.23885,
+   -118.39055,
+   34.29394
+  ],
+  "coastal": false
+ },
+ "Palisades Highlands": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.54876,
+   34.08999
+  ],
+  "bbox": [
+   -118.59922,
+   34.04694,
+   -118.50478,
+   34.13165
+  ],
+  "coastal": false
+ },
+ "Palms": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.41281,
+   34.02375
+  ],
+  "bbox": [
+   -118.43144,
+   34.01138,
+   -118.38777,
+   34.03169
+  ],
+  "coastal": false
+ },
+ "Panorama City": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.44458,
+   34.22429
+  ],
+  "bbox": [
+   -118.46774,
+   34.20735,
+   -118.42034,
+   34.25062
+  ],
+  "coastal": false
+ },
+ "Park La Brea": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35561,
+   34.06968
+  ],
+  "bbox": [
+   -118.36144,
+   34.06489,
+   -118.34723,
+   34.07614
+  ],
+  "coastal": false
+ },
+ "Pasadena": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.13896,
+   34.15981
+  ],
+  "bbox": [
+   -118.19824,
+   34.11727,
+   -118.06563,
+   34.25155
+  ],
+  "coastal": false
+ },
+ "Pico-Union": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.28052,
+   34.04577
+  ],
+  "bbox": [
+   -118.29163,
+   34.03534,
+   -118.26564,
+   34.05585
+  ],
+  "coastal": false
+ },
+ "Playa Del Rey": {
+  "sfpucPct": 0,
+  "femaHighPct": 19.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.44636,
+   33.96099
+  ],
+  "bbox": [
+   -118.4574,
+   33.95105,
+   -118.43308,
+   33.97428
+  ],
+  "coastal": true
+ },
+ "Playa Vista": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.41449,
+   33.97951
+  ],
+  "bbox": [
+   -118.43227,
+   33.96588,
+   -118.3949,
+   33.99204
+  ],
+  "coastal": false
+ },
+ "Porter Ranch": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.55699,
+   34.27967
+  ],
+  "bbox": [
+   -118.59622,
+   34.25001,
+   -118.52632,
+   34.30348
+  ],
+  "coastal": false
+ },
+ "Rancho Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 19.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.42908,
+   34.03641
+  ],
+  "bbox": [
+   -118.43977,
+   34.02687,
+   -118.41694,
+   34.04602
+  ],
+  "coastal": false
+ },
+ "Redondo Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.37664,
+   33.85741
+  ],
+  "bbox": [
+   -118.40185,
+   33.81464,
+   -118.3525,
+   33.89463
+  ],
+  "coastal": true
+ },
+ "Regent Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.38321,
+   34.03282
+  ],
+  "bbox": [
+   -118.39048,
+   34.02891,
+   -118.37755,
+   34.03689
+  ],
+  "coastal": false
+ },
+ "Reseda": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.53854,
+   34.19895
+  ],
+  "bbox": [
+   -118.56229,
+   34.18014,
+   -118.51582,
+   34.22099
+  ],
+  "coastal": false
+ },
+ "Reseda Ranch": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.55262,
+   34.21499
+  ],
+  "bbox": [
+   -118.56231,
+   34.20837,
+   -118.54393,
+   34.22058
+  ],
+  "coastal": false
+ },
+ "Reynier Village": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.38711,
+   34.03635
+  ],
+  "bbox": [
+   -118.39465,
+   34.03101,
+   -118.37722,
+   34.04111
+  ],
+  "coastal": false
+ },
+ "San Pedro": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.28473,
+   33.73674
+  ],
+  "bbox": [
+   -118.33302,
+   33.70459,
+   -118.23708,
+   33.77099
+  ],
+  "coastal": true
+ },
+ "Santa Monica": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.48185,
+   34.02302
+  ],
+  "bbox": [
+   -118.51775,
+   33.9951,
+   -118.44353,
+   34.05062
+  ],
+  "coastal": true
+ },
+ "Shadow Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35966,
+   34.25444
+  ],
+  "bbox": [
+   -118.38396,
+   34.23452,
+   -118.33001,
+   34.26794
+  ],
+  "coastal": false
+ },
+ "Sherman Oaks": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.43904,
+   34.15238
+  ],
+  "bbox": [
+   -118.47534,
+   34.12638,
+   -118.39611,
+   34.18061
+  ],
+  "coastal": false
+ },
+ "Silverlake": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.2,
+  "femaModPct": 0,
+  "centroid": [
+   -118.27024,
+   34.09571
+  ],
+  "bbox": [
+   -118.29178,
+   34.07633,
+   -118.24346,
+   34.11213
+  ],
+  "coastal": false
+ },
+ "South Carthay": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.37498,
+   34.05696
+  ],
+  "bbox": [
+   -118.38372,
+   34.05151,
+   -118.36383,
+   34.06296
+  ],
+  "coastal": false
+ },
+ "South Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.27439,
+   33.9997
+  ],
+  "bbox": [
+   -118.28274,
+   33.98915,
+   -118.2652,
+   34.01116
+  ],
+  "coastal": false
+ },
+ "Southeast (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 21,
+  "femaModPct": 0,
+  "centroid": [
+   -118.12578,
+   33.76567
+  ],
+  "bbox": [
+   -118.15691,
+   33.73639,
+   -118.09199,
+   33.7826
+  ],
+  "coastal": true
+ },
+ "St Elmo Village": {
+  "sfpucPct": 0,
+  "femaHighPct": 25.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.34231,
+   34.04279
+  ],
+  "bbox": [
+   -118.3464,
+   34.03982,
+   -118.33816,
+   34.04679
+  ],
+  "coastal": false
+ },
+ "Studio City": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.38925,
+   34.13744
+  ],
+  "bbox": [
+   -118.41427,
+   34.11907,
+   -118.36169,
+   34.15436
+  ],
+  "coastal": false
+ },
+ "Sun Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3555,
+   34.22748
+  ],
+  "bbox": [
+   -118.42317,
+   34.19621,
+   -118.26681,
+   34.25721
+  ],
+  "coastal": false
+ },
+ "Sunland": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.32929,
+   34.25507
+  ],
+  "bbox": [
+   -118.37303,
+   34.23387,
+   -118.29698,
+   34.28202
+  ],
+  "coastal": false
+ },
+ "Sycamore Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.34368,
+   34.05803
+  ],
+  "bbox": [
+   -118.34591,
+   34.05437,
+   -118.34128,
+   34.06053
+  ],
+  "coastal": false
+ },
+ "Sylmar": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.4472,
+   34.31313
+  ],
+  "bbox": [
+   -118.50836,
+   34.27935,
+   -118.39628,
+   34.33731
+  ],
+  "coastal": false
+ },
+ "Tarzana": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.54915,
+   34.15698
+  ],
+  "bbox": [
+   -118.56891,
+   34.12583,
+   -118.51854,
+   34.18407
+  ],
+  "coastal": false
+ },
+ "Temple-Beaudry": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.26778,
+   34.06985
+  ],
+  "bbox": [
+   -118.28442,
+   34.05609,
+   -118.24883,
+   34.08753
+  ],
+  "coastal": false
+ },
+ "Thai Town": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30449,
+   34.10196
+  ],
+  "bbox": [
+   -118.30929,
+   34.09811,
+   -118.30053,
+   34.10539
+  ],
+  "coastal": false
+ },
+ "Toluca Lake": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35766,
+   34.15052
+  ],
+  "bbox": [
+   -118.37024,
+   34.14214,
+   -118.34518,
+   34.15992
+  ],
+  "coastal": false
+ },
+ "Toluca Terrace": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35844,
+   34.1666
+  ],
+  "bbox": [
+   -118.36156,
+   34.16484,
+   -118.35466,
+   34.16878
+  ],
+  "coastal": false
+ },
+ "Toluca Woods": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.35758,
+   34.15962
+  ],
+  "bbox": [
+   -118.36155,
+   34.15584,
+   -118.35156,
+   34.16491
+  ],
+  "coastal": false
+ },
+ "Tujunga": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.2885,
+   34.25115
+  ],
+  "bbox": [
+   -118.32239,
+   34.23124,
+   -118.26525,
+   34.27895
+  ],
+  "coastal": false
+ },
+ "University Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.1684,
+   34.06803
+  ],
+  "bbox": [
+   -118.17607,
+   34.06184,
+   -118.16157,
+   34.07482
+  ],
+  "coastal": false
+ },
+ "University Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.27882,
+   34.02798
+  ],
+  "bbox": [
+   -118.29592,
+   34.01719,
+   -118.26151,
+   34.03806
+  ],
+  "coastal": false
+ },
+ "Valley Glen": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.42656,
+   34.18249
+  ],
+  "bbox": [
+   -118.44,
+   34.1683,
+   -118.41316,
+   34.19394
+  ],
+  "coastal": false
+ },
+ "Valley Village": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3952,
+   34.16353
+  ],
+  "bbox": [
+   -118.41369,
+   34.15219,
+   -118.37639,
+   34.17215
+  ],
+  "coastal": false
+ },
+ "Van Nuys": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.46284,
+   34.20107
+  ],
+  "bbox": [
+   -118.50268,
+   34.17211,
+   -118.42253,
+   34.2216
+  ],
+  "coastal": false
+ },
+ "Venice": {
+  "sfpucPct": 0,
+  "femaHighPct": 18.7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.46215,
+   33.99374
+  ],
+  "bbox": [
+   -118.48401,
+   33.97854,
+   -118.44018,
+   34.00989
+  ],
+  "coastal": true
+ },
+ "Vermont Knolls": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.5,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29486,
+   33.96822
+  ],
+  "bbox": [
+   -118.30466,
+   33.95949,
+   -118.28072,
+   33.97467
+  ],
+  "coastal": false
+ },
+ "Vermont Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29807,
+   33.99938
+  ],
+  "bbox": [
+   -118.30457,
+   33.99507,
+   -118.29152,
+   34.00371
+  ],
+  "coastal": false
+ },
+ "Vermont Vista": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.28212,
+   33.95431
+  ],
+  "bbox": [
+   -118.29166,
+   33.94191,
+   -118.26952,
+   33.96789
+  ],
+  "coastal": false
+ },
+ "Vernon Central": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.25167,
+   34.00046
+  ],
+  "bbox": [
+   -118.27089,
+   33.98923,
+   -118.23795,
+   34.01632
+  ],
+  "coastal": false
+ },
+ "Victoria Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3247,
+   34.044
+  ],
+  "bbox": [
+   -118.33431,
+   34.03987,
+   -118.3176,
+   34.04845
+  ],
+  "coastal": false
+ },
+ "View Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.34821,
+   33.98491
+  ],
+  "bbox": [
+   -118.35863,
+   33.98167,
+   -118.34068,
+   33.98941
+  ],
+  "coastal": false
+ },
+ "Watts": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.24121,
+   33.94043
+  ],
+  "bbox": [
+   -118.25428,
+   33.92892,
+   -118.22744,
+   33.95428
+  ],
+  "coastal": false
+ },
+ "Wellington Square": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.33349,
+   34.03586
+  ],
+  "bbox": [
+   -118.34171,
+   34.03033,
+   -118.32665,
+   34.03989
+  ],
+  "coastal": false
+ },
+ "West Adams": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30797,
+   34.03568
+  ],
+  "bbox": [
+   -118.32999,
+   34.02965,
+   -118.28398,
+   34.04005
+  ],
+  "coastal": false
+ },
+ "West Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 7,
+  "femaModPct": 0,
+  "centroid": [
+   -118.63609,
+   34.21149
+  ],
+  "bbox": [
+   -118.66817,
+   34.18101,
+   -118.60262,
+   34.2427
+  ],
+  "coastal": false
+ },
+ "West Hollywood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.3719,
+   34.08824
+  ],
+  "bbox": [
+   -118.39586,
+   34.0764,
+   -118.34341,
+   34.09799
+  ],
+  "coastal": false
+ },
+ "West Los Angeles": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.4505,
+   34.04075
+  ],
+  "bbox": [
+   -118.47097,
+   34.02797,
+   -118.42818,
+   34.05155
+  ],
+  "coastal": false
+ },
+ "West Vernon": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -118.30029,
+   34.00011
+  ],
+  "bbox": [
+   -118.31714,
+   33.98911,
+   -118.28268,
+   34.01115
+  ],
+  "coastal": false
+ },
+ "Westchester": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -118.40618,
+   33.95234
+  ],
+  "bbox": [
+   -118.44859,
+   33.91633,
+   -118.35847,
+   33.98305
+  ],
+  "coastal": true
+ },
+ "Westlake": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.8,
+  "femaModPct": 0,
+  "centroid": [
+   -118.27229,
+   34.05721
+  ],
+  "bbox": [
+   -118.28435,
+   34.04786,
+   -118.25591,
+   34.06853
+  ],
+  "coastal": false
+ },
+ "Westside (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.21467,
+   33.8075
+  ],
+  "bbox": [
+   -118.22746,
+   33.78986,
+   -118.20517,
+   33.8265
+  ],
+  "coastal": false
+ },
+ "Westwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.43814,
+   34.06593
+  ],
+  "bbox": [
+   -118.46651,
+   34.047,
+   -118.41436,
+   34.08272
+  ],
+  "coastal": false
+ },
+ "Wholesale District": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.23312,
+   34.04153
+  ],
+  "bbox": [
+   -118.26277,
+   34.01481,
+   -118.21395,
+   34.0793
+  ],
+  "coastal": false
+ },
+ "Wilmington": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -118.25332,
+   33.78585
+  ],
+  "bbox": [
+   -118.28656,
+   33.76108,
+   -118.22067,
+   33.82949
+  ],
+  "coastal": true
+ },
+ "Wilshire Center": {
+  "sfpucPct": 0,
+  "femaHighPct": 3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.29535,
+   34.0683
+  ],
+  "bbox": [
+   -118.3142,
+   34.05499,
+   -118.28231,
+   34.07672
+  ],
+  "coastal": false
+ },
+ "Winnetka": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.6,
+  "femaModPct": 0,
+  "centroid": [
+   -118.57595,
+   34.21306
+  ],
+  "bbox": [
+   -118.5943,
+   34.1857,
+   -118.56224,
+   34.24119
+  ],
+  "coastal": false
+ },
+ "Woodland Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -118.60452,
+   34.16633
+  ],
+  "bbox": [
+   -118.66817,
+   34.13038,
+   -118.5622,
+   34.19151
+  ],
+  "coastal": false
+ },
+ "Wrigley (Long Beach)": {
+  "sfpucPct": 0,
+  "femaHighPct": 3,
+  "femaModPct": 0,
+  "centroid": [
+   -118.19592,
+   33.80534
+  ],
+  "bbox": [
+   -118.20562,
+   33.78985,
+   -118.18429,
+   33.81892
+  ],
+  "coastal": false
+ }
+}

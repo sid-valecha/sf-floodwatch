@@ -1,0 +1,80 @@
+{
+  "city": "la",
+  "checked": "2026-12-27",
+  "report": {
+    "phone": "311",
+    "phoneDirect": "213-473-3231",
+    "web": "https://myla311.lacity.gov",
+    "page": "https://emergency.lacity.gov/rain",
+    "pageTitle": "Rainstorm Readiness & Safety (City of LA Emergency Management Department)",
+    "emergency": "911",
+    "note": "Per the City page: use 3-1-1 (213-473-3231) or MyLA311 online for flooding or mud/debris on roadways, blocked storm drains and clogged catch basins. 911 is for immediate life-safety emergencies.",
+    "checked": "2026-12-27"
+  },
+  "alerts": {
+    "name": "NotifyLA",
+    "page": "https://emergency.lacity.gov/notifyla",
+    "signup": "https://public.everbridge.net/sign-up?orgId=453003085619167",
+    "note": "Free City of LA emergency alerts by phone, text or email. The sign-up link is the 'Sign Up Today' button on the City page (the link returned HTTP 403 to a scripted request, so open it from the City page). Register every phone number at your address.",
+    "checked": "2026-12-27"
+  },
+  "sandbags": {
+    "page": "https://lafd.org/news/lafd-provides-sandbags-homeowners",
+    "pageTitle": "LAFD provides sandbags to homeowners (page dated Nov 29, 2026)",
+    "stationsMap": "https://www.lafd.org/fire-stations/station-results",
+    "countyPage": "https://pw.lacounty.gov/dsg/sandbags/",
+    "countyPageTitle": "Fire Stations with Sandbags (LA County Public Works), for residents outside the City of LA",
+    "note": "Official page says free ready-to-fill bags are available year-round at all LAFD neighborhood fire stations, up to 25 per household, and to call the station ahead because supplies can run out. LAFD does not fill, deliver, install or remove sandbags. No stock or hours are listed here on purpose.",
+    "checked": "2026-12-27"
+  },
+  "links": [
+    {
+      "id": "city-rain-readiness",
+      "category": "flood",
+      "title": "City of LA: Rainstorm Readiness & Safety",
+      "url": "https://emergency.lacity.gov/rain",
+      "note": "Know your risk, storm safety, sandbag and reporting links, El Nino hotline (213) 913-NINO (213-913-6466).",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "county-flood-zone",
+      "category": "flood",
+      "title": "LA County Public Works Flood Zone viewer",
+      "url": "https://experience.arcgis.com/experience/ce09c3f197bb4f3cb02fb33968172ebf/page/Page?viewer=floodzone",
+      "note": "Linked from the City rain page: shows FEMA flood zones against a property and whether it is in an LA County Capital Flood floodplain. Page itself is an interactive app and was not read in full.",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "nws-lox",
+      "category": "official-forecast",
+      "title": "National Weather Service Los Angeles/Oxnard",
+      "url": "https://www.weather.gov/lox/",
+      "note": "Official forecasts, watches and warnings for the LA area.",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "county-ready",
+      "category": "emergency",
+      "title": "Ready LA County (alerts, storm tips, sandbag locations)",
+      "url": "https://ready.lacounty.gov",
+      "note": "Named on the LA County Public Works burn-area release as the place for storm tips, sandbag distribution locations and automatic emergency alerts.",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "county-pw-dispatch",
+      "category": "burn-scar",
+      "title": "LA County Public Works: mud and debris flows in recent burn areas",
+      "url": "https://pw.lacounty.gov/explore-public-works/la-county-prepared-ahead-of-potential-mud-and-debris-flows-in-recent-burn-areas/",
+      "note": "Release dated Mar 11, 2025 (older than this storm season). Lists 24-hour Public Works dispatch 800-675-HELP (4357) for storm damage and flooding, and names the Eaton, Palisades, Bridge, Hurst, Kenneth, Hughes, Sunset, Lidia and Franklin burn areas.",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "county-road-closures",
+      "category": "roads",
+      "title": "LA County Public Works road closures",
+      "url": "https://pw.lacounty.gov/roadclosures/",
+      "note": "Linked from the LA County Public Works release above. Page loads (HTTP 200); content is dynamic and was not read.",
+      "checked": "2026-12-27"
+    }
+  ]
+}

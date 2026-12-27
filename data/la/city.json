@@ -1,0 +1,81 @@
+{
+  "id": "la",
+  "name": "Los Angeles",
+  "checked": "2026-12-27",
+  "map": {
+    "center": [
+      -118.35,
+      34.02
+    ],
+    "zoom": 9.8,
+    "minZoom": 8.8,
+    "maxBounds": [
+      [
+        -119.15,
+        33.5
+      ],
+      [
+        -117.85,
+        34.5
+      ]
+    ],
+    "note": "Chosen by hand to frame the neighborhoods file (extent -118.92,33.70 to -118.06,34.34) with padding; not taken from any source. Needs a visual check once wired into the app."
+  },
+  "nws": {
+    "point": "34.0522,-118.2437",
+    "office": "LOX",
+    "grid": "LOX/155,45",
+    "forecast": "https://api.weather.gov/gridpoints/LOX/155,45/forecast",
+    "source": "https://api.weather.gov/points/34.0522,-118.2437 (fetched 2026-12-27; point is downtown Los Angeles)"
+  },
+  "tide": {
+    "station": "9410660",
+    "name": "Los Angeles, CA (NOAA CO-OPS)",
+    "lat": 33.72,
+    "lng": -118.272,
+    "stationUrl": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410660",
+    "predictionsVerified": "2026-12-27: product=predictions, datum=MLLW, interval=hilo returned highs/lows for 2026-12-28 and 2026-12-29",
+    "datum": "MLLW",
+    "units": "feet",
+    "datums": {
+      "STND": 0,
+      "MLLW": 3.83,
+      "MSL": 6.65,
+      "MHHW": 9.32,
+      "NAVD88": 4.03,
+      "epoch": "1983-2001"
+    },
+    "floodlevelsStnd": {
+      "nws_minor": 10.83,
+      "nws_moderate": 11.83,
+      "nws_major": null,
+      "nos_minor": 11.18,
+      "nos_moderate": 12.11,
+      "nos_major": 13.38
+    },
+    "minorFloodMllwFt": 7,
+    "minorFloodDerivation": "NWS minor coastal flood level 10.83 ft (station datum, floodlevels.json nws_minor) minus MLLW 3.83 ft (datums.json) = 7.00 ft MLLW. Same method SF uses (13.02 - 5.98 = 7.04). The NOS minor level would give 11.18 - 3.83 = 7.35 ft MLLW.",
+    "sources": [
+      "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9410660/floodlevels.json",
+      "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9410660/datums.json",
+      "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&datum=MLLW&station=9410660&interval=hilo&units=english&time_zone=lst_ldt&format=json"
+    ]
+  },
+  "chp": {
+    "dispatchCodes": [
+      "LACC"
+    ],
+    "source": "https://media.chp.ca.gov/sa_xml/sa.xml (fetched 2026-12-27)",
+    "note": "LACC is the Los Angeles dispatch center. Its areas in the feed span all of LA County (e.g. Central LA, West LA, South LA, West Valley, Antelope Valley, Newhall, Altadena), so filter by neighborhood polygon as SF does. Orange County is a separate dispatch (OCCC) and is not included."
+  },
+  "x": {
+    "query": "(flood OR flooding OR flooded OR \"under water\" OR \"knee deep\" OR ponding OR \"storm drain\") (\"Los Angeles\" OR \"Long Beach\" OR \"Santa Monica\" OR \"Playa del Rey\" OR \"Marina del Rey\" OR \"San Pedro\" OR Wilmington OR \"Studio City\" OR \"Sherman Oaks\" OR \"North Hollywood\" OR \"Pacific Palisades\" OR Malibu OR Altadena OR Pasadena OR DTLA OR \"LA River\") has:images -is:retweet lang:en",
+    "length": 374,
+    "status": "PROPOSED, never run (the X API must not be called). Avoids ambiguous words: no bare LA, Venice, Marina, Sunset, Mission, Hollywood. Check the query length against the X recent-search limit before use."
+  },
+  "geocoder": {
+    "viewbox": "-118.95,34.35,-118.05,33.70",
+    "bounded": true,
+    "note": "Nominatim viewbox=left,top,right,bottom, same order as SF (-122.52,37.83,-122.35,37.70). Equals the neighborhoods extent padded by about 0.03 deg."
+  }
+}

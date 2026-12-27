@@ -1,3 +1,7 @@
+// @ts-expect-error TS5097: extension import is required at runtime by node --test
+import { fetchMergedAlerts } from "./alerts.ts";
+// @ts-expect-error TS5097
+import { getServerCity, type ServerCity } from "../cities/server.ts";
 import type {
   ConditionsPayload,
   ConditionsSource,
@@ -8,8 +12,6 @@ import type {
 } from "./types";
 
 const UA = "flood-map/1.0"; // generic on purpose: never put personal contact details in outbound requests
-const POINT = "37.7749,-122.4194";
-const STATION = "9414290";
 const TIMEOUT_MS = 6000;
 
 async function getJSON<T>(url: string): Promise<T> {
@@ -36,30 +38,36 @@ export function sortAlerts<T extends { event: string }>(alerts: T[]): T[] {
     .map((x) => x.a);
 }
 
-type AlertFeature = GeoJSON.Feature<GeoJSON.Geometry | null, Record<string, unknown>>;
-
-async function fetchAlerts() {
-  const data = await getJSON<{ features: AlertFeature[] }>(
-    `https://api.weather.gov/alerts/active?point=${POINT}`,
-  );
-  const alerts: NwsAlert[] = data.features.map((f) => {
-    const p = f.properties;
-    return {
+async function fetchAlerts(city: ServerCity, fetchFn: typeof fetch = fetch) {
+  const merged = await fetchMergedAlerts(city.nwsPoints, fetchFn, TIMEOUT_MS);
+  // Every point failed: same as the old single-point failure.
+  if (merged.failedPoints === merged.totalPoints) throw new Error(`NWS alerts failed at all ${merged.totalPoints} point(s)`);
+  const alerts: NwsAlert[] = merged.features.map((f) => {
+    const p = f.properties ?? {};
+    const a: NwsAlert = {
       event: String(p.event ?? "Alert"),
       headline: (p.headline as string) ?? null,
       severity: (p.severity as string) ?? null,
       ends: ((p.ends ?? p.expires) as string) ?? null,
-      url: "https://forecast.weather.gov/MapClick.php?lat=37.7749&lon=-122.4194",
+      url: city.forecastUrl,
     };
+    const id = p.id ?? f.id;
+    if (typeof id === "string") a.id = id;
+    if (city.showAlertArea && typeof p.areaDesc === "string" && p.areaDesc) a.area = p.areaDesc;
+    return a;
   });
-  const features = data.features
+  const features = merged.features
     .filter((f) => f.geometry)
     .map((f) => ({
       type: "Feature" as const,
       geometry: f.geometry as GeoJSON.Geometry,
-      properties: { event: f.properties.event, headline: f.properties.headline, severity: f.properties.severity },
+      properties: { event: f.properties?.event, headline: f.properties?.headline, severity: f.properties?.severity },
     }));
-  return { alerts: sortAlerts(alerts), alertsGeoJSON: { type: "FeatureCollection", features } as GeoJSON.FeatureCollection };
+  return {
+    alerts: sortAlerts(alerts),
+    alertsGeoJSON: { type: "FeatureCollection", features } as GeoJSON.FeatureCollection,
+    partial: merged.failedPoints > 0,
+  };
 }
 
 interface Period {
@@ -69,8 +77,8 @@ interface Period {
   probabilityOfPrecipitation?: { value: number | null };
 }
 
-async function fetchHourly(): Promise<HourlyPoint[]> {
-  const pt = await getJSON<{ properties: { forecastHourly: string } }>(`https://api.weather.gov/points/${POINT}`);
+async function fetchHourly(city: ServerCity): Promise<HourlyPoint[]> {
+  const pt = await getJSON<{ properties: { forecastHourly: string } }>(`https://api.weather.gov/points/${city.nwsPoints[0]}`);
   const fc = await getJSON<{ properties: { periods: Period[] } }>(pt.properties.forecastHourly);
   const now = Date.now();
   return fc.properties.periods
@@ -102,20 +110,20 @@ export function summarizeRain(hourly: HourlyPoint[]): RainSummary | null {
   return { peakChance, peakTime: peak.time, windowStart, windowEnd, text };
 }
 
-async function fetchWaterLevel() {
+async function fetchWaterLevel(city: ServerCity) {
   const d = await getJSON<{ metadata?: { name: string }; data?: { t: string; v: string }[]; error?: { message: string } }>(
-    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&datum=MLLW&units=english&time_zone=lst_ldt&station=${STATION}&format=json&application=flood-map`,
+    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&datum=MLLW&units=english&time_zone=lst_ldt&station=${city.tide.station}&format=json&application=flood-map`,
   );
   const row = d.data?.[0];
   if (!row) throw new Error(d.error?.message ?? "no water level data");
   const level = row.v !== "" && row.v != null ? Number(row.v) : NaN;
   if (!Number.isFinite(level)) throw new Error("bad water level value");
-  return { name: d.metadata?.name ?? "San Francisco", level, time: row.t };
+  return { name: d.metadata?.name ?? city.tide.stationName, level, time: row.t };
 }
 
-async function fetchNextHigh() {
+async function fetchNextHigh(city: ServerCity) {
   const d = await getJSON<{ predictions?: { t: string; v: string; type: string }[]; error?: { message: string } }>(
-    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&interval=hilo&begin_date=${new Date().toISOString().slice(0, 10).replace(/-/g, "")}&range=48&datum=MLLW&units=english&time_zone=gmt&station=${STATION}&format=json&application=flood-map`,
+    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&interval=hilo&begin_date=${new Date().toISOString().slice(0, 10).replace(/-/g, "")}&range=48&datum=MLLW&units=english&time_zone=gmt&station=${city.tide.station}&format=json&application=flood-map`,
   );
   if (!d.predictions) throw new Error(d.error?.message ?? "no predictions");
   const now = Date.now();
@@ -131,10 +139,11 @@ function withDeadline<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, new Promise<T>((_, rej) => setTimeout(() => rej(new Error("deadline exceeded")), ms))]);
 }
 
-export async function getConditions(): Promise<ConditionsPayload> {
-  const [a, h, w, n] = await Promise.allSettled([fetchAlerts(), withDeadline(fetchHourly(), TIMEOUT_MS), fetchWaterLevel(), fetchNextHigh()]);
+export async function getConditions(city: ServerCity = getServerCity("sf"), fetchFn: typeof fetch = fetch): Promise<ConditionsPayload> {
+  const [a, h, w, n] = await Promise.allSettled([fetchAlerts(city, fetchFn), withDeadline(fetchHourly(city), TIMEOUT_MS), fetchWaterLevel(city), fetchNextHigh(city)]);
   const failed: ConditionsSource[] = [];
   if (a.status === "rejected") failed.push("nws-alerts");
+  else if (a.value.partial) failed.push("nws-alerts-partial");
   if (h.status === "rejected") failed.push("nws-forecast");
   if (w.status === "rejected") failed.push("noaa-water-level");
   if (n.status === "rejected") failed.push("noaa-predictions");
@@ -144,8 +153,8 @@ export async function getConditions(): Promise<ConditionsPayload> {
 
   const hourly = h.status === "fulfilled" ? h.value : [];
   const tide: TideInfo = {
-    stationId: STATION,
-    stationName: w.status === "fulfilled" ? w.value.name : "San Francisco",
+    stationId: city.tide.station,
+    stationName: w.status === "fulfilled" ? w.value.name : city.tide.stationName,
     waterLevelFt: w.status === "fulfilled" ? w.value.level : null,
     waterLevelTime: w.status === "fulfilled" ? w.value.time : null,
     nextHigh: n.status === "fulfilled" ? n.value : null,

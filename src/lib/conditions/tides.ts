@@ -1,6 +1,11 @@
 // Tide outlook: NOAA hi/lo predictions (SF 9414290, MLLW, astronomical only) plus NWS coastal flood
 // forecasts (which include surge), against the NWS minor coastal flood level.
 // Pure helpers are unit-tested; fetchTideOutlook never throws.
+// SF is the default city; other cities pass their ServerCity.
+// @ts-expect-error TS5097: extension import is required at runtime by node --test
+import { fetchMergedAlerts } from "./alerts.ts";
+// @ts-expect-error TS5097
+import { getServerCity, type ServerCity } from "../cities/server.ts";
 
 export const TIDE_STATION = "9414290";
 export const TIDE_STATION_URL = `https://tidesandcurrents.noaa.gov/stationhome.html?id=${TIDE_STATION}`;
@@ -11,7 +16,6 @@ const NEAR_MARGIN_FT = 0.5;
 const TIMEOUT_MS = 6000;
 const API = "https://api.tidesandcurrents.noaa.gov";
 const UA = "flood-map/1.0";
-const NWS_ALERTS_URL = "https://api.weather.gov/alerts/active?point=37.7749,-122.4194";
 const PT = "America/Los_Angeles";
 /** An NWS high tide forecast within this many minutes of a NOAA high is treated as the same tide. */
 const MATCH_MIN = 120;
@@ -116,18 +120,18 @@ async function getJson(url: string, fetchFn: FetchFn = fetch): Promise<unknown> 
   return r.json();
 }
 
-async function fetchMinorFloodFt(fetchFn: FetchFn): Promise<number> {
+async function fetchMinorFloodFt(fetchFn: FetchFn, station: string, fallbackFt: number): Promise<number> {
   try {
-    const base = `${API}/mdapi/prod/webapi/stations/${TIDE_STATION}`;
+    const base = `${API}/mdapi/prod/webapi/stations/${station}`;
     const [fl, dt] = (await Promise.all([
       getJson(`${base}/floodlevels.json?units=english`, fetchFn),
       getJson(`${base}/datums.json?units=english`, fetchFn),
     ])) as [{ nws_minor?: number }, { datums?: { name: string; value: number }[] }];
     const mllw = dt.datums?.find((d) => d.name === "MLLW")?.value;
-    if (typeof fl.nws_minor !== "number" || typeof mllw !== "number") return FALLBACK_MINOR_FLOOD_FT;
+    if (typeof fl.nws_minor !== "number" || typeof mllw !== "number") return fallbackFt;
     return stndToMllw(fl.nws_minor, mllw);
   } catch {
-    return FALLBACK_MINOR_FLOOD_FT;
+    return fallbackFt;
   }
 }
 
@@ -162,11 +166,11 @@ const ENTRY_RE =
  * sent, and each later entry the first matching weekday on/after the previous entry. Anything that does
  * not parse cleanly, or whose order is ambiguous, is dropped; nothing is guessed.
  */
-export function parseNwsTideForecast(description: string, sentIso: string): NwsTideEntry[] {
+export function parseNwsTideForecast(description: string, sentIso: string, gaugeName = "San Francisco"): NwsTideEntry[] {
   const sentDate = ptDate(sentIso);
   if (!sentDate || typeof description !== "string") return [];
   const text = description.replace(/\s+/g, " ");
-  const gauge = /San Francisco[^.]{0,40}?gauge/i.exec(text);
+  const gauge = new RegExp(`${gaugeName.replace(/[.*+?^${}()|[\]\\]/g, "\\const gauge = /San Francisco[^.]{0,40}?gauge/i.exec(text);")}[^.]{0,40}?gauge`, "i").exec(text);
   if (!gauge) return [];
   let section = text.slice(gauge.index + gauge[0].length);
   const other = /\bAt the [^.]*?gauge/i.exec(section);
@@ -196,7 +200,7 @@ export function parseNwsTideForecast(description: string, sentIso: string): NwsT
 type AlertFeature = { properties?: Record<string, unknown> };
 
 /** Active alerts payload -> Coastal Flood Warning/Watch/Advisory/Statement alerts, with any parsed numbers. */
-export function parseCoastalAlerts(features: AlertFeature[]): CoastalAlert[] {
+export function parseCoastalAlerts(features: AlertFeature[], gaugeName = "San Francisco"): CoastalAlert[] {
   const out: CoastalAlert[] = [];
   for (const f of features) {
     const p = f?.properties;
@@ -210,7 +214,7 @@ export function parseCoastalAlerts(features: AlertFeature[]): CoastalAlert[] {
       sent,
       start,
       end: typeof endIso === "string" ? ptDate(endIso) : null,
-      entries: parseNwsTideForecast(String(p.description ?? ""), sent),
+      entries: parseNwsTideForecast(String(p.description ?? ""), sent, gaugeName),
     });
   }
   return out;
@@ -328,24 +332,23 @@ export function tideBannerLine(outlook: TideOutlook, nowYmd: string, nowHm: stri
 }
 
 /** `today` is YYYYMMDD in Pacific time. Never throws. */
-export async function fetchTideOutlook(today: string, fetchFn: FetchFn = fetch): Promise<TideOutlook> {
-  const [minorFloodFt, alertsRes] = await Promise.all([
-    fetchMinorFloodFt(fetchFn),
-    getJson(NWS_ALERTS_URL, fetchFn).then(
-      (j) => {
-        const feats = (j as { features?: unknown }).features;
-        if (!Array.isArray(feats)) throw new Error("bad alerts payload");
-        return parseCoastalAlerts(feats as AlertFeature[]);
-      },
-      (): null => null,
-    ),
+export async function fetchTideOutlook(
+  today: string,
+  fetchFn: FetchFn = fetch,
+  city: ServerCity = getServerCity("sf"),
+): Promise<TideOutlook> {
+  const station = city.tide.station;
+  const [minorFloodFt, merged] = await Promise.all([
+    fetchMinorFloodFt(fetchFn, station, city.tide.fallbackMinorFt),
+    fetchMergedAlerts(city.nwsPoints, fetchFn, TIMEOUT_MS),
   ]);
-  const alerts = alertsRes ?? [];
-  const surge: TideOutlook["surge"] = alertsRes ? "ok" : "unavailable";
+  // Any point that failed means we may be missing an alert, so say surge info is unavailable (never "ok").
+  const alerts = parseCoastalAlerts(merged.features as AlertFeature[], city.tide.gauge);
+  const surge: TideOutlook["surge"] = merged.failedPoints === 0 ? "ok" : "unavailable";
   const coastalAlerts = alerts.map(({ event, sent, start, end }) => ({ event, sent, start, end }));
   try {
     const url =
-      `${API}/api/prod/datagetter?product=predictions&station=${TIDE_STATION}` +
+      `${API}/api/prod/datagetter?product=predictions&station=${station}` +
       `&begin_date=${today}&end_date=${addDays(today, OUTLOOK_DAYS - 1)}` +
       `&datum=MLLW&interval=hilo&units=english&time_zone=lst_ldt&format=json`;
     const j = (await getJson(url, fetchFn)) as { predictions?: RawPrediction[] };

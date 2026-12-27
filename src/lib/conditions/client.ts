@@ -6,7 +6,7 @@ import type { ConditionsPayload } from "./types";
 const REFRESH_MS = 5 * 60_000;
 
 /** Polls /api/conditions. data is null until the first success; failed is true while the latest attempt failed (retries in 30s). */
-export function useConditions(): { data: ConditionsPayload | null; failed: boolean } {
+export function useConditions(city: string): { data: ConditionsPayload | null; failed: boolean } {
   const [data, setData] = useState<ConditionsPayload | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -15,7 +15,7 @@ export function useConditions(): { data: ConditionsPayload | null; failed: boole
     const load = async () => {
       let ok = false;
       try {
-        const r = await fetch("/api/conditions");
+        const r = await fetch(`/api/conditions?city=${city}`);
         const p: ConditionsPayload | null = r.ok ? await r.json() : null;
         if (p && !cancelled) {
           setData(p);
@@ -31,7 +31,7 @@ export function useConditions(): { data: ConditionsPayload | null; failed: boole
       cancelled = true;
       clearTimeout(timer);
     };
-  }, []);
+  }, [city]);
   return { data, failed };
 }
 

@@ -4,7 +4,7 @@ import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
-import { HOTSPOTS } from "@/lib/hotspots";
+import type { CityConfig } from "@/lib/cities";
 import { freshnessOpacity } from "@/lib/freshness";
 import type { Report } from "@/lib/types";
 import type { RoadIncident } from "@/lib/conditions/types";
@@ -36,7 +36,13 @@ export const COLORS = {
 
 const STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
 
+/** HTML-escape text that goes into a MapLibre popup (setHTML). */
+function esc(s: unknown): string {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
 interface Props {
+  city: CityConfig;
   visibility: LayerVisibility;
   reports: Report[];
   radarTileUrl: string | null;
@@ -82,16 +88,14 @@ export default function FloodMap(props: Props) {
     // The bundler can't follow MapLibre's `new URL("./maplibre-gl-worker.mjs", import.meta.url)`,
     // so the worker is copied to /public at build time (see "prebuild") and pointed to explicitly.
     maplibregl.setWorkerUrl("/maplibre-gl-worker.mjs");
+    const city = latest.current.city;
     const map = new maplibregl.Map({
       container: container.current,
       style: STYLE,
-      center: [-122.437, 37.765],
-      zoom: 11.6,
-      minZoom: 10,
-      maxBounds: [
-        [-122.75, 37.6],
-        [-122.25, 37.9],
-      ],
+      center: city.map.center,
+      zoom: city.map.zoom,
+      minZoom: city.map.minZoom,
+      maxBounds: city.map.maxBounds,
       attributionControl: { compact: true },
     });
     mapRef.current = map;
@@ -106,7 +110,7 @@ export default function FloodMap(props: Props) {
       const firstSymbol = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
 
       // Neighborhoods: invisible fill for hit-testing + faint outlines.
-      map.addSource("nhoods", { type: "geojson", data: "/data/neighborhoods.geojson" });
+      map.addSource("nhoods", { type: "geojson", data: `${city.dataDir}/neighborhoods.geojson` });
       map.addLayer(
         { id: "nhoods-fill", type: "fill", source: "nhoods", paint: { "fill-color": "#000", "fill-opacity": 0 } },
         firstSymbol,
@@ -131,7 +135,7 @@ export default function FloodMap(props: Props) {
       });
 
       // MODELED: FEMA coastal (bay/ocean) hazard.
-      map.addSource("fema", { type: "geojson", data: "/data/fema-flood.geojson" });
+      map.addSource("fema", { type: "geojson", data: `${city.dataDir}/fema-flood.geojson` });
       map.addLayer(
         {
           id: "fema-fill",
@@ -154,26 +158,28 @@ export default function FloodMap(props: Props) {
         firstSymbol,
       );
 
-      // MODELED: SFPUC 100-year storm runoff risk zone.
-      map.addSource("sfpuc", { type: "geojson", data: "/data/sfpuc-100yr.geojson" });
-      map.addLayer(
-        {
-          id: "sfpuc-fill",
-          type: "fill",
-          source: "sfpuc",
-          paint: { "fill-color": COLORS.modeled, "fill-opacity": 0.38 },
-        },
-        firstSymbol,
-      );
-      map.addLayer(
-        {
-          id: "sfpuc-line",
-          type: "line",
-          source: "sfpuc",
-          paint: { "line-color": COLORS.modeled, "line-width": 0.7, "line-opacity": 0.8 },
-        },
-        firstSymbol,
-      );
+      // MODELED: SFPUC 100-year storm runoff risk zone (San Francisco only).
+      if (city.layers.sfpuc) {
+        map.addSource("sfpuc", { type: "geojson", data: "/data/sfpuc-100yr.geojson" });
+        map.addLayer(
+          {
+            id: "sfpuc-fill",
+            type: "fill",
+            source: "sfpuc",
+            paint: { "fill-color": COLORS.modeled, "fill-opacity": 0.38 },
+          },
+          firstSymbol,
+        );
+        map.addLayer(
+          {
+            id: "sfpuc-line",
+            type: "line",
+            source: "sfpuc",
+            paint: { "line-color": COLORS.modeled, "line-width": 0.7, "line-opacity": 0.8 },
+          },
+          firstSymbol,
+        );
+      }
 
       // OFFICIAL: NWS alert polygons (filled in later via setData).
       map.addSource("alerts", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
@@ -190,15 +196,15 @@ export default function FloodMap(props: Props) {
         paint: { "line-color": COLORS.official, "line-width": 2, "line-dasharray": [2, 2] },
       });
 
-      // MODELED: coastal hotspots (hand-placed).
+      // MODELED: hand-placed hotspots (coastal for SF; known flood spots with a source for LA).
       map.addSource("hotspots", {
         type: "geojson",
         data: {
           type: "FeatureCollection",
-          features: HOTSPOTS.map((h) => ({
+          features: city.hotspots.map((h) => ({
             type: "Feature",
             geometry: { type: "Point", coordinates: [h.lng, h.lat] },
-            properties: { name: h.name, why: h.why },
+            properties: { name: h.name, why: h.why, source: h.source ?? "", sourceTitle: h.sourceTitle ?? "" },
           })),
         },
       });
@@ -302,8 +308,9 @@ export default function FloodMap(props: Props) {
       // MODELED: storm drains. Fetched lazily, only once the user zooms in close,
       // so phones don't download it at the city view.
       const addDrains = () => {
+        if (!city.layers.drains) return;
         if (map.getSource("drains")) return;
-        map.addSource("drains", { type: "geojson", data: "/data/storm-drains.geojson" });
+        map.addSource("drains", { type: "geojson", data: `${city.dataDir}/storm-drains.geojson` });
         // Sit below hotspots and report pins.
         const beforeId = map.getLayer("hotspots-halo") ? "hotspots-halo" : map.getLayer("reports-halo") ? "reports-halo" : undefined;
         map.addLayer({
@@ -321,7 +328,9 @@ export default function FloodMap(props: Props) {
         }, beforeId);
         applyVisibility(map, latest.current.visibility);
       };
-      if (map.getZoom() >= 14.5) addDrains();
+      if (!city.layers.drains) {
+        // No storm-drain file for this city: nothing to load.
+      } else if (map.getZoom() >= 14.5) addDrains();
       else {
         const onZoom = () => {
           if (map.getZoom() < 14.5) return;
@@ -355,7 +364,11 @@ export default function FloodMap(props: Props) {
         new maplibregl.Popup({ closeButton: false, className: "fw-popup" })
           .setLngLat(e.lngLat)
           .setHTML(
-            `<div class="text-[11px] uppercase tracking-wide text-sky-300">Modeled · coastal hotspot</div><div class="font-semibold">${hs.properties.name}</div><div class="text-slate-300 text-xs">${hs.properties.why}</div>`,
+            `<div class="text-[11px] uppercase tracking-wide text-sky-300">${esc(city.labels.hotspotTag)}</div><div class="font-semibold">${esc(hs.properties.name)}</div><div class="text-slate-300 text-xs">${esc(hs.properties.why)}</div>${
+              hs.properties.source && /^https?:\/\//.test(String(hs.properties.source))
+                ? `<a class="mt-1 inline-block text-xs text-amber-300 underline underline-offset-2" href="${esc(hs.properties.source)}" target="_blank" rel="noopener noreferrer">Source: ${esc(hs.properties.sourceTitle || "link")} ↗</a>`
+                : ""
+            }`,
           )
           .addTo(map);
         return;

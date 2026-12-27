@@ -9,6 +9,8 @@ import { extract, type Extraction } from "../reports/extract.ts";
 // @ts-expect-error TS5097
 import { GrokXSearchSource, XApiSource, type RawPost, type ReportsCity } from "../reports/sources.ts";
 // @ts-expect-error TS5097
+import { fetchMergedAlerts } from "../conditions/alerts.ts";
+// @ts-expect-error TS5097
 import { mergeIncidents } from "../reports/group.ts";
 import type { Report, ReportsPayload } from "../types";
 import type { SpendStore } from "./store";
@@ -74,23 +76,21 @@ export function usableSinceId(raw: string | null, nowMs: number): string | undef
 const maxId = (ids: (string | null | undefined)[]) =>
   ids.filter((i): i is string => !!i && /^\d+$/.test(i)).reduce<string | null>((m, i) => (m === null || BigInt(i) > BigInt(m) ? i : m), null);
 
-async function getLevel(city: ReportsCity, deps: RefreshDeps): Promise<Level> {
+/** Storm level from every NWS point of the city, merged (exported for tests). */
+export async function getLevel(city: ReportsCity, deps: RefreshDeps): Promise<Level> {
   const cached = await deps.store.get(key(city.id, "level"));
   if (cached === "active" || cached === "watch" || cached === "quiet") return cached;
-  let events: string[] | null = null; // null = lookup failed -> watch, never active
+  // Every NWS point of the city, merged. A failed point can hide an alert, so with no active event found the level
+  // is "watch", never "quiet" (and never "active" on missing data).
+  let level: Level;
   try {
-    const res = await deps.fetchImpl(`https://api.weather.gov/alerts/active?point=${city.nwsPoint}`, {
-      headers: { "User-Agent": "flood-map/1.0", Accept: "application/geo+json, application/json" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (res.ok) {
-      const j = (await res.json()) as { features?: { properties?: { event?: string } }[] };
-      events = (j.features ?? []).map((f) => f.properties?.event ?? "");
-    }
+    const m = await fetchMergedAlerts(city.nwsPoints?.length ? city.nwsPoints : [city.nwsPoint], deps.fetchImpl, 8000);
+    const events = m.failedPoints === m.totalPoints ? null : m.features.map((f) => String(f.properties?.event ?? ""));
+    level = levelFromEvents(events);
+    if (m.failedPoints > 0 && level === "quiet") level = "watch";
   } catch {
-    events = null;
+    level = "watch";
   }
-  const level = levelFromEvents(events);
   await deps.store.set(key(city.id, "level"), level, POLICY.levelCacheSec);
   return level;
 }

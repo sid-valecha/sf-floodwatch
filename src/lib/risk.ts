@@ -32,6 +32,16 @@ export interface RiskResult {
   reportIds: string[];
 }
 
+/** Per-city scoring switches. Defaults are San Francisco's, so existing callers are unchanged. */
+export interface RiskOptions {
+  /** Score the SFPUC storm-runoff layer. A city without one omits the factor entirely (never a +0 "low"). */
+  sfpuc?: boolean;
+  /** Coastal flood alerts count only for neighborhoods flagged coastal. */
+  coastalOnlyCoastal?: boolean;
+  femaLabel?: string;
+  femaDetail?: string;
+}
+
 const HOUR = 3600_000;
 const SEVERITY_WEIGHT = { low: 0.5, med: 1, high: 2 } as const;
 
@@ -65,25 +75,29 @@ export function scoreNeighborhood(
   reports: Report[],
   now: number,
   roadIncidents: RoadIncident[] = [],
+  opts: RiskOptions = {},
 ): RiskResult {
+  const { sfpuc = true, coastalOnlyCoastal = false, femaLabel = "Coastal flood zone", femaDetail = "in FEMA high-risk coastal zone" } = opts;
   const factors: RiskFactor[] = [];
 
   // Storm flood zone (modeled)
-  const s = stats.sfpucPct;
-  factors.push({
-    kind: "modeled",
-    label: "Storm flood zone",
-    points: s >= 15 ? 3 : s >= 5 ? 2 : s >= 1 ? 1 : 0,
-    detail: `${Math.round(s * 10) / 10}% of area in SFPUC 100-yr storm risk zone`,
-  });
+  if (sfpuc) {
+    const s = stats.sfpucPct;
+    factors.push({
+      kind: "modeled",
+      label: "Storm flood zone",
+      points: s >= 15 ? 3 : s >= 5 ? 2 : s >= 1 ? 1 : 0,
+      detail: `${Math.round(s * 10) / 10}% of area in SFPUC 100-yr storm risk zone`,
+    });
+  }
 
-  // Coastal flood zone (modeled)
+  // FEMA flood zone (modeled)
   const h = stats.femaHighPct;
   factors.push({
     kind: "modeled",
-    label: "Coastal flood zone",
+    label: femaLabel,
     points: h >= 10 ? 2 : h > 0.5 ? 1 : 0,
-    detail: `${Math.round(h * 10) / 10}% in FEMA high-risk coastal zone`,
+    detail: `${Math.round(h * 10) / 10}% ${femaDetail}`,
   });
 
   // Rain (official)
@@ -103,7 +117,9 @@ export function scoreNeighborhood(
   });
 
   // Official NWS flood alert (county-wide, applies to every neighborhood)
-  const floodAlerts = (cond.alerts ?? []).filter((a) => /flood/i.test(a.event));
+  const floodAlerts = (cond.alerts ?? []).filter(
+    (a) => /flood/i.test(a.event) && !(coastalOnlyCoastal && !stats.coastal && /coastal/i.test(a.event)),
+  );
   if (floodAlerts.length) {
     const warning = floodAlerts.find((a) => /warning/i.test(a.event));
     const top = warning ?? floodAlerts[0];

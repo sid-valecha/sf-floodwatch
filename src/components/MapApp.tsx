@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LayerKey, LayerVisibility } from "./FloodMap";
 import { ReportSheet } from "./ReportSheet";
@@ -8,7 +9,8 @@ import { ConditionsBanner } from "./ConditionsBanner";
 import { RiskCard } from "./RiskCard";
 import { ReportFeed } from "./ReportFeed";
 import { ChpSheet, HelpSheet, SandbagSheet, TideSheet, TransitSheet } from "./HelpSheet";
-import { SANDBAG_SITES, sandbagStatus, type SandbagView } from "@/lib/resources";
+import { sandbagStatus, type SandbagView } from "@/lib/resources";
+import type { CityConfig } from "@/lib/cities";
 import { scoreNeighborhood, type NeighborhoodStats, type RiskConditions } from "@/lib/risk";
 import type { ConditionsPayload } from "@/lib/conditions/types";
 import { useConditions, useRadarTileUrl } from "@/lib/conditions/client";
@@ -21,17 +23,22 @@ const FloodMap = dynamic(() => import("./FloodMap"), {
   loading: () => <div className="absolute inset-0 bg-[#0b0f17]" />,
 });
 
-const TOGGLES: { key: LayerKey; label: string; kind: "observed" | "official" | "modeled" }[] = [
-  { key: "reports", label: "Live reports", kind: "observed" },
-  { key: "alerts", label: "NWS alerts", kind: "official" },
-  { key: "sandbags", label: "Sandbag pickup", kind: "official" },
-  { key: "chp", label: "Road flooding (CHP)", kind: "official" },
-  { key: "radar", label: "Rain radar", kind: "official" },
-  { key: "sfpuc", label: "Storm flood risk (SFPUC)", kind: "modeled" },
-  { key: "fema", label: "Coastal flood risk (FEMA)", kind: "modeled" },
-  { key: "hotspots", label: "Coastal hotspots", kind: "modeled" },
-  { key: "drains", label: "Storm drains (zoom in)", kind: "modeled" },
-];
+type Toggle = { key: LayerKey; label: string; kind: "observed" | "official" | "modeled" };
+/** Layers menu for a city: a layer the city has no data for is left out, never shown as an empty toggle. */
+function togglesFor(city: CityConfig): Toggle[] {
+  const all: (Toggle & { show: boolean })[] = [
+    { key: "reports", label: "Live reports", kind: "observed", show: true },
+    { key: "alerts", label: "NWS alerts", kind: "official", show: true },
+    { key: "sandbags", label: "Sandbag pickup", kind: "official", show: city.layers.sandbagPins },
+    { key: "chp", label: "Road flooding (CHP)", kind: "official", show: true },
+    { key: "radar", label: "Rain radar", kind: "official", show: true },
+    { key: "sfpuc", label: "Storm flood risk (SFPUC)", kind: "modeled", show: city.layers.sfpuc },
+    { key: "fema", label: city.labels.fema, kind: "modeled", show: true },
+    { key: "hotspots", label: city.labels.hotspots, kind: "modeled", show: true },
+    { key: "drains", label: "Storm drains (zoom in)", kind: "modeled", show: city.layers.drains },
+  ];
+  return all.filter((t) => t.show);
+}
 
 const PT = "America/Los_Angeles";
 function fmtAge(ms: number): string {
@@ -90,7 +97,9 @@ const WINDOWS: { key: WindowKey; label: string; ms: number }[] = [
   { key: "all", label: "All", ms: Infinity },
 ];
 
-export default function MapApp() {
+export default function MapApp({ city }: { city: CityConfig }) {
+  const cityId = city.id;
+  const toggles = useMemo(() => togglesFor(city), [city]);
   const [visibility, setVisibility] = useState<LayerVisibility>({
     reports: true,
     alerts: true,
@@ -145,7 +154,7 @@ export default function MapApp() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const delays = [5_000, 15_000, 30_000];
     const load = (attempt: number) => {
-      fetch("/data/neighborhood-stats.json")
+      fetch(`${city.dataDir}/neighborhood-stats.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("stats " + r.status))))
         .then((j) => {
           if (!cancelled) setStats(j);
@@ -159,14 +168,14 @@ export default function MapApp() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, []);
+  }, [city.dataDir]);
 
   useEffect(() => {
     let cancelled = false;
     let repoll: ReturnType<typeof setTimeout> | undefined;
     let retry: ReturnType<typeof setTimeout> | undefined;
     const load = (): Promise<void> =>
-      fetch("/api/reports")
+      fetch(`/api/reports?city=${cityId}`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("reports " + r.status))))
         .then((p: ReportsPayload | null) => {
           if (cancelled) return;
@@ -191,10 +200,10 @@ export default function MapApp() {
       clearTimeout(retry);
       clearInterval(t);
     };
-  }, []);
+  }, [cityId]);
 
-  const { data: conditions, failed: conditionsFailed } = useConditions();
-  const { data: transit, failed: transitFailed } = useTransit();
+  const { data: conditions, failed: conditionsFailed } = useConditions(cityId);
+  const { data: transit, failed: transitFailed } = useTransit(cityId, city.layers.transit);
   const radarTileUrl = useRadarTileUrl();
   // All recent reports (per-source max age). Risk scoring always uses this unfiltered list.
   const allReports = useMemo(
@@ -214,9 +223,9 @@ export default function MapApp() {
   const sandbags = useMemo<SandbagView[]>(
     () =>
       now > 0
-        ? SANDBAG_SITES.map((s) => ({ ...s, status: sandbagStatus(s, now) })).filter((s) => s.status.upcoming)
+        ? city.sandbags.sites.map((s) => ({ ...s, status: sandbagStatus(s, now) })).filter((s) => s.status.upcoming)
         : [],
-    [now],
+    [now, city.sandbags.sites],
   );
   // CHP incidents: hidden after 12h like X posts. Risk uses the unfiltered feed (it applies its own 2h rule).
   const roadIncidents = useMemo(
@@ -249,10 +258,10 @@ export default function MapApp() {
       closeOverlays();
       setNow(Date.now());
       setSheet({ type: "sandbag", id });
-      const s = SANDBAG_SITES.find((x) => x.id === id);
+      const s = city.sandbags.sites.find((x) => x.id === id);
       if (s) fly(s.lng, s.lat, 14.5);
     },
-    [fly, closeOverlays],
+    [fly, closeOverlays, city.sandbags.sites],
   );
   const openChp = useCallback(
     (id: string) => {
@@ -265,8 +274,8 @@ export default function MapApp() {
   const showSandbags = useCallback(() => {
     setSheet(null);
     setVisibility((v) => ({ ...v, sandbags: true }));
-    fly(-122.43, 37.775, 11.6);
-  }, [fly]);
+    fly(...city.sandbags.flyTo);
+  }, [fly, city.sandbags.flyTo]);
   const openHelp = () => {
     closeOverlays();
     setNow(Date.now());
@@ -319,8 +328,13 @@ export default function MapApp() {
   const nhoodName = sheet?.type === "nhood" ? sheet.name : null;
   const risk = useMemo(() => {
     if (!nhoodName || !stats?.[nhoodName] || !now) return null;
-    return scoreNeighborhood(nhoodName, stats[nhoodName], toRiskConditions(conditions), allReports, now, conditions?.roadIncidents ?? []);
-  }, [nhoodName, stats, conditions, allReports, now]);
+    return scoreNeighborhood(nhoodName, stats[nhoodName], toRiskConditions(conditions), allReports, now, conditions?.roadIncidents ?? [], {
+      sfpuc: city.risk.sfpuc,
+      coastalOnlyCoastal: city.risk.coastalOnlyCoastal,
+      femaLabel: city.risk.femaLabel,
+      femaDetail: city.risk.femaDetail,
+    });
+  }, [nhoodName, stats, conditions, allReports, now, city.risk]);
   const nhoodReports = useMemo(
     () => (nhoodName ? allReports.filter((r) => r.neighborhood === nhoodName) : []),
     [nhoodName, allReports],
@@ -329,6 +343,7 @@ export default function MapApp() {
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#0b0f17] text-slate-100">
       <FloodMap
+        city={city}
         visibility={visibility}
         reports={reports}
         radarTileUrl={radarTileUrl}
@@ -351,8 +366,8 @@ export default function MapApp() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500" />
             </span>
-            <h1 className="truncate text-sm font-semibold tracking-tight">SF Flood Watch</h1>
-            {payload?.mode === "snapshot" && (
+            <h1 className="truncate text-sm font-semibold tracking-tight">{city.title}</h1>
+            {city.layers.snapshotBadge && payload?.mode === "snapshot" && (
               <span className="shrink-0 rounded bg-slate-700 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-slate-300">
                 snapshot
                 {now > 0 && Date.parse(payload.fetchedAt) ? (
@@ -387,7 +402,7 @@ export default function MapApp() {
           </button>
           {layersOpen && (
             <div className="pointer-events-auto absolute right-0 top-12 z-30 w-64 max-w-full rounded-xl bg-slate-950/95 p-2 shadow-xl ring-1 ring-white/10 backdrop-blur">
-              {TOGGLES.map((t) => (
+              {toggles.map((t) => (
                 <label key={t.key} className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm hover:bg-white/5">
                   <input
                     type="checkbox"
@@ -407,14 +422,16 @@ export default function MapApp() {
                 <span className="min-w-0 flex-1 truncate">Tide outlook</span>
                 <span className="text-slate-400">›</span>
               </button>
-              <button
-                onClick={openTransit}
-                className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left text-sm hover:bg-white/5"
-              >
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                <span className="min-w-0 flex-1 truncate">Transit</span>
-                <span className="text-slate-400">›</span>
-              </button>
+              {city.layers.transit && (
+                <button
+                  onClick={openTransit}
+                  className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left text-sm hover:bg-white/5"
+                >
+                  <span className="h-2 w-2 rounded-full bg-amber-400" />
+                  <span className="min-w-0 flex-1 truncate">Transit</span>
+                  <span className="text-slate-400">›</span>
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -438,9 +455,10 @@ export default function MapApp() {
           ))}
         </datalist>
         <div className="pointer-events-auto mt-2 min-w-0">
-          <ConditionsBanner data={conditions} failed={conditionsFailed} onOpenTides={openTides} transitWeather={(transit?.alerts ?? []).some((a) => a.kind === "advisory" && a.weatherRelated)} onOpenTransit={openTransit} />
+          <ConditionsBanner city={city} data={conditions} failed={conditionsFailed} onOpenTides={openTides} transitWeather={city.layers.transit && (transit?.alerts ?? []).some((a) => a.kind === "advisory" && a.weatherRelated)} onOpenTransit={openTransit} />
         </div>
         <div className="pointer-events-none mt-2 flex min-w-0 flex-col items-start gap-1">
+          <div className="pointer-events-none flex w-full min-w-0 items-center justify-between gap-2">
           <div
             role="group"
             aria-label="Show reports from the last"
@@ -460,6 +478,8 @@ export default function MapApp() {
               </button>
             ))}
           </div>
+          <CitySwitcher current={cityId} />
+          </div>
           {now > 0 && windowKey !== "all" && payload && reports.length === 0 && (
             <p className="pointer-events-auto max-w-full rounded-lg bg-slate-950/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10 backdrop-blur">
               No reports in the last {windowDef.label}. That doesn&apos;t mean no flooding.
@@ -470,38 +490,39 @@ export default function MapApp() {
 
       {/* Legend + disclaimer */}
       <footer className={`pointer-events-none absolute bottom-3 left-3 right-16 min-w-0 pb-[env(safe-area-inset-bottom)] ${sheet ? "hidden" : ""}`}>
-        {now > 0 && <ReportFeed reports={reports} failed={reportsFailed && !payload} now={now} open={feedOpen} onToggle={() => setFeedOpen((o) => !o)} onSelect={openReport} />}
+        {now > 0 && <ReportFeed note={city.id === "sf" ? undefined : payload?.note} reports={reports} failed={reportsFailed && !payload} now={now} open={feedOpen} onToggle={() => setFeedOpen((o) => !o)} onSelect={openReport} />}
         <div className="pointer-events-auto mb-2 inline-flex max-w-full flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
           <Legend dot="bg-rose-500" label="Observed" sub="X / news" />
           <Legend dot="bg-amber-400" label="Official" sub="NWS / NOAA" />
           <Legend dot="bg-sky-400" label="Modeled" sub="risk zones" />
         </div>
         <p className="text-[10px] leading-tight text-slate-300 [text-shadow:0_1px_2px_#000]">
-          Informational, not an official safety tool. Follow NWS / AlertSF / 511. No reports ≠ no flooding.
+          {city.disclaimer}
         </p>
       </footer>
 
-      {sheet?.type === "report" && <ReportSheet report={sheet.report} onClose={() => setSheet(null)} />}
+      {sheet?.type === "report" && <ReportSheet city={city} report={sheet.report} onClose={() => setSheet(null)} />}
       {sheet?.type === "chp" &&
         (() => {
           const inc = (conditions?.roadIncidents ?? []).find((x) => x.id === sheet.id);
           return inc ? <ChpSheet incident={inc} now={now} onClose={() => setSheet(null)} /> : null;
         })()}
-      {sheet?.type === "help" && <HelpSheet sandbags={sandbags} onShowSandbags={showSandbags} onClose={() => setSheet(null)} />}
-      {sheet?.type === "tides" && <TideSheet onClose={() => setSheet(null)} />}
-      {sheet?.type === "transit" && <TransitSheet data={transit} failed={transitFailed} now={now} onClose={() => setSheet(null)} />}
+      {sheet?.type === "help" && <HelpSheet city={city} sandbags={sandbags} onShowSandbags={showSandbags} onClose={() => setSheet(null)} />}
+      {sheet?.type === "tides" && <TideSheet city={city} onClose={() => setSheet(null)} />}
+      {sheet?.type === "transit" && city.layers.transit && <TransitSheet data={transit} failed={transitFailed} now={now} onClose={() => setSheet(null)} />}
       {sheet?.type === "sandbag" &&
         (() => {
           // Keep an open sheet alive after its event ends (no blank sheet): show "Event ended".
           let s: SandbagView | undefined = sandbags.find((x) => x.id === sheet.id);
           if (!s) {
-            const site = SANDBAG_SITES.find((x) => x.id === sheet.id);
+            const site = city.sandbags.sites.find((x) => x.id === sheet.id);
             if (site) s = { ...site, status: { label: "Event ended", open: false, upcoming: false } };
           }
-          return s ? <SandbagSheet site={s} onClose={() => setSheet(null)} /> : null;
+          return s ? <SandbagSheet city={city} site={s} onClose={() => setSheet(null)} /> : null;
         })()}
       {sheet?.type === "nhood" && (
         <RiskCard
+          city={city}
           name={sheet.name}
           risk={risk}
           reports={nhoodReports}
@@ -511,6 +532,33 @@ export default function MapApp() {
         />
       )}
     </main>
+  );
+}
+
+function CitySwitcher({ current }: { current: string }) {
+  const items = [
+    { id: "sf", label: "SF", href: "/" },
+    { id: "la", label: "LA", href: "/la" },
+  ];
+  return (
+    <nav
+      aria-label="City"
+      className="pointer-events-auto flex shrink-0 items-center gap-0.5 rounded-xl bg-slate-950/80 p-0.5 text-xs shadow-lg ring-1 ring-white/10 backdrop-blur"
+    >
+      {items.map((c) => (
+        <Link
+          key={c.id}
+          href={c.href}
+          prefetch={false}
+          aria-current={current === c.id ? "page" : undefined}
+          className={`flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2 font-semibold ${
+            current === c.id ? "bg-sky-500/30 text-sky-100 ring-1 ring-sky-400/50" : "text-slate-300"
+          }`}
+        >
+          {c.label}
+        </Link>
+      ))}
+    </nav>
   );
 }
 

@@ -46,4 +46,7 @@ export interface Hotspot {
   lng: number;
   lat: number;
   why: string;
+  /** Where the claim came from (shown as a link). */
+  source?: string;
+  sourceTitle?: string;
 }

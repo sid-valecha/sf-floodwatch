@@ -1,21 +1,11 @@
 "use client";
 
-import {
-  ADOPT_A_DRAIN,
-  ALERTSF,
-  FLOODWATER_GRANT,
-  HAZARD_DASHBOARD,
-  REPORT_FLOODING,
-  SANDBAG_RULES,
-  SANDBAG_SOURCE,
-  SFPUC_FLOOD_MAP,
-  type SandbagView,
-} from "@/lib/resources";
+import type { CityConfig } from "@/lib/cities";
+import type { SandbagView } from "@/lib/resources";
 import type { RoadIncident } from "@/lib/conditions/types";
 import { formatAge } from "@/lib/freshness";
 import {
   SOURCE_LABEL,
-  TIDE_STATION_URL,
   dayLabel,
   highestUpcoming,
   levelFor,
@@ -32,19 +22,20 @@ const shell =
 const card = "max-h-[70dvh] overflow-y-auto rounded-2xl bg-slate-950/95 p-4 shadow-2xl ring-1 ring-white/10 backdrop-blur";
 
 /** OFFICIAL: report flooding to 311 (amber outline). Used in RiskCard and ReportSheet. */
-export function ReportFloodingButton() {
+export function ReportFloodingButton({ city }: { city: CityConfig }) {
+  const r = city.help.report;
   return (
     <div className="mt-3">
       <a
-        href={`tel:${REPORT_FLOODING.phone}`}
+        href={`tel:${r.phone}`}
         className="flex min-h-11 items-center justify-center rounded-lg border border-amber-400 px-3 text-sm font-semibold text-amber-300 hover:bg-amber-400/10"
       >
-        Report flooding here · call 311
+        Report flooding here · call {r.phone}
       </a>
       <p className="mt-1 text-[11px] text-slate-400">
-        Emergency? Call {REPORT_FLOODING.emergency}.{" "}
-        <a href={REPORT_FLOODING.page} target="_blank" rel="noopener noreferrer" className={LINK}>
-          Report online (sf.gov) ↗
+        Emergency? Call {r.emergency}.{" "}
+        <a href={r.page} target="_blank" rel="noopener noreferrer" className={LINK}>
+          {r.buttonLabel}
         </a>
       </p>
     </div>
@@ -62,7 +53,7 @@ function Head({ title, onClose }: { title: string; onClose: () => void }) {
   );
 }
 
-export function SandbagSheet({ site, onClose }: { site: SandbagView; onClose: () => void }) {
+export function SandbagSheet({ city, site, onClose }: { city: CityConfig; site: SandbagView; onClose: () => void }) {
   return (
     <div className={shell}>
       <div className={card}>
@@ -85,10 +76,10 @@ export function SandbagSheet({ site, onClose }: { site: SandbagView; onClose: ()
             {site.notes ? ` · ${site.notes}` : ""}
           </dd>
           <dt>Rules</dt>
-          <dd className="text-slate-200">{SANDBAG_RULES}</dd>
+          <dd className="text-slate-200">{city.help.sandbags.rules}</dd>
         </dl>
-        <a href={SANDBAG_SOURCE} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${LINK}`}>
-          Source: sf.gov/urban-flooding ↗
+        <a href={city.help.sandbags.links[0]?.url} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${LINK}`}>
+          Source: {city.help.sandbags.links[0]?.label}
         </a>
       </div>
     </div>
@@ -140,15 +131,13 @@ const nowPt = () => {
     hm: n.toLocaleTimeString("en-GB", { timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
   };
 };
-const NWS_FORECAST_URL = "https://forecast.weather.gov/MapClick.php?lat=37.7749&lon=-122.4194";
-
-export function TideSheet({ onClose }: { onClose: () => void }) {
+export function TideSheet({ city, onClose }: { city: CityConfig; onClose: () => void }) {
   const [outlook, setOutlook] = useState<TideOutlook | null>(null);
   const [now, setNow] = useState<{ ymd: string; hm: string } | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/tides")
+    fetch(`/api/tides?city=${city.id}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("tides"))))
       .then((o: TideOutlook) => {
         if (cancelled) return;
@@ -161,7 +150,7 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [city.id]);
   const unavailable = error || outlook?.failed || (outlook && outlook.days.length === 0);
   const days = outlook?.days ?? [];
   const thr = outlook?.minorFloodFt ?? 0;
@@ -190,7 +179,7 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
         {unavailable && (
           <p className="mt-3 text-sm text-slate-300">
             Tide predictions are unavailable right now.{" "}
-            <a href={TIDE_STATION_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
+            <a href={city.tide.stationUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
               NOAA station page ↗
             </a>
           </p>
@@ -217,7 +206,7 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
               <p className="mt-2 rounded-lg bg-amber-400/10 p-2 text-xs leading-snug text-amber-200">
                 The NWS has a coastal flood alert in effect ({alertNames.join(", ")}) but gave no tide heights we could read. The bars
                 exclude surge, so water may run higher than shown.{" "}
-                <a href={NWS_FORECAST_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
+                <a href={city.nws.forecastUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
                   NWS forecast ↗
                 </a>
               </p>
@@ -327,14 +316,10 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
             </ul>
           </>
         )}
-        <p className="mt-3 text-xs leading-snug text-slate-300">
-          Low-lying shoreline areas (Embarcadero, Mission Creek, Islais Creek, Marina, Ocean Beach parking) face the most risk around
-          these high tides, especially with rain or storm surge. NOAA predictions are astronomical only and exclude surge. NWS forecasts
-          are long range and can change; high tide timing can differ by up to 90 minutes around the Bay.
-        </p>
+        <p className="mt-3 text-xs leading-snug text-slate-300">{city.tide.note}</p>
         <p className="mt-2 text-xs">
-          <a href={TIDE_STATION_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
-            NOAA tide predictions, San Francisco (9414290) ↗
+          <a href={city.tide.stationUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+            NOAA tide predictions, {city.tide.stationLabel} ({city.tide.station}) ↗
           </a>
           <span className="block text-slate-400">Flood level: NWS minor coastal flood threshold, converted from station datum to MLLW.</span>
         </p>
@@ -421,15 +406,29 @@ export function TransitSheet({ data, failed, now, onClose }: { data: TransitPayl
 }
 
 export function HelpSheet({
+  city,
   sandbags,
   onShowSandbags,
   onClose,
 }: {
+  city: CityConfig;
   sandbags: SandbagView[];
   onShowSandbags: () => void;
   onClose: () => void;
 }) {
   const best = sandbags.find((s) => s.status.open) ?? sandbags[0];
+  const h = city.help;
+  const ext = (l: { label: string; url: string; internal?: boolean }) =>
+    l.internal ? (
+      <a key={l.url} href={l.url} className={LINK}>
+        {l.label}
+      </a>
+    ) : (
+      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+        {l.label}
+      </a>
+    );
+  const sandbagLinks = h.sandbags.links.flatMap((l, i) => (i === 0 ? [ext(l)] : [" · ", ext(l)]));
   return (
     <div className={shell}>
       <div className={card}>
@@ -440,13 +439,21 @@ export function HelpSheet({
           <li className="flex gap-2">
             <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" />
             <span>
-              <b>Observed</b> <span className="text-slate-300">· reports from X and news, with photos. Fades as it ages.</span>
+              <b>Observed</b>{" "}
+              <span className="text-slate-300">
+                {city.layers.snapshotBadge
+                  ? "· reports from X and news, with photos. Fades as it ages."
+                  : "· reports from X, with photos. Fades as it ages. Not on for this city yet."}
+              </span>
             </span>
           </li>
           <li className="flex gap-2">
             <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400" />
             <span>
-              <b>Official</b> <span className="text-slate-300">· NWS, NOAA, sf.gov and CHP: alerts, tides, sandbag sites, CHP roadway flooding incidents.</span>
+              <b>Official</b>{" "}
+              <span className="text-slate-300">
+                · {city.officialSources}: alerts, tides, {city.layers.sandbagPins ? "sandbag sites, " : ""}CHP roadway flooding incidents.
+              </span>
             </span>
           </li>
           <li className="flex gap-2">
@@ -460,56 +467,51 @@ export function HelpSheet({
         <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-amber-300">What to do (official)</p>
         <ul className="space-y-2 text-sm">
           <li>
-            <b>Get alerts.</b> {ALERTSF.text}{" "}
-            <a href={ALERTSF.sms} className={LINK}>
-              Text now
-            </a>{" "}
-            ·{" "}
-            <a href={ALERTSF.web} target="_blank" rel="noopener noreferrer" className={LINK}>
-              alertsf.org ↗
-            </a>
+            <b>Get alerts.</b> {h.alerts.text}{" "}
+            {h.alerts.actions.flatMap((a, i) => (i === 0 ? [ext(a)] : [" · ", ext(a)]))}
           </li>
           <li>
             <b>Report flooding.</b> Call{" "}
-            <a href={`tel:${REPORT_FLOODING.phone}`} className={LINK}>
-              311
+            <a href={`tel:${h.report.phone}`} className={LINK}>
+              {h.report.phone}
             </a>{" "}
-            ({REPORT_FLOODING.phoneOutsideSF} outside SF) or{" "}
-            <a href={REPORT_FLOODING.page} target="_blank" rel="noopener noreferrer" className={LINK}>
-              report online ↗
+            ({h.report.phoneNote}) or{" "}
+            <a href={h.report.page} target="_blank" rel="noopener noreferrer" className={LINK}>
+              {h.report.onlineLabel}
             </a>
-            . Emergency? Call {REPORT_FLOODING.emergency}.
+            . Emergency? Call {h.report.emergency}.
           </li>
           <li>
             <b>Sandbags.</b>{" "}
-            {best ? (
+            {city.layers.sandbagPins ? (
               <>
-                {best.name}: {best.status.label}.{" "}
+                {best ? (
+                  <>
+                    {best.name}: {best.status.label}.{" "}
+                  </>
+                ) : (
+                  "No upcoming sites listed. "
+                )}
+                <button onClick={onShowSandbags} className={LINK}>
+                  See map
+                </button>
+                {" · "}
+                {sandbagLinks}
               </>
             ) : (
-              "No upcoming sites listed. "
+              <>
+                {h.sandbags.text}{" "}
+                <span className="block pt-0.5">{sandbagLinks}</span>
+              </>
             )}
-            <button onClick={onShowSandbags} className={LINK}>
-              See map
-            </button>
-            {" · "}
-            <a href={SANDBAG_SOURCE} target="_blank" rel="noopener noreferrer" className={LINK}>
-              sf.gov/urban-flooding ↗
-            </a>
-            <span className="block text-xs text-slate-400">{SANDBAG_RULES}</span>
+            {h.sandbags.rules && <span className="block text-xs text-slate-400">{h.sandbags.rules}</span>}
           </li>
-          <li>
-            <b>Adopt a Drain.</b>{" "}
-            <a href={ADOPT_A_DRAIN} target="_blank" rel="noopener noreferrer" className={LINK}>
-              adoptadrain.sfwater.org ↗
-            </a>
-          </li>
-          <li>
-            <b>Property owner?</b>{" "}
-            <a href={FLOODWATER_GRANT} target="_blank" rel="noopener noreferrer" className={LINK}>
-              Floodwater Grant, up to $100k ↗
-            </a>
-          </li>
+          {h.extras.map((x) => (
+            <li key={x.link.url}>
+              <b>{x.lead}</b> {x.text ? <>{x.text} </> : null}
+              {ext(x.link)}
+            </li>
+          ))}
         </ul>
 
         <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-amber-300">Tides</p>
@@ -520,29 +522,24 @@ export function HelpSheet({
           push water higher.
         </p>
 
-        <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-amber-300">Transit</p>
-        <p className="text-sm text-slate-300">
-          <b className="text-slate-100">Transit</b> (Layers menu) lists official BART service advisories and elevator status. Muni, Caltrain and
-          ferry alerts are coming soon.
-        </p>
+        {city.layers.transit && (
+          <>
+            <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-amber-300">Transit</p>
+            <p className="text-sm text-slate-300">
+              <b className="text-slate-100">Transit</b> (Layers menu) lists official BART service advisories and elevator status. Muni, Caltrain and
+              ferry alerts are coming soon.
+            </p>
+          </>
+        )}
 
         <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-sky-300">Official maps</p>
         <ul className="space-y-1 text-sm">
-          <li>
-            <a href={SFPUC_FLOOD_MAP} target="_blank" rel="noopener noreferrer" className={LINK}>
-              SFPUC 100-Year Storm Flood Risk Map ↗
-            </a>
-          </li>
-          <li>
-            <a href={HAZARD_DASHBOARD} target="_blank" rel="noopener noreferrer" className={LINK}>
-              SF Storm and Flood Hazard dashboard ↗
-            </a>
-          </li>
+          {h.maps.map((m) => (
+            <li key={m.url}>{ext(m)}</li>
+          ))}
         </ul>
 
-        <p className="mt-4 text-[11px] leading-snug text-slate-500">
-          Informational, not an official safety tool. Follow NWS / AlertSF / 511. No reports ≠ no flooding.
-        </p>
+        <p className="mt-4 text-[11px] leading-snug text-slate-500">{city.disclaimer}</p>
       </div>
     </div>
   );

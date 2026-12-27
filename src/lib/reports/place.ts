@@ -1,10 +1,27 @@
 // Placement: Nominatim geocode for cross streets, else neighborhood centroid + ~150 m offset.
-import geocodeSeed from "../../../data/geocode-cache.json";
-import centroids from "./centroids.json";
+import geocodeSeed from "../../../data/geocode-cache.json" with { type: "json" };
+import centroids from "./centroids.json" with { type: "json" };
+import laCentroids from "../../../data/la/centroids.json" with { type: "json" };
+import laCity from "../../../data/la/city.json" with { type: "json" };
 
-export const CENTROIDS = centroids as unknown as Record<string, [number, number]>;
-const NOMINATIM =
-  "https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=-122.52,37.83,-122.35,37.70&bounded=1";
+type Centroids = Record<string, [number, number]>;
+
+/** Everything placement needs per city. Unknown city ids place nothing (no silent SF fallback). */
+interface Place {
+  centroids: Centroids;
+  /** Appended to a cross street for geocoding and for the cache key. */
+  suffix: string;
+  viewbox: string;
+}
+const PLACES: Record<string, Place> = {
+  sf: { centroids: centroids as unknown as Centroids, suffix: "San Francisco, CA", viewbox: "-122.52,37.83,-122.35,37.70" },
+  la: { centroids: laCentroids as unknown as Centroids, suffix: "Los Angeles, CA", viewbox: laCity.geocoder.viewbox },
+};
+
+/** Neighborhood -> [lng, lat] for a city ({} for an unknown city). */
+export const centroidsFor = (cityId: string): Centroids => PLACES[cityId]?.centroids ?? {};
+export const CENTROIDS = PLACES.sf.centroids; // San Francisco; kept for the snapshot script
+const NOMINATIM = "https://nominatim.openstreetmap.org/search?format=json&limit=1";
 const UA = "flood-map/1.0"; // generic on purpose: never put personal contact details in outbound requests
 
 /** query -> [lng, lat] or null (known miss). Seeded from data/geocode-cache.json. */
@@ -15,21 +32,26 @@ export const geocodeCache = new Map<string, [number, number] | null>(
 let lastCall = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-const cacheKey = (crossStreet: string) => `${crossStreet}, San Francisco, CA`.toLowerCase();
+/** `<street>, <city>, ca` lower-cased. SF's keys match the seeded cache file; every city has its own namespace. */
+export const cacheKey = (crossStreet: string, cityId = "sf") => `${crossStreet}, ${PLACES[cityId].suffix}`.toLowerCase();
 
-export function isGeocodeCached(crossStreet: string) {
-  return geocodeCache.has(cacheKey(crossStreet));
+export function isGeocodeCached(crossStreet: string, cityId = "sf") {
+  return !!PLACES[cityId] && geocodeCache.has(cacheKey(crossStreet, cityId));
 }
 
-export async function geocode(crossStreet: string, signal?: AbortSignal): Promise<[number, number] | null> {
-  const q = `${crossStreet}, San Francisco, CA`;
-  const key = cacheKey(crossStreet);
+/** Request URL for one lookup (exported for tests). */
+export const geocodeUrl = (crossStreet: string, cityId = "sf") =>
+  `${NOMINATIM}&viewbox=${PLACES[cityId].viewbox}&bounded=1&q=${encodeURIComponent(`${crossStreet}, ${PLACES[cityId].suffix}`)}`;
+
+export async function geocode(crossStreet: string, signal?: AbortSignal, cityId = "sf"): Promise<[number, number] | null> {
+  if (!PLACES[cityId]) return null;
+  const key = cacheKey(crossStreet, cityId);
   if (geocodeCache.has(key)) return geocodeCache.get(key)!;
   const wait = lastCall + 1100 - Date.now();
   if (wait > 0) await sleep(wait);
   lastCall = Date.now();
   try {
-    const res = await fetch(`${NOMINATIM}&q=${encodeURIComponent(q)}`, {
+    const res = await fetch(geocodeUrl(crossStreet, cityId), {
       headers: { "User-Agent": UA },
       signal: signal ? AbortSignal.any([AbortSignal.timeout(5000), signal]) : AbortSignal.timeout(5000),
     });
@@ -50,8 +72,8 @@ function hash(s: string) {
 }
 
 /** Neighborhood centroid plus a deterministic ~100-200 m offset (stable across refreshes). */
-export function centroidPoint(neighborhood: string, seed: string): [number, number] | null {
-  const c = CENTROIDS[neighborhood];
+export function centroidPoint(neighborhood: string, seed: string, cityId = "sf"): [number, number] | null {
+  const c = centroidsFor(cityId)[neighborhood];
   if (!c) return null;
   const angle = hash(seed) * 2 * Math.PI;
   const r = 100 + hash(seed + "r") * 100;

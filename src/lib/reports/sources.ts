@@ -9,12 +9,14 @@ export interface RawPost {
   imageUrls: string[];
 }
 
-/** One city's paid-report settings. `sf` is the only entry (see cities.ts). */
+/** One city's paid-report settings (see cities.ts). */
 export interface ReportsCity {
   id: string;
   name: string; // used in prompts, e.g. "San Francisco"
   query: string; // X recent-search query
   nwsPoint: string; // "lat,lon" for the NWS alert lookup
+  /** All points to check when one is not enough (a large city). Defaults to [nwsPoint]. */
+  nwsPoints?: string[];
   neighborhoods: string[];
 }
 

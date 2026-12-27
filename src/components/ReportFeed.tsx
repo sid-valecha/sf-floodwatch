@@ -15,6 +15,7 @@ function Thumb({ r }: { r: Report }) {
 }
 
 export function ReportFeed({
+  note,
   reports,
   failed = false,
   now,
@@ -22,6 +23,8 @@ export function ReportFeed({
   onToggle,
   onSelect,
 }: {
+  /** Why there is no live data (only passed for a city with no live source). */
+  note?: string;
   reports: Report[]; // newest first
   failed?: boolean;
   now: number;
@@ -33,14 +36,19 @@ export function ReportFeed({
   const label = unavailable
     ? "Reports unavailable · retrying"
     : reports.length === 0
-      ? "No reports yet"
+      ? note
+        ? "No live reports"
+        : "No reports yet"
       : `${reports.length} report${reports.length === 1 ? "" : "s"} · latest ${formatAge(reports[0].createdAt, now)}`;
   return (
     <div className="pointer-events-auto mb-2 w-[min(22rem,100%)]">
       {open && (
         <div className="mb-2 max-h-[45dvh] overflow-y-auto rounded-xl bg-slate-950/90 p-1 shadow-xl ring-1 ring-white/10 backdrop-blur">
           {reports.length === 0 ? (
-            <p className="p-3 text-xs text-slate-300">No flood reports right now. That doesn&apos;t mean streets are dry.</p>
+            <p className="p-3 text-xs text-slate-300">
+              {note ? `${note} ` : "No flood reports right now. "}
+              {note ? "No reports does not mean no flooding." : "That doesn't mean streets are dry."}
+            </p>
           ) : (
             reports.map((r) => (
               <button

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { getCity } from "@/lib/cities";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,9 +13,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// Default (and `/`): San Francisco. /la sets its own title and description.
 export const metadata: Metadata = {
-  title: "SF Flood Watch",
-  description: "Live map of San Francisco flood reports and flood risk during the storm.",
+  title: getCity("sf").title,
+  description: getCity("sf").description,
 };
 
 export const viewport: Viewport = {

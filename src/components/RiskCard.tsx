@@ -3,6 +3,7 @@
 import { formatAge, freshnessOpacity } from "@/lib/freshness";
 import type { RiskResult } from "@/lib/risk";
 import type { Report } from "@/lib/types";
+import type { CityConfig } from "@/lib/cities";
 import { ReportFloodingButton } from "./HelpSheet";
 
 const PILL = {
@@ -14,6 +15,7 @@ const PILL = {
 const DOT = { modeled: "bg-sky-400", official: "bg-amber-400", observed: "bg-rose-500" } as const;
 
 export function RiskCard({
+  city,
   name,
   risk,
   reports,
@@ -21,6 +23,7 @@ export function RiskCard({
   onSelectReport,
   onClose,
 }: {
+  city: CityConfig;
   name: string;
   risk: RiskResult | null;
   reports: Report[];
@@ -64,6 +67,8 @@ export function RiskCard({
           </p>
         )}
 
+        {city.risk.modelNote && <p className="mt-2 text-xs leading-snug text-slate-300">{city.risk.modelNote}</p>}
+
         <div className="mt-3">
           <p className="mb-1 text-[10px] uppercase tracking-wide text-rose-300">Observed reports here</p>
           {reports.length === 0 ? (
@@ -90,7 +95,7 @@ export function RiskCard({
           )}
         </div>
 
-        <ReportFloodingButton />
+        <ReportFloodingButton city={city} />
 
         <p className="mt-3 text-[11px] leading-snug text-slate-500">
           Risk estimate from modeled zones + forecast + reports. Not a prediction. No reports ≠ no flooding.

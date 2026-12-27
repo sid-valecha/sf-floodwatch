@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { formatAge } from "@/lib/freshness";
 import type { Report } from "@/lib/types";
+import type { CityConfig } from "@/lib/cities";
 import { ReportFloodingButton } from "./HelpSheet";
 
 const LOCATED_BY: Record<Report["locationEvidence"], string> = {
@@ -12,7 +13,7 @@ const LOCATED_BY: Record<Report["locationEvidence"], string> = {
   neighborhood: "Neighborhood-level only",
 };
 
-export function ReportSheet({ report: r, onClose }: { report: Report; onClose: () => void }) {
+export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; report: Report; onClose: () => void }) {
   const isNews = r.source === "news";
   const [imgBad, setImgBad] = useState(false);
   return (
@@ -78,7 +79,7 @@ export function ReportSheet({ report: r, onClose }: { report: Report; onClose: (
           >
             {isNews ? "Open article ↗" : "Open source ↗"}{r.author ? ` ${isNews ? "· " : "@"}${r.author}` : ""}
           </a>
-          <ReportFloodingButton />
+          <ReportFloodingButton city={city} />
         </div>
       </div>
     </div>

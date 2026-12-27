@@ -2,7 +2,7 @@
 import type { LocationEvidence, Report } from "../types";
 import { extract, type Extraction } from "./extract";
 import { mergeIncidents } from "./group";
-import { CENTROIDS, centroidPoint, geocode, isGeocodeCached } from "./place";
+import { centroidPoint, centroidsFor, geocode, isGeocodeCached } from "./place";
 import type { RawPost, ReportsCity } from "./sources";
 import { refreshCity, type PlacedItem, type RefreshDeps } from "../spend/refresh";
 import { storeFromEnv, type SpendStore } from "../spend/store";
@@ -28,6 +28,7 @@ function evidence(raw: string): LocationEvidence {
 }
 
 async function toReport(
+  cityId: string,
   post: RawPost,
   x: Extraction,
   allowGeocode: boolean,
@@ -37,9 +38,9 @@ async function toReport(
   let point: [number, number] | null = null;
   let approximate = false;
   let locationEvidence = evidence(x.location_evidence);
-  if (x.cross_street && allowGeocode) point = await geocode(x.cross_street, signal);
+  if (x.cross_street && allowGeocode) point = await geocode(x.cross_street, signal, cityId);
   if (!point) {
-    point = centroidPoint(neighborhood, post.id);
+    point = centroidPoint(neighborhood, post.id, cityId);
     approximate = true;
     if (!x.cross_street) locationEvidence = "neighborhood";
   }
@@ -69,18 +70,19 @@ async function toReport(
 /** Placement for analysed posts: only real flooding in the city's fixed neighborhood list is kept. */
 export async function placeItems(city: ReportsCity, posts: RawPost[], items: Extraction[], signal?: AbortSignal): Promise<PlacedItem[]> {
   const byId = new Map(posts.map((p) => [p.id, p]));
-  const kept = items.filter((i) => i.is_flooding && i.neighborhood && city.neighborhoods.includes(i.neighborhood) && CENTROIDS[i.neighborhood]);
+  const centroids = centroidsFor(city.id);
+  const kept = items.filter((i) => i.is_flooding && i.neighborhood && city.neighborhoods.includes(i.neighborhood) && centroids[i.neighborhood]);
   const placed: PlacedItem[] = [];
   let lookups = 0;
   for (const x of kept) {
     const post = byId.get(x.post_id);
     if (!post) continue;
     let allow = !signal?.aborted;
-    if (allow && x.cross_street && !isGeocodeCached(x.cross_street)) {
+    if (allow && x.cross_street && !isGeocodeCached(x.cross_street, city.id)) {
       allow = lookups < MAX_GEOCODES;
       if (allow) lookups++;
     }
-    const report = await toReport(post, x, allow, signal);
+    const report = await toReport(city.id, post, x, allow, signal);
     if (report) placed.push({ report, incidentKey: x.incident_key || null });
   }
   return placed;

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ConditionsPayload } from "@/lib/conditions/types";
+import type { CityConfig } from "@/lib/cities";
 import { tideBannerLine, type TideOutlook } from "@/lib/conditions/tides";
 
 const PT = "America/Los_Angeles";
@@ -16,12 +17,14 @@ function hour(iso: string, withMinutes = false): string {
 
 /** OFFICIAL info (NWS + NOAA): amber, collapsible, one line by default. */
 export function ConditionsBanner({
+  city,
   data,
   failed: fetchFailed = false,
   onOpenTides,
   transitWeather = false,
   onOpenTransit,
 }: {
+  city: CityConfig;
   data: ConditionsPayload | null;
   failed?: boolean;
   onOpenTides?: () => void;
@@ -34,7 +37,7 @@ export function ConditionsBanner({
   useEffect(() => {
     let cancelled = false;
     const load = () =>
-      fetch("/api/tides")
+      fetch(`/api/tides?city=${city.id}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((o: TideOutlook | null) => {
           if (cancelled || !o) return;
@@ -50,7 +53,7 @@ export function ConditionsBanner({
       cancelled = true;
       clearInterval(t);
     };
-  }, []);
+  }, [city.id]);
 
   if (!data) {
     return (
@@ -100,11 +103,12 @@ export function ConditionsBanner({
       {open && (
         <div className="space-y-2 border-t border-white/10 px-2.5 py-2">
           {alerts.length === 0 ? (
-            <p className="text-slate-300">No active NWS alerts for downtown San Francisco.</p>
+            <p className="text-slate-300">No active NWS alerts for {city.nws.areaName}.</p>
           ) : (
             alerts.map((a) => (
-              <div key={a.event + a.ends}>
+              <div key={a.id ?? a.event + a.ends}>
                 <p className="font-semibold text-amber-300">{a.event}</p>
+                {a.area && <p className="text-slate-400">Area: {a.area}</p>}
                 {a.headline && <p className="text-slate-300">{a.headline}</p>}
               </div>
             ))

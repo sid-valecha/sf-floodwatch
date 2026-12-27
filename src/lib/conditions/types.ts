@@ -1,9 +1,13 @@
 export interface NwsAlert {
+  /** NWS alert id; used to de-duplicate alerts seen from several points. */
+  id?: string;
   event: string;
   headline: string | null;
   severity: string | null;
   ends: string | null;
   url: string;
+  /** Affected area (NWS areaDesc). Only set for cities that show it. */
+  area?: string;
 }
 
 export interface HourlyPoint {
@@ -29,7 +33,7 @@ export interface TideInfo {
   nextHigh: { time: string; heightFt: number } | null; // time ISO (UTC)
 }
 
-export type ConditionsSource = "nws-alerts" | "nws-forecast" | "noaa-water-level" | "noaa-predictions";
+export type ConditionsSource = "nws-alerts" | "nws-alerts-partial" | "nws-forecast" | "noaa-water-level" | "noaa-predictions";
 
 export interface ConditionsPayload {
   fetchedAt: string;

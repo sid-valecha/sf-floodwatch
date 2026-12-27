@@ -1,6 +1,9 @@
 // Active NWS alerts for one or more points, merged and de-duplicated by alert id.
 // No next/* imports so node --test can load it. `fetchFn` is injected in tests.
 
+// @ts-expect-error TS5097: extension import is required at runtime by node --test
+import { geometryTouchesBox, type Box } from "../geo.ts";
+
 export interface AlertFeature {
   id?: string;
   geometry?: GeoJSON.Geometry | null;
@@ -12,6 +15,17 @@ export interface MergedAlerts {
   /** Points whose request failed (network, HTTP error, bad payload). */
   failedPoints: number;
   totalPoints: number;
+}
+
+/**
+ * A lookup is either "lat,lon", or "zone:<UGC>@minLng,minLat,maxLng,maxLat". NWS files small storm-based polygons
+ * (Flash Flood Warnings) under the county code, and they can fall between the city's points. A zone lookup keeps only
+ * alerts that have a polygon touching the box; area-wide alerts still come from the points.
+ */
+export function parseLookup(l: string): { query: string; box: Box | null } {
+  const m = /^zone:([A-Z]{3}\d{3})@(.+)$/.exec(l);
+  if (!m) return { query: `point=${l}`, box: null };
+  return { query: `zone=${m[1]}`, box: m[2].split(",").map(Number) as unknown as Box };
 }
 
 const UA = "flood-map/1.0"; // generic on purpose: never put personal contact details in outbound requests
@@ -44,8 +58,9 @@ export async function fetchMergedAlerts(
   timeoutMs = 6000,
 ): Promise<MergedAlerts> {
   const results = await Promise.allSettled(
-    points.map(async (point) => {
-      const res = await fetchFn(`https://api.weather.gov/alerts/active?point=${point}`, {
+    points.map(async (lookup) => {
+      const { query, box } = parseLookup(lookup);
+      const res = await fetchFn(`https://api.weather.gov/alerts/active?${query}`, {
         headers: { "User-Agent": UA, Accept: "application/geo+json, application/json" },
         signal: AbortSignal.timeout(timeoutMs),
         cache: "no-store",
@@ -53,7 +68,8 @@ export async function fetchMergedAlerts(
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const j = (await res.json()) as { features?: unknown };
       if (!Array.isArray(j.features)) throw new Error("bad alerts payload");
-      return j.features as AlertFeature[];
+      const list = j.features as AlertFeature[];
+      return box ? list.filter((f) => !!f.geometry && geometryTouchesBox(f.geometry as { type: string; coordinates: unknown }, box)) : list;
     }),
   );
   const lists: AlertFeature[][] = [];

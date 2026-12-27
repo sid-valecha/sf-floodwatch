@@ -54,6 +54,7 @@ async function fetchAlerts(city: ServerCity, fetchFn: typeof fetch = fetch) {
     const id = p.id ?? f.id;
     if (typeof id === "string") a.id = id;
     if (city.showAlertArea && typeof p.areaDesc === "string" && p.areaDesc) a.area = p.areaDesc;
+    if (city.showAlertArea && f.geometry) a.geometry = f.geometry;
     return a;
   });
   const features = merged.features

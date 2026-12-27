@@ -24,6 +24,16 @@ export function pointInGeometry(lng: number, lat: number, g: { type: string; coo
   return false;
 }
 
+export type Box = [minLng: number, minLat: number, maxLng: number, maxLat: number];
+
+/** Does a polygon touch the box? True if a box corner or its center is inside the polygon, or a polygon vertex is inside the box. */
+export function geometryTouchesBox(g: { type: string; coordinates: unknown }, [x0, y0, x1, y1]: Box): boolean {
+  const probes = [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [(x0 + x1) / 2, (y0 + y1) / 2]];
+  if (probes.some(([x, y]) => pointInGeometry(x, y, g))) return true;
+  const polys = g.type === "Polygon" ? [g.coordinates as Ring[]] : g.type === "MultiPolygon" ? (g.coordinates as Ring[][]) : [];
+  return polys.some((p) => (p[0] ?? []).some(([x, y]) => x >= x0 && x <= x1 && y >= y0 && y <= y1));
+}
+
 export interface NhoodFeature {
   properties: { nhood?: string } | null;
   geometry: { type: string; coordinates: unknown };

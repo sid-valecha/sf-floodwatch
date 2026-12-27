@@ -48,7 +48,7 @@ test("LA server config contains no San Francisco point, station or dispatch", ()
   const dump = JSON.stringify(getServerCity("la"));
   for (const bad of [/37\.7/, /-122\./, /GGCC/, /9414290/, /San Francisco/, /\/data\/neighborhoods\.geojson/]) assert.doesNotMatch(dump, bad);
   const la = getServerCity("la");
-  assert.deepEqual(la.nwsPoints, ["34.0522,-118.2437", "34.0195,-118.4912", "33.7701,-118.1937", "34.1866,-118.4487"]);
+  assert.deepEqual(la.nwsPoints, ["34.0522,-118.2437", "34.0195,-118.4912", "33.7701,-118.1937", "34.1866,-118.4487", "zone:CAC037@-118.92,33.70,-118.06,34.34"]);
   assert.equal(la.tide.station, "9410660");
   assert.equal(la.tide.fallbackMinorFt, 7);
   assert.deepEqual(la.chp.dispatchCodes, ["LACC"]);
@@ -71,7 +71,7 @@ test("LA reports are not paid by default; SF is", () => {
   assert.deepEqual(paidCities({}).map((c: { id: string }) => c.id), ["sf"]);
   assert.deepEqual(paidCities({ PAID_CITIES: "sf" }).map((c: { id: string }) => c.id), ["sf"]);
   assert.deepEqual(paidCities({ PAID_CITIES: "la" }).map((c: { id: string }) => c.id), ["la"]);
-  assert.equal(CITIES.la.nwsPoints!.length, 4);
+  assert.equal(CITIES.la.nwsPoints!.length, 5);
   assert.ok(CITIES.la.neighborhoods.includes("Venice") || CITIES.la.neighborhoods.length > 100);
   assert.ok(!CITIES.la.neighborhoods.includes("Mission"));
   assert.ok(!/San Francisco|\bSoMa\b/.test(CITIES.la.query));

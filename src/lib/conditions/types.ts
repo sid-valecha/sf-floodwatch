@@ -8,6 +8,8 @@ export interface NwsAlert {
   url: string;
   /** Affected area (NWS areaDesc). Only set for cities that show it. */
   area?: string;
+  /** Polygon of a storm-based alert, for cities where it covers only part of the city. */
+  geometry?: GeoJSON.Geometry;
 }
 
 export interface HourlyPoint {

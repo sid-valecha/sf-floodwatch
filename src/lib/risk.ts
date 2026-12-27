@@ -1,5 +1,7 @@
 // Pure, explainable neighborhood risk scoring. No fetches, no Date.now (caller passes `now`).
 // Wording: "risk" only; never "safe". A zero score is still "Low risk".
+// @ts-expect-error TS5097: extension import is required at runtime by node --test
+import { geometryTouchesBox } from "./geo.ts";
 import type { Report } from "./types";
 import type { RoadIncident } from "./conditions/types";
 
@@ -17,7 +19,7 @@ export interface RiskConditions {
   rainInchesNext6h: number | null;
   nextHighTide: { time: string; ft: number } | null;
   /** Active NWS alerts (county-wide for SF). Optional so older callers still compile. */
-  alerts?: { event: string }[];
+  alerts?: { event: string; geometry?: { type: string } }[];
 }
 export interface RiskFactor {
   kind: "modeled" | "official" | "observed";
@@ -116,9 +118,10 @@ export function scoreNeighborhood(
     detail: rainBits.length ? rainBits.join(" · ") : "Rain forecast unavailable",
   });
 
-  // Official NWS flood alert (county-wide, applies to every neighborhood)
+  // Official NWS flood alert. Area-wide unless it carries a polygon, which counts only where it touches.
   const floodAlerts = (cond.alerts ?? []).filter(
-    (a) => /flood/i.test(a.event) && !(coastalOnlyCoastal && !stats.coastal && /coastal/i.test(a.event)),
+    (a) => /flood/i.test(a.event) && !(coastalOnlyCoastal && !stats.coastal && /coastal/i.test(a.event)) &&
+      (!a.geometry || geometryTouchesBox(a.geometry as { type: string; coordinates: unknown }, stats.bbox)),
   );
   if (floodAlerts.length) {
     const warning = floodAlerts.find((a) => /warning/i.test(a.event));

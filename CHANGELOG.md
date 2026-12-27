@@ -5,7 +5,14 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-27
 
-### 3:25pm: Tides now include storm surge
+### 3:45pm: Los Angeles is live
+- **LA Flood Watch** is at https://sf-floodwatch.vercel.app/la. Switch between SF and LA from the top of the map. The SF link hasn't changed.
+- What LA has: NWS alerts, rain radar, tides for the Port of LA gauge, FEMA flood zones, 7 known flood spots with sources, CHP road flooding, a risk card for 162 neighborhoods, and LA's own help info (311, NotifyLA, LAFD sandbags, burn-area links).
+- Flash flood warnings often cover just part of LA, so they only raise the risk score for the neighborhoods they touch.
+- Not on for LA yet: flood photos from X. The map says so, because no reports doesn't mean no flooding.
+- **Tweet angle:** "NWS expects heavy rain in LA Wednesday to Friday, with the biggest flood concern Thursday into Friday. So SF Flood Watch now covers LA too: official alerts, radar, tides, flood zones and a risk card for 162 neighborhoods."
+
+### 3:18pm: Tides now include storm surge
 - The **Tide outlook** used to show normal astronomical tides only. When NWS has a coastal flood alert out, the sheet now also shows the NWS forecast, which includes storm surge, as its own clearly labeled mark.
 - Right now that matters a lot: the tide tables say 5.7 ft for **Wed Dec 30, 4:49am**, while NWS forecasts **8.0 ft**, about 1 ft above the 7.04 ft minor flood level.
 - The banner leads with the highest tide forecast to reach the flood level, and the old Nov 23–27 king tide text is gone.

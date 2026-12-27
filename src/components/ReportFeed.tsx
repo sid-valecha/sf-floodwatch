@@ -37,7 +37,7 @@ export function ReportFeed({
     ? "Reports unavailable · retrying"
     : reports.length === 0
       ? note
-        ? "No live reports"
+        ? "X reports not on yet"
         : "No reports yet"
       : `${reports.length} report${reports.length === 1 ? "" : "s"} · latest ${formatAge(reports[0].createdAt, now)}`;
   return (

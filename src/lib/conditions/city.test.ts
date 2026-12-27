@@ -56,8 +56,8 @@ test("fetchTideOutlook for LA: station 9410660, all four NWS points, NOAA minor 
   assert.equal(a.surge, "ok");
   assert.equal(a.coastalAlerts.length, 1, "the same alert seen at four points is one alert");
   assert.equal(a.days[0].nwsFt, 7.4);
-  assert.equal(urls.filter((u) => u.includes("api.weather.gov")).length, 4);
-  for (const p of LA.nwsPoints) assert.ok(urls.includes(`https://api.weather.gov/alerts/active?point=${p}`));
+  assert.equal(urls.filter((u) => u.includes("api.weather.gov/alerts/active?point=")).length, 4);
+  for (const p of LA.nwsPoints.slice(0, 4)) assert.ok(urls.includes(`https://api.weather.gov/alerts/active?point=${p}`));
   assert.ok(urls.some((u) => u.includes("stations/9410660/floodlevels.json")));
   assert.ok(urls.some((u) => u.includes("station=9410660")));
   assert.ok(!urls.some((u) => u.includes("9414290") || u.includes("37.7749")), "no SF station or point in LA requests");

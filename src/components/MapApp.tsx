@@ -66,7 +66,7 @@ function toRiskConditions(c: ConditionsPayload | null): RiskConditions {
     rainPeakChance: rain?.peakChance ?? null,
     rainWindow,
     rainInchesNext6h: null,
-    alerts: (c?.alerts ?? []).map((a) => ({ event: a.event })),
+    alerts: (c?.alerts ?? []).map((a) => ({ event: a.event, geometry: a.geometry })),
     nextHighTide: c?.tide.nextHigh ? { time: c.tide.nextHigh.time, ft: c.tide.nextHigh.heightFt } : null,
   };
 }

@@ -49,7 +49,8 @@ const [[minLng, minLat], [maxLng, maxLat]] = laCity.map.maxBounds as [[number, n
 
 const LA: ServerCity = {
   id: "la",
-  nwsPoints: LA_POINTS,
+  // Plus every LA County storm polygon that touches the mapped area (extent of data/la neighborhoods).
+  nwsPoints: [...LA_POINTS, "zone:CAC037@-118.92,33.70,-118.06,34.34"],
   forecastUrl: "https://www.weather.gov/lox/",
   showAlertArea: true,
   tide: {

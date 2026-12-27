@@ -2,47 +2,33 @@ import { after, connection } from "next/server";
 import news from "../../../../data/news.seed.json";
 import curated from "../../../../data/curated.seed.json";
 import snapshot from "../../../../data/reports.snapshot.json";
-import { hasKeys, runPipeline } from "@/lib/reports/pipeline";
-import { BudgetExceededError } from "@/lib/reports/sources";
+import { hasKeys, getStore, refreshReports } from "@/lib/reports/pipeline";
+import { paidCities } from "@/lib/reports/cities";
+import { BACKOFF_NOTE, QUIET_NOTE, readServed } from "@/lib/spend/refresh";
 import type { Report, ReportsPayload } from "@/lib/types";
 
-export const maxDuration = 60; // runPipeline aborts at PIPELINE_DEADLINE_MS (50 s)
+export const maxDuration = 60; // the refresh aborts at PIPELINE_DEADLINE_MS (50 s)
 
-const TTL_MS = 10 * 60_000;
-const FAILURE_BACKOFF_MS = 10 * 60_000; // after a failed refresh, no upstream calls for 10 min
-
-// In-memory cache (per server instance) + one in-flight refresh shared by all requests.
-let cache: { payload: ReportsPayload; at: number } | null = null;
-let inflight: Promise<ReportsPayload | null> | null = null;
-let lastFailureAt = 0;
-const inBackoff = () => Date.now() - lastFailureAt < FAILURE_BACKOFF_MS;
-const BACKOFF_NOTE = "Live reports are temporarily unavailable; showing the last snapshot.";
+const KICK_EVERY_MS = 20_000; // per instance: at most one refresh check per 20 s; the real pacing is shared in the store
+let lastKick = 0;
+let inflight: Promise<unknown> | null = null;
 
 function snapshotPayload(note?: string): ReportsPayload {
   const s = snapshot as unknown as ReportsPayload;
   return { ...s, mode: "snapshot", note: note ?? s.note };
 }
 
-function refresh(): Promise<ReportsPayload | null> {
-  if (inflight) return inflight;
-  if (inBackoff()) return Promise.resolve(null);
-  inflight = runPipeline()
-    .then((r) => {
-      const payload: ReportsPayload = { reports: r.reports, mode: "live", fetchedAt: new Date().toISOString() };
-      cache = { payload, at: Date.now() };
-      return payload;
-    })
-    .catch((e) => {
-      const budget = e instanceof BudgetExceededError;
-      console.error(`[reports] refresh failed${budget ? " (budget)" : ""}: ${(e as Error).message.slice(0, 200)}`);
-      // Back off: no upstream calls for 10 min; serve the cache (or the snapshot) meanwhile.
-      lastFailureAt = Date.now();
-      return null;
-    })
+/** Starts a guarded refresh check in the background. It decides itself whether anything paid may happen. */
+function kick(city: ReturnType<typeof paidCities>[number]) {
+  const t = Date.now();
+  if (inflight || t - lastKick < KICK_EVERY_MS) return;
+  lastKick = t;
+  inflight = refreshReports(city)
+    .catch((e) => console.error(`[reports] refresh crashed: ${(e as Error).message.slice(0, 200)}`))
     .finally(() => {
       inflight = null;
     });
-  return inflight;
+  after(inflight);
 }
 
 function withNews(p: ReportsPayload): ReportsPayload {
@@ -68,19 +54,23 @@ export async function GET() {
     return Response.json(withNews(snapshotPayload("Live X reports are paused.")));
   }
   if (!hasKeys()) return Response.json(withNews(snapshotPayload()));
+  const city = paidCities(process.env)[0]; // sf is the only city; PAID_CITIES must list it
+  if (!city) return Response.json(withNews(snapshotPayload("Live X reports are paused.")));
 
-  if (cache) {
-    if (Date.now() - cache.at > TTL_MS && !inBackoff()) after(refresh()); // stale-while-revalidate
-    return Response.json(withNews(cache.payload));
-  }
-
-  if (inBackoff()) {
-    console.log("[reports] in failure backoff: serving snapshot, no upstream calls");
+  // Serve whatever the shared store holds; never wait on a refresh.
+  let served: Awaited<ReturnType<typeof readServed>> | null = null;
+  try {
+    served = await readServed(city, getStore());
+  } catch (e) {
+    console.error(`[reports] store unreachable, no paid calls: ${(e as Error).message.slice(0, 120)}`);
     return Response.json(withNews(snapshotPayload(BACKOFF_NOTE)));
   }
-
-  // Cold: serve the snapshot IMMEDIATELY and refresh in the background (the client re-polls ~20 s
-  // after a snapshot response). refresh() de-duplicates via `inflight`; the pipeline has its own 50 s deadline.
-  after(refresh());
+  kick(city);
+  if (served.payload) {
+    const note = served.payload.note ?? (served.level === "quiet" ? QUIET_NOTE : served.backoff ? BACKOFF_NOTE : undefined);
+    return Response.json(withNews(note ? { ...served.payload, note } : served.payload));
+  }
+  if (served.backoff) return Response.json(withNews(snapshotPayload(BACKOFF_NOTE)));
+  if (served.level === "quiet") return Response.json(withNews(snapshotPayload(QUIET_NOTE)));
   return Response.json(withNews(snapshotPayload("Live reports are loading; showing the last snapshot.")));
 }

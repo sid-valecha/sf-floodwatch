@@ -1,61 +1,23 @@
-// The live pipeline: source posts -> Grok extraction -> placement -> Report[].
+// The live pipeline glue: guarded refresh (spend/refresh.ts) with real env, fetch and placement.
 import type { LocationEvidence, Report } from "../types";
 import { extract, type Extraction } from "./extract";
 import { mergeIncidents } from "./group";
 import { CENTROIDS, centroidPoint, geocode, isGeocodeCached } from "./place";
-import { BudgetExceededError, GrokXSearchSource, XApiSource, type RawPost } from "./sources";
+import type { RawPost, ReportsCity } from "./sources";
+import { refreshCity, type PlacedItem, type RefreshDeps } from "../spend/refresh";
+import { storeFromEnv, type SpendStore } from "../spend/store";
 
 const MAX_GEOCODES = 5; // uncached Nominatim lookups per refresh (1.1 s each)
-const POSTS_TTL_MS = 10 * 60_000;
-const GROK_SEARCH_MIN_INTERVAL_MS = 10 * 60_000;
 export const PIPELINE_DEADLINE_MS = 50_000; // under the route's maxDuration (60 s)
-
-// Raw posts are cached separately so a Grok failure retries extraction without re-buying posts from X.
-let postsCache: { posts: RawPost[]; source: string; at: number } | null = null;
-let lastGrokSearchAt = 0;
-
-export interface PipelineResult {
-  reports: Report[];
-  posts: RawPost[];
-  source: string;
-  stats: { fetched: number; extracted: number; kept: number; geocoded: number; ms: number };
-}
 
 export function hasKeys() {
   return !!process.env.XAI_API_KEY;
 }
 
-/**
- * X API first; Grok x_search when there's no X token or X errors, at most once per 10 min.
- * Budget exhaustion propagates. Successful fetches are cached for 10 min.
- */
-export async function fetchPosts(signal?: AbortSignal): Promise<{ posts: RawPost[]; source: string }> {
-  if (postsCache && Date.now() - postsCache.at < POSTS_TTL_MS) {
-    const age = Math.round((Date.now() - postsCache.at) / 1000);
-    console.log(`[reports] using cached posts (${postsCache.posts.length}, ${age}s old)`);
-    return postsCache;
-  }
-  const xToken = process.env.X_BEARER_TOKEN;
-  let result: { posts: RawPost[]; source: string } | null = null;
-  if (xToken) {
-    try {
-      const src = new XApiSource(xToken);
-      result = { posts: await src.fetchPosts(signal), source: src.name };
-    } catch (e) {
-      if (e instanceof BudgetExceededError || signal?.aborted) throw e;
-      console.warn(`[reports] X API failed (${(e as Error).message.slice(0, 160)}); falling back to Grok x_search`);
-    }
-  }
-  if (!result) {
-    if (Date.now() - lastGrokSearchAt < GROK_SEARCH_MIN_INTERVAL_MS) {
-      throw new Error("Grok x_search fallback already used in the last 10 min");
-    }
-    lastGrokSearchAt = Date.now();
-    const src = new GrokXSearchSource(process.env.XAI_API_KEY!);
-    result = { posts: await src.fetchPosts(signal), source: src.name };
-  }
-  postsCache = { ...result, at: Date.now() };
-  return result;
+// One store per server instance: Redis when configured (shared), else memory (this instance only).
+let store: SpendStore | null = null;
+export function getStore(): SpendStore {
+  return (store ??= storeFromEnv(process.env));
 }
 
 function evidence(raw: string): LocationEvidence {
@@ -104,36 +66,53 @@ async function toReport(
   };
 }
 
-/** Runs extraction + placement on already-fetched posts. */
-export async function processPosts(posts: RawPost[], signal?: AbortSignal) {
-  const items = await extract(process.env.XAI_API_KEY!, posts, signal);
-  signal?.throwIfAborted();
+/** Placement for analysed posts: only real flooding in the city's fixed neighborhood list is kept. */
+export async function placeItems(city: ReportsCity, posts: RawPost[], items: Extraction[], signal?: AbortSignal): Promise<PlacedItem[]> {
   const byId = new Map(posts.map((p) => [p.id, p]));
-  // Only neighborhoods from our fixed list ever reach the client, even when geocoding succeeds.
-  const kept = items.filter((i) => i.is_flooding && i.neighborhood && CENTROIDS[i.neighborhood]);
-  const placed: { report: Report; incidentKey: string | null }[] = [];
+  const kept = items.filter((i) => i.is_flooding && i.neighborhood && city.neighborhoods.includes(i.neighborhood) && CENTROIDS[i.neighborhood]);
+  const placed: PlacedItem[] = [];
   let lookups = 0;
   for (const x of kept) {
+    const post = byId.get(x.post_id);
+    if (!post) continue;
     let allow = !signal?.aborted;
     if (allow && x.cross_street && !isGeocodeCached(x.cross_street)) {
       allow = lookups < MAX_GEOCODES;
       if (allow) lookups++;
     }
-    const r = await toReport(byId.get(x.post_id)!, x, allow, signal);
-    if (r) placed.push({ report: r, incidentKey: x.incident_key || null });
+    const report = await toReport(post, x, allow, signal);
+    if (report) placed.push({ report, incidentKey: x.incident_key || null });
   }
-  const reports = mergeIncidents(placed);
-  return { reports, extracted: items.length, geocoded: reports.filter((r) => !r.approximate).length };
+  return placed;
 }
 
-/** One overall deadline (50 s): hitting it aborts in-flight upstream calls and rejects, which counts as a failure. */
-export async function runPipeline(postsOverride?: RawPost[], deadlineMs = PIPELINE_DEADLINE_MS): Promise<PipelineResult> {
+/** The only paid entry point for the app. Spends nothing unless the guard allows it. */
+export function refreshReports(city: ReportsCity) {
+  const deps: RefreshDeps = {
+    store: getStore(),
+    now: Date.now,
+    fetchImpl: fetch,
+    xToken: process.env.X_BEARER_TOKEN,
+    xaiKey: process.env.XAI_API_KEY,
+    place: (c, posts, items, signal) => placeItems(c, posts, items, signal),
+    deadlineMs: PIPELINE_DEADLINE_MS,
+  };
+  return refreshCity(city, deps);
+}
+
+/**
+ * Manual, unguarded extraction over saved posts, for scripts/snapshot.ts only (one explicit run, no X read).
+ * The app never calls this.
+ */
+export async function runPipeline(city: ReportsCity, posts: RawPost[], deadlineMs = PIPELINE_DEADLINE_MS) {
   const t0 = Date.now();
   const signal = AbortSignal.timeout(deadlineMs);
-  const { posts, source } = postsOverride ? { posts: postsOverride, source: "file" } : await fetchPosts(signal);
-  const { reports, extracted, geocoded } = await processPosts(posts, signal);
-  signal.throwIfAborted();
-  const stats = { fetched: posts.length, extracted, kept: reports.length, geocoded, ms: Date.now() - t0 };
-  console.log(`[reports] pipeline (${source}): ${JSON.stringify(stats)}`);
-  return { reports, posts, source, stats };
+  const { items } = await extract(
+    { city, apiKey: process.env.XAI_API_KEY!, reserve: async () => true, signal },
+    posts.slice(0, 50),
+  );
+  const placed = await placeItems(city, posts, items, signal);
+  const reports = mergeIncidents(placed);
+  const stats = { fetched: posts.length, extracted: items.length, kept: reports.length, geocoded: reports.filter((r) => !r.approximate).length, ms: Date.now() - t0 };
+  return { reports, posts, source: "file", stats };
 }

@@ -9,39 +9,25 @@ export interface RawPost {
   imageUrls: string[];
 }
 
-export interface ReportSource {
-  name: string;
-  fetchPosts(signal?: AbortSignal): Promise<RawPost[]>;
+/** One city's paid-report settings. `sf` is the only entry (see cities.ts). */
+export interface ReportsCity {
+  id: string;
+  name: string; // used in prompts, e.g. "San Francisco"
+  query: string; // X recent-search query
+  nwsPoint: string; // "lat,lon" for the NWS alert lookup
+  neighborhoods: string[];
 }
 
-export class BudgetExceededError extends Error {
-  constructor(used: number) {
-    super(`X daily read budget reached (${used}/${DAILY_POST_BUDGET})`);
-  }
-}
-
-// ---- Budget guard: posts read per PT calendar day (module-level, per server instance) ----
-export const DAILY_POST_BUDGET = 1500;
-const ptDate = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
-const budget = { day: ptDate(), used: 0 };
-
-function budgetUsed() {
-  const d = ptDate();
-  if (d !== budget.day) {
-    budget.day = d;
-    budget.used = 0;
-  }
-  return budget.used;
-}
-
-export function budgetStatus() {
-  return { day: budget.day, used: budgetUsed(), limit: DAILY_POST_BUDGET };
+export interface XReadOptions {
+  /** Newest post id already read (shared). Wins over startTime. */
+  sinceId?: string;
+  /** ISO start of the window, used when there is no usable sinceId. */
+  startTime?: string;
+  max: number;
+  signal?: AbortSignal;
 }
 
 // ---- X API v2 recent search ----
-export const X_QUERY =
-  '(flood OR flooding OR flooded OR "under water" OR "knee deep" OR ponding OR "storm drain") ("San Francisco" OR SF OR SoMa OR Mission OR Embarcadero OR Dogpatch OR Marina OR Sunset OR Richmond) has:images -is:retweet lang:en';
-
 interface XMedia {
   media_key: string;
   type: string;
@@ -55,31 +41,46 @@ interface XSearchResponse {
   errors?: unknown[];
 }
 
-export class XApiSource implements ReportSource {
-  name = "x-api";
-  constructor(private token: string) {}
+export class XHttpError extends Error {
+  readonly status: number;
+  constructor(status: number, body: string) {
+    super(`X API ${status}: ${body}`);
+    this.status = status;
+  }
+}
 
-  async fetchPosts(signal?: AbortSignal): Promise<RawPost[]> {
-    if (budgetUsed() >= DAILY_POST_BUDGET) throw new BudgetExceededError(budget.used);
+export class XApiSource {
+  name = "x-api";
+  private token: string;
+  private city: ReportsCity;
+  private fetchImpl: typeof fetch;
+  constructor(token: string, city: ReportsCity, fetchImpl: typeof fetch = fetch) {
+    this.token = token;
+    this.city = city;
+    this.fetchImpl = fetchImpl;
+  }
+
+  /** The caller reserves the budget first; this makes exactly one request. */
+  async fetchPosts(o: XReadOptions): Promise<RawPost[]> {
     const params = new URLSearchParams({
-      query: X_QUERY,
-      max_results: "50",
-      start_time: new Date(Date.now() - 6 * 3600_000).toISOString().replace(/\.\d{3}Z$/, "Z"),
+      query: this.city.query,
+      max_results: String(o.max),
       expansions: "attachments.media_keys,author_id",
       "media.fields": "url,preview_image_url,type",
       "tweet.fields": "created_at,author_id,attachments",
       "user.fields": "username",
     });
+    if (o.sinceId) params.set("since_id", o.sinceId);
+    else if (o.startTime) params.set("start_time", o.startTime);
     const t0 = Date.now();
     console.log("[reports] upstream call: X API recent search");
-    const res = await fetch(`https://api.x.com/2/tweets/search/recent?${params}`, {
-      headers: { Authorization: `Bearer ${this.token}` },
-      signal: signal ? AbortSignal.any([AbortSignal.timeout(10_000), signal]) : AbortSignal.timeout(10_000),
+    const res = await this.fetchImpl(`https://api.x.com/2/tweets/search/recent?${params}`, {
+      headers: { Authorization: `Bearer ${this.token}`, "User-Agent": "flood-map/1.0" },
+      signal: o.signal ? AbortSignal.any([AbortSignal.timeout(10_000), o.signal]) : AbortSignal.timeout(10_000),
     });
-    if (!res.ok) throw new Error(`X API ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    if (!res.ok) throw new XHttpError(res.status, (await res.text()).slice(0, 200));
     const j = (await res.json()) as XSearchResponse;
     const tweets = j.data ?? [];
-    budget.used += tweets.length;
     const media = new Map((j.includes?.media ?? []).map((m) => [m.media_key, m]));
     const users = new Map((j.includes?.users ?? []).map((u) => [u.id, u.username]));
     const posts = tweets.map((t) => {
@@ -97,7 +98,7 @@ export class XApiSource implements ReportSource {
         imageUrls,
       };
     });
-    console.log(`[reports] X API: ${posts.length} posts in ${Date.now() - t0}ms (budget ${budget.used}/${DAILY_POST_BUDGET})`);
+    console.log(`[reports] X API: ${posts.length} posts in ${Date.now() - t0}ms`);
     return posts;
   }
 }
@@ -107,19 +108,27 @@ export class XApiSource implements ReportSource {
 // for one line per post and parse the status URLs. Image URLs are whatever Grok reports (often none).
 export const GROK_MODEL = "grok-4.20-non-reasoning"; // grok-4.7 + x_search exceeded 60 s in testing
 
-export class GrokXSearchSource implements ReportSource {
+export class GrokXSearchSource {
   name = "grok-x-search";
-  constructor(private apiKey: string) {}
+  private apiKey: string;
+  private city: ReportsCity;
+  private fetchImpl: typeof fetch;
+  constructor(apiKey: string, city: ReportsCity, fetchImpl: typeof fetch = fetch) {
+    this.apiKey = apiKey;
+    this.city = city;
+    this.fetchImpl = fetchImpl;
+  }
 
+  /** Paid, with no readable post cap: the caller reserves a flat amount and rate-limits it. */
   async fetchPosts(signal?: AbortSignal): Promise<RawPost[]> {
     const t0 = Date.now();
     const now = Date.now();
     const from = new Date(now - 24 * 3600_000).toISOString().slice(0, 10);
     const to = new Date(now + 24 * 3600_000).toISOString().slice(0, 10);
     console.log("[reports] upstream call: xAI x_search");
-    const res = await fetch("https://api.x.ai/v1/responses", {
+    const res = await this.fetchImpl("https://api.x.ai/v1/responses", {
       method: "POST",
-      headers: { Authorization: `Bearer ${this.apiKey}`, "Content-Type": "application/json" },
+      headers: { Authorization: `Bearer ${this.apiKey}`, "Content-Type": "application/json", "User-Agent": "flood-map/1.0" },
       signal: signal ? AbortSignal.any([AbortSignal.timeout(45_000), signal]) : AbortSignal.timeout(45_000),
       body: JSON.stringify({
         model: GROK_MODEL,
@@ -129,7 +138,7 @@ export class GrokXSearchSource implements ReportSource {
           {
             role: "user",
             content:
-              "Search X for recent posts (last 6 hours) about street flooding in San Francisco, preferring posts with photos. List up to 20 with their post URLs. " +
+              `Search X for recent posts (last 6 hours) about street flooding in ${this.city.name}, preferring posts with photos. List up to 20 with their post URLs. ` +
               "Format each post as ONE line: <post URL> | <created_at ISO time> | <full post text on one line> | <attached image URLs separated by spaces, or none>",
           },
         ],

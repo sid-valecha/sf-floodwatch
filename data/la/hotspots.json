@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Naples (Long Beach)",
+    "lng": -118.11965,
+    "lat": 33.75531,
+    "why": "Seawater seeps through seawall fissures at high tide; minor flooding was expected around morning highs in late December 2026",
+    "source": "https://laist.com/news/climate-environment/long-beachs-coastal-neighborhoods-christmas-tides",
+    "sourceTitle": "LAist / Long Beach Post, Dec 22, 2026",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Centroid of 'Naples Islands' from OpenStreetMap Nominatim (approximate).",
+    "coastal": true
+  },
+  {
+    "name": "Peninsula / Marine Stadium lot (Long Beach)",
+    "lng": -118.12263,
+    "lat": 33.74876,
+    "why": "Most likely spot for flooding on the Peninsula is the Marine Stadium parking lot near 62nd Place on the harborside",
+    "source": "https://laist.com/news/climate-environment/long-beachs-coastal-neighborhoods-christmas-tides",
+    "sourceTitle": "LAist / Long Beach Post, Dec 22, 2026",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Placed at 62nd Place (Nominatim); the article describes the lot as near there (approximate).",
+    "coastal": true
+  },
+  {
+    "name": "Mother's Beach (Marina del Rey)",
+    "lng": -118.45838,
+    "lat": 33.98096,
+    "why": "County page shows Marina Beach (Mother's Beach) during a recent high-tide flooding event",
+    "source": "https://cso.lacounty.gov/high-tides-hit-home",
+    "sourceTitle": "LA County Chief Sustainability Office, 'High Tides Hit Home', Dec 2025",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Nominatim 'Mother's Beach, Marina del Rey'.",
+    "coastal": true
+  },
+  {
+    "name": "Playa del Rey",
+    "lng": -118.44638,
+    "lat": 33.96099,
+    "why": "Jan 2018: a blocked storm drain plus high tide and rain sent up to 2 ft of water into streets and toward homes",
+    "source": "https://www.cbsnews.com/losangeles/news/blocked-storm-drain-flooding-playa-del-rey",
+    "sourceTitle": "CBS Los Angeles, Jan 8, 2018",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Centroid of the 'Playa Del Rey' polygon in this pack's neighborhoods file; the article names no street (approximate).",
+    "coastal": true
+  },
+  {
+    "name": "Venice Canals",
+    "lng": -118.46619,
+    "lat": 33.98418,
+    "why": "Canals drain through tide-gates into Marina del Rey and can only drain at low tide; a Coastal Commission study rates them at high flood risk",
+    "source": "https://yovenice.com/?p=34012",
+    "sourceTitle": "Yo! Venice, 'Venice Canals Underwater?', Apr 16, 2018",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Nominatim 'Venice Canal Historic District'. Source is a 2018 local news article citing the study.",
+    "coastal": true
+  },
+  {
+    "name": "Wilmington",
+    "lng": -118.26251,
+    "lat": 33.78002,
+    "why": "Dec 1, 2026 storm: heavy flooding reported with 6 to 10 inches of standing water",
+    "source": "https://www.nbcnews.com/weather/storms/live-blog/live-updates-los-angeles-storm-flooding-weather-california-rcna612109",
+    "sourceTitle": "NBC News live blog, Dec 1-2, 2026",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Neighborhood point (Nominatim); the report names the area only (approximate).",
+    "coastal": true
+  },
+  {
+    "name": "Hollywood Way near Burbank Airport",
+    "lng": -118.35772,
+    "lat": 34.20301,
+    "why": "Dec 1, 2026 storm: the airport warned of flooding near the airport and told travelers to avoid Hollywood Way",
+    "source": "https://www.nbcnews.com/weather/storms/live-blog/live-updates-los-angeles-storm-flooding-weather-california-rcna612109",
+    "sourceTitle": "NBC News live blog, Dec 1-2, 2026",
+    "sourceChecked": "2026-12-27",
+    "pinNote": "Placed at Hollywood Burbank Airport (Nominatim); the flooded spot is 'near the airport' (approximate).",
+    "coastal": false
+  }
+]

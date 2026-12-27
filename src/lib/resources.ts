@@ -25,6 +25,11 @@ export interface SandbagSite {
   event?: { date: string; from: string; to: string };
 }
 
+/**
+ * Checked against https://www.sf.gov/urban-flooding and sfpublicworks.org/services/sandbags on 2026-12-27:
+ * both list only the year-round Public Works yard (Mon-Sat 8am-2pm). The one-day events (Nov 21, Dec 5) are
+ * over and no new ones are published, so none are listed. Add a site only when sf.gov lists it.
+ */
 export const SANDBAG_SITES: SandbagSite[] = [
   {
     id: "public-works-yard",
@@ -35,46 +40,6 @@ export const SANDBAG_SITES: SandbagSite[] = [
     hours: "Mon–Sat 8am–2pm, year-round",
     notes: "Self-loading.",
     schedule: { days: [1, 2, 3, 4, 5, 6], from: "08:00", to: "14:00" },
-  },
-  {
-    id: "marina-green",
-    approxPin: true,
-    name: "Marina Green Triangle",
-    location: "Marina Blvd at Marina Green Dr",
-    lng: -122.4358,
-    lat: 37.8066,
-    hours: "Sat Nov 21, 2026, 8am–2pm",
-    event: { date: "2026-11-21", from: "08:00", to: "14:00" },
-  },
-  {
-    id: "ocean-beach",
-    approxPin: true,
-    name: "Ocean Beach Parking Lot",
-    location: "Great Highway at Balboa St (Stairwells 4–7)",
-    lng: -122.5103,
-    lat: 37.7752,
-    hours: "Sat Nov 21, 2026, 8am–2pm",
-    event: { date: "2026-11-21", from: "08:00", to: "14:00" },
-  },
-  {
-    id: "sherman-st",
-    approxPin: true,
-    name: "Sherman St",
-    location: "Between Folsom & Harrison",
-    lng: -122.4089,
-    lat: 37.7745,
-    hours: "Sat Dec 5, 2026, 8am–2pm",
-    event: { date: "2026-12-05", from: "08:00", to: "14:00" },
-  },
-  {
-    id: "fire-training",
-    approxPin: true,
-    name: "SF Fire Training Center",
-    location: "19th & Folsom",
-    lng: -122.4145,
-    lat: 37.76,
-    hours: "Sat Dec 5, 2026, 8am–2pm",
-    event: { date: "2026-12-05", from: "08:00", to: "14:00" },
   },
 ];
 
@@ -97,10 +62,6 @@ export const SFPUC_FLOOD_MAP =
   "https://gis.sfpuc.org/portal/apps/instant/basic/index.html?appid=5dbe439cb71f42c89de0e2af110ae1f0";
 export const HAZARD_DASHBOARD = "https://www.arcgis.com/apps/dashboards/9b14420bdefc427981b1c244f0113328";
 export const FLOODWATER_GRANT = "https://www.sfpuc.gov/programs/grants/floodwater-grant-program";
-/** King tide window (PT dates, inclusive). KING_TIDES_NOTE below is the human text for the same window. */
-export const KING_TIDE_START = "2026-11-23";
-export const KING_TIDE_END = "2026-11-27";
-export const KING_TIDES_NOTE = "King tides expected Nov 23–27 (NOAA via SFPUC)";
 
 // ---- Sandbag status (pure; pass `now` from state, never Date.now() in render) ----
 

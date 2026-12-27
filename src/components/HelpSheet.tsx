@@ -5,8 +5,6 @@ import {
   ALERTSF,
   FLOODWATER_GRANT,
   HAZARD_DASHBOARD,
-  KING_TIDE_END,
-  KING_TIDE_START,
   REPORT_FLOODING,
   SANDBAG_RULES,
   SANDBAG_SOURCE,
@@ -15,7 +13,15 @@ import {
 } from "@/lib/resources";
 import type { RoadIncident } from "@/lib/conditions/types";
 import { formatAge } from "@/lib/freshness";
-import { TIDE_STATION_URL, type TideDay, type TideOutlook } from "@/lib/conditions/tides";
+import {
+  SOURCE_LABEL,
+  TIDE_STATION_URL,
+  dayLabel,
+  highestUpcoming,
+  levelFor,
+  timeLabel,
+  type TideOutlook,
+} from "@/lib/conditions/tides";
 import { BART_ADVISORIES_URL, type TransitAlert } from "@/lib/transit/bart";
 import type { TransitPayload } from "@/lib/transit/sources";
 import { useEffect, useState } from "react";
@@ -121,32 +127,33 @@ export function ChpSheet({ incident, now, onClose }: { incident: RoadIncident; n
   );
 }
 
-const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function dayLabel(date: string): string {
-  const [y, m, d] = date.split("-").map(Number);
-  return `${WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${MON[m - 1]} ${d}`;
-}
-function timeLabel(t: string): string {
-  const [h, m] = t.split(":").map(Number);
-  return `${h % 12 || 12}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`;
-}
 const BAR = { above: "bg-rose-400", near: "bg-amber-400", normal: "bg-slate-500" } as const;
+const MARK = { above: "bg-rose-300", near: "bg-amber-300", normal: "bg-sky-300" } as const;
 const dayInitial = (date: string) => {
   const [y, m, d] = date.split("-").map(Number);
   return "SMTWTFS"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
 };
-const isKing = (d: TideDay) => d.date >= KING_TIDE_START && d.date <= KING_TIDE_END;
+const nowPt = () => {
+  const n = new Date();
+  return {
+    ymd: n.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
+    hm: n.toLocaleTimeString("en-GB", { timeZone: "America/Los_Angeles", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+  };
+};
+const NWS_FORECAST_URL = "https://forecast.weather.gov/MapClick.php?lat=37.7749&lon=-122.4194";
 
 export function TideSheet({ onClose }: { onClose: () => void }) {
   const [outlook, setOutlook] = useState<TideOutlook | null>(null);
+  const [now, setNow] = useState<{ ymd: string; hm: string } | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
     let cancelled = false;
     fetch("/api/tides")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("tides"))))
       .then((o: TideOutlook) => {
-        if (!cancelled) setOutlook(o);
+        if (cancelled) return;
+        setNow(nowPt());
+        setOutlook(o);
       })
       .catch(() => {
         if (!cancelled) setError(true);
@@ -160,18 +167,25 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
   const thr = outlook?.minorFloodFt ?? 0;
   const thrLabel = `${thr.toFixed(2)} ft`;
   // Two decimals near the line so a 7.03 ft peak doesn't read as "7.0" against a "7.0" threshold.
-  const fmtPeak = (ft: number) => ft.toFixed(Math.abs(ft - thr) < 0.1 ? 2 : 1);
-  // Chart scale: 0 .. a bit above the highest of threshold/peaks. Bars are px-based inside a fixed-height box.
+  const fmt = (ft: number) => ft.toFixed(Math.abs(ft - thr) < 0.1 ? 2 : 1);
+  // Chart scale: 0 .. a bit above the highest of threshold/peaks/NWS forecasts. Bars are px-based inside a fixed-height box.
   const H = 96;
-  const top = Math.max(thr, ...days.map((d) => d.peakFt)) + 0.5;
+  const top = Math.max(thr, ...days.map((d) => Math.max(d.peakFt, d.nwsFt ?? 0))) + 0.5;
   const yf = (ft: number) => (ft / top) * H; // unrounded: bars and the threshold line share one scale
-  const kingFirst = days.findIndex(isKing);
-  const kingLast = days.findLastIndex(isKing);
+  const anyNws = days.some((d) => d.nwsFt != null);
+  const anyAlertOnly = days.some((d) => d.alert && d.nwsFt == null);
+  const alertNames = [...new Set((outlook?.coastalAlerts ?? []).map((a) => a.event))];
+  const headline = outlook && now ? highestUpcoming(days, now.ymd, now.hm) : null;
+  const headLevel = headline ? levelFor(headline.ft, thr) : "normal";
+  const lvlBadge = (ft: number) => {
+    const l = levelFor(ft, thr);
+    return l === "above" ? <b className="text-rose-300">At/above flood level</b> : l === "near" ? <b className="text-amber-300">Near flood level</b> : null;
+  };
   return (
     <div className={shell}>
       <div className={card}>
         <Head title="Tide outlook" onClose={onClose} />
-        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · NOAA predictions</p>
+        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · NOAA predictions + NWS forecast</p>
         {!outlook && !error && <p className="mt-3 text-sm text-slate-400">Loading tide predictions…</p>}
         {unavailable && (
           <p className="mt-3 text-sm text-slate-300">
@@ -183,29 +197,73 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
         )}
         {outlook && !unavailable && (
           <>
+            {headline && (
+              <p className="mt-2 text-sm leading-snug text-slate-100">
+                Highest upcoming high tide: <b>{headline.ft.toFixed(1)} ft</b>, {dayLabel(headline.date)} {timeLabel(headline.time)}{" "}
+                <span className={headLevel === "above" ? "text-rose-300" : headLevel === "near" ? "text-amber-300" : "text-slate-400"}>
+                  ({SOURCE_LABEL[headline.source]})
+                </span>
+                {headLevel === "above" && <> · at/above the {thrLabel} flood level</>}
+                {headLevel === "near" && <> · near the {thrLabel} flood level</>}
+              </p>
+            )}
+            {outlook.surge === "unavailable" && (
+              <p className="mt-2 rounded-lg bg-white/5 p-2 text-xs leading-snug text-slate-300">
+                Surge information from the NWS is unavailable right now. These are tide predictions only; storm surge, wind and rain can
+                push water higher.
+              </p>
+            )}
+            {outlook.surge === "ok" && alertNames.length > 0 && !anyNws && (
+              <p className="mt-2 rounded-lg bg-amber-400/10 p-2 text-xs leading-snug text-amber-200">
+                The NWS has a coastal flood alert in effect ({alertNames.join(", ")}) but gave no tide heights we could read. The bars
+                exclude surge, so water may run higher than shown.{" "}
+                <a href={NWS_FORECAST_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  NWS forecast ↗
+                </a>
+              </p>
+            )}
             <p className="mt-2 text-[10px] uppercase tracking-wide text-slate-400">Highest high tide each day (ft above MLLW)</p>
-            <div role="img" aria-label={`Daily peak high tide for the next ${days.length} days against the NWS minor flood level of ${thrLabel}`}>
+            <div
+              role="img"
+              aria-label={`Daily high tide for the next ${days.length} days: NOAA tide prediction only${anyNws ? " and NWS forecast including surge" : ""}, against the NWS minor flood level of ${thrLabel}`}
+            >
               <div className="relative mt-5" style={{ height: H }}>
                 <div className="absolute inset-x-0 z-10 border-t border-dashed border-amber-300" style={{ bottom: yf(thr) }} />
-                <span
-                  className="absolute right-0 z-10 rounded bg-slate-950/90 px-1 text-[10px] text-amber-300"
-                  style={{ bottom: yf(thr) + 2 }}
-                >
-                  NWS minor flood level {thrLabel}
-                </span>
                 <div className="absolute inset-0 flex gap-1 border-b border-white/20">
-                  {days.map((d) => (
-                    <div key={d.date} className="relative min-w-0 flex-1">
-                      <div className={`absolute inset-x-0 bottom-0 rounded-t ${BAR[d.level]}`} style={{ height: Math.max(yf(d.peakFt), 2) }} />
-                      {/* Value sits inside the bar top so the threshold line never crosses it. */}
-                      <span
-                        className={`absolute inset-x-0 text-center text-[9px] font-medium tabular-nums ${d.level === "normal" ? "text-slate-100" : "text-slate-950"}`}
-                        style={{ top: H - Math.max(yf(d.peakFt), 2) + 3 }}
+                  {days.map((d) => {
+                    const predH = Math.max(yf(d.peakFt), 2);
+                    return (
+                      <div
+                        key={d.date}
+                        className={`relative min-w-0 flex-1 ${d.alert && d.nwsFt == null ? "rounded-t border border-dashed border-amber-400/70 bg-amber-400/10" : ""}`}
                       >
-                        {fmtPeak(d.peakFt)}
-                      </span>
-                    </div>
-                  ))}
+                        <div className={`absolute inset-x-0 bottom-0 rounded-t ${BAR[levelFor(d.peakFt, thr)]}`} style={{ height: predH }} />
+                        {/* Prediction value sits inside the bar top so the threshold line never crosses it. */}
+                        <span
+                          className={`absolute inset-x-0 text-center text-[9px] font-medium tabular-nums ${levelFor(d.peakFt, thr) === "normal" ? "text-slate-100" : "text-slate-950"}`}
+                          style={{ top: H - predH + 3 }}
+                        >
+                          {fmt(d.peakFt)}
+                        </span>
+                        {d.nwsFt != null && (
+                          <>
+                            <div
+                              className={`absolute inset-x-0 z-20 h-[3px] rounded-full ring-1 ring-slate-950 ${MARK[levelFor(d.nwsFt, thr)]}`}
+                              style={{ bottom: yf(d.nwsFt) - 1 }}
+                            />
+                            {d.nwsFt > d.peakFt && (
+                              <span
+                                className="absolute inset-x-0 z-20 text-center text-[9px] font-semibold tabular-nums text-sky-200"
+                                style={{ bottom: yf(d.nwsFt) + 3 }}
+                              >
+                                {fmt(d.nwsFt)}
+                              </span>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
               <div className="mt-0.5 grid gap-1" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
@@ -214,37 +272,56 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
                     {dayInitial(d.date)} {Number(d.date.slice(8))}
                   </span>
                 ))}
-                {kingFirst >= 0 && (
-                  <span
-                    className="mt-0.5 border-t-2 border-amber-300 pt-0.5 text-center text-[10px] font-semibold text-amber-300"
-                    style={{ gridColumn: `${kingFirst + 1} / ${kingLast + 2}` }}
-                  >
-                    King tides
-                  </span>
-                )}
               </div>
             </div>
-            <p className="mt-1 text-[10px] text-slate-400">
-              <span className="text-amber-300">Amber</span>: within 0.5 ft of the level ·{" "}
-              <span className="text-rose-300">Red</span>: at or above it.
-            </p>
+            <ul className="mt-1.5 space-y-0.5 text-[10px] text-slate-400">
+              <li>
+                <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-slate-500 align-middle" />
+                Tide prediction only (NOAA, no surge) · <span className="text-amber-300">amber</span> within 0.5 ft of the level,{" "}
+                <span className="text-rose-300">red</span> at or above it
+              </li>
+              {anyNws && (
+                <li>
+                  <span className="mr-1 inline-block h-[3px] w-3 rounded-full bg-sky-300 align-middle" />
+                  NWS forecast incl. surge (from the active NWS coastal flood alert)
+                </li>
+              )}
+              {anyAlertOnly && (
+                <li>
+                  <span className="mr-1 inline-block h-2 w-3 rounded-sm border border-dashed border-amber-400/70 bg-amber-400/10 align-middle" />
+                  NWS coastal flood alert covers this day; no surge numbers, so the bar excludes surge
+                </li>
+              )}
+              <li>
+                <span className="mr-1 inline-block w-3 border-t border-dashed border-amber-300 align-middle" />
+                NWS minor flood level {thrLabel}
+              </li>
+            </ul>
 
             <ul className="mt-3 space-y-1.5 text-sm">
               {days.map((d) => (
-                <li key={d.date}>
-                  {d.highs.map((h) => {
-                    const lvl = h.ft >= thr ? "above" : h.ft >= thr - 0.5 ? "near" : "normal";
-                    return (
-                      <p key={h.time} className="flex flex-wrap gap-x-1.5 text-slate-200">
-                        <span>
-                          {dayLabel(d.date)} · {timeLabel(h.time)} · {fmtPeak(h.ft)} ft
-                        </span>
-                        {isKing(d) && <span className="rounded bg-amber-400/20 px-1 text-[10px] leading-5 text-amber-300">King tides</span>}
-                        {lvl === "above" && <b className="text-rose-300">At/above flood level</b>}
-                        {lvl === "near" && <b className="text-amber-300">Near flood level</b>}
-                      </p>
-                    );
-                  })}
+                <li key={d.date} className="space-y-0.5">
+                  {d.highs.map((h) => (
+                    <p key={"p" + h.time} className="flex flex-wrap gap-x-1.5 text-slate-200">
+                      <span>
+                        {dayLabel(d.date)} · {timeLabel(h.time)} · {fmt(h.ft)} ft <span className="text-slate-400">tide prediction only</span>
+                      </span>
+                      {lvlBadge(h.ft)}
+                    </p>
+                  ))}
+                  {(d.nwsHighs ?? []).map((h) => (
+                    <p key={"n" + h.time} className="flex flex-wrap gap-x-1.5 text-sky-100">
+                      <span>
+                        {dayLabel(d.date)} · {timeLabel(h.time)} · {fmt(h.ft)} ft <span className="text-sky-300">NWS forecast incl. surge</span>
+                      </span>
+                      {lvlBadge(h.ft)}
+                    </p>
+                  ))}
+                  {d.alert && d.nwsFt == null && (
+                    <p className="text-xs text-amber-300">
+                      {dayLabel(d.date)} · NWS {d.alert} in effect; surge is not included in the numbers above.
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -252,7 +329,8 @@ export function TideSheet({ onClose }: { onClose: () => void }) {
         )}
         <p className="mt-3 text-xs leading-snug text-slate-300">
           Low-lying shoreline areas (Embarcadero, Mission Creek, Islais Creek, Marina, Ocean Beach parking) face the most risk around
-          these high tides, especially with rain or storm surge. Predictions are astronomical only; wind and rain can push water higher.
+          these high tides, especially with rain or storm surge. NOAA predictions are astronomical only and exclude surge. NWS forecasts
+          are long range and can change; high tide timing can differ by up to 90 minutes around the Bay.
         </p>
         <p className="mt-2 text-xs">
           <a href={TIDE_STATION_URL} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -436,8 +514,10 @@ export function HelpSheet({
 
         <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-amber-300">Tides</p>
         <p className="text-sm text-slate-300">
-          <b className="text-slate-100">Tide outlook</b> (Layers menu, or the king tide line in the banner) charts the next 10 days of NOAA high
-          tides against the NWS minor flood level. Predictions only; rain and wind can push water higher.
+          <b className="text-slate-100">Tide outlook</b> (Layers menu, or the tide line in the banner when a high tide is near the flood level)
+          charts the next 10 days of NOAA high tides against the NWS minor flood level. When an NWS coastal flood alert gives tide
+          heights, they are shown separately as &quot;NWS forecast incl. surge&quot;; NOAA predictions alone exclude surge, and rain and wind can
+          push water higher.
         </p>
 
         <p className="mb-1 mt-4 text-[10px] uppercase tracking-wide text-amber-300">Transit</p>

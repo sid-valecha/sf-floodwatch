@@ -22,6 +22,20 @@ async function getJSON<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
+/** Warning > Watch > Advisory > Statement; flood events before wind/surf/other within a tier. */
+export function alertRank(event: string): number {
+  const tier = /warning/i.test(event) ? 0 : /watch/i.test(event) ? 1 : /advisory/i.test(event) ? 2 : /statement/i.test(event) ? 3 : 4;
+  return tier * 2 + (/flood/i.test(event) ? 0 : 1);
+}
+
+/** Stable sort by alertRank. */
+export function sortAlerts<T extends { event: string }>(alerts: T[]): T[] {
+  return alerts
+    .map((a, i) => ({ a, i }))
+    .sort((x, y) => alertRank(x.a.event) - alertRank(y.a.event) || x.i - y.i)
+    .map((x) => x.a);
+}
+
 type AlertFeature = GeoJSON.Feature<GeoJSON.Geometry | null, Record<string, unknown>>;
 
 async function fetchAlerts() {
@@ -45,7 +59,7 @@ async function fetchAlerts() {
       geometry: f.geometry as GeoJSON.Geometry,
       properties: { event: f.properties.event, headline: f.properties.headline, severity: f.properties.severity },
     }));
-  return { alerts, alertsGeoJSON: { type: "FeatureCollection", features } as GeoJSON.FeatureCollection };
+  return { alerts: sortAlerts(alerts), alertsGeoJSON: { type: "FeatureCollection", features } as GeoJSON.FeatureCollection };
 }
 
 interface Period {

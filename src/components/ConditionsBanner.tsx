@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ConditionsPayload } from "@/lib/conditions/types";
-import { KING_TIDE_END, KING_TIDES_NOTE } from "@/lib/resources";
+import { tideBannerLine, type TideOutlook } from "@/lib/conditions/tides";
 
 const PT = "America/Los_Angeles";
 
@@ -29,10 +29,27 @@ export function ConditionsBanner({
   onOpenTransit?: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const [kingTides, setKingTides] = useState(false);
+  // Tide line comes from the tide outlook (NOAA predictions + NWS surge forecast); hidden when nothing is near/above the flood level.
+  const [tideLine, setTideLine] = useState<string | null>(null);
   useEffect(() => {
-    const ymd = new Date().toLocaleDateString("en-CA", { timeZone: PT });
-    setKingTides(ymd <= KING_TIDE_END); // eslint-disable-line react-hooks/set-state-in-effect
+    let cancelled = false;
+    const load = () =>
+      fetch("/api/tides")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((o: TideOutlook | null) => {
+          if (cancelled || !o) return;
+          const now = new Date();
+          const ymd = now.toLocaleDateString("en-CA", { timeZone: PT });
+          const hm = now.toLocaleTimeString("en-GB", { timeZone: PT, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+          setTideLine(tideBannerLine(o, ymd, hm));
+        })
+        .catch(() => {});
+    load();
+    const t = setInterval(load, 30 * 60_000);
+    return () => {
+      cancelled = true;
+      clearInterval(t);
+    };
   }, []);
 
   if (!data) {
@@ -132,9 +149,9 @@ export function ConditionsBanner({
             </p>
           </div>
 
-          {kingTides && (
+          {tideLine && (
             <button onClick={onOpenTides} className="block text-left text-amber-300 underline underline-offset-2">
-              {KING_TIDES_NOTE} · Tide outlook ›
+              {tideLine} · Tide outlook ›
             </button>
           )}
 

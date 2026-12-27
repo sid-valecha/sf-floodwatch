@@ -1,4 +1,5 @@
-// King tide outlook: NOAA hi/lo predictions (SF 9414290, MLLW) vs. the NWS minor coastal flood level.
+// Tide outlook: NOAA hi/lo predictions (SF 9414290, MLLW, astronomical only) plus NWS coastal flood
+// forecasts (which include surge), against the NWS minor coastal flood level.
 // Pure helpers are unit-tested; fetchTideOutlook never throws.
 
 export const TIDE_STATION = "9414290";
@@ -9,22 +10,54 @@ export const OUTLOOK_DAYS = 10;
 const NEAR_MARGIN_FT = 0.5;
 const TIMEOUT_MS = 6000;
 const API = "https://api.tidesandcurrents.noaa.gov";
+const UA = "flood-map/1.0";
+const NWS_ALERTS_URL = "https://api.weather.gov/alerts/active?point=37.7749,-122.4194";
+const PT = "America/Los_Angeles";
+/** An NWS high tide forecast within this many minutes of a NOAA high is treated as the same tide. */
+const MATCH_MIN = 120;
 
 export type TideLevel = "normal" | "near" | "above";
 export interface TideHigh {
   time: string; // "HH:MM" 24h, SF local
-  ft: number;
+  ft: number; // NOAA astronomical prediction
+  /** NWS forecast (incl. surge) for the same tide, when one is within 2h. */
+  nwsFt?: number;
+}
+export interface NwsTideEntry {
+  date: string; // YYYY-MM-DD, SF local
+  time: string; // "HH:MM" 24h
+  ft: number; // MLLW, includes surge
 }
 export interface TideDay {
   date: string; // YYYY-MM-DD, SF local
   highs: TideHigh[];
+  /** Highest NOAA prediction (astronomical only). */
   peakFt: number;
+  /** Highest NWS forecast that day (incl. surge); absent when NWS gave no number for the day. */
+  nwsFt?: number;
+  /** Every NWS forecast high that day. */
+  nwsHighs?: { time: string; ft: number }[];
+  /** NWS coastal flood alert covering this day (event name), whether or not it gave numbers. */
+  alert?: string;
+  /** Uses the higher of prediction and NWS forecast. */
   level: TideLevel;
+}
+export interface CoastalAlert {
+  event: string;
+  sent: string;
+  /** PT dates (YYYY-MM-DD) the alert covers, inclusive; null if unknown. */
+  start: string | null;
+  end: string | null;
+  entries: NwsTideEntry[];
 }
 export interface TideOutlook {
   days: TideDay[];
   minorFloodFt: number;
   failed: boolean;
+  /** "unavailable": the NWS alerts lookup failed, so surge information is missing. */
+  surge: "ok" | "unavailable";
+  /** Active NWS coastal flood alerts for the city (numbers or not). */
+  coastalAlerts: { event: string; sent: string; start: string | null; end: string | null }[];
 }
 export interface RawPrediction {
   t: string; // "YYYY-MM-DD HH:MM"
@@ -37,7 +70,8 @@ export function stndToMllw(stndFt: number, mllwStndFt: number): number {
   return Math.round((stndFt - mllwStndFt) * 100) / 100;
 }
 
-export function levelFor(peakFt: number, minorFloodFt: number): TideLevel {
+export function levelFor(peakFt: number, minorFloodFt: number, nwsFt?: number): TideLevel {
+  if (nwsFt != null && Number.isFinite(nwsFt)) peakFt = Math.max(peakFt, nwsFt);
   if (peakFt >= minorFloodFt) return "above";
   if (peakFt >= minorFloodFt - NEAR_MARGIN_FT) return "near";
   return "normal";
@@ -70,18 +104,24 @@ export function addDays(ymd: string, n: number): string {
   return d.toISOString().slice(0, 10).replaceAll("-", "");
 }
 
-async function getJson(url: string): Promise<unknown> {
-  const r = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+type FetchFn = typeof fetch;
+
+async function getJson(url: string, fetchFn: FetchFn = fetch): Promise<unknown> {
+  const r = await fetchFn(url, {
+    headers: { "User-Agent": UA, Accept: "application/geo+json, application/json" },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    cache: "no-store",
+  });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
 
-async function fetchMinorFloodFt(): Promise<number> {
+async function fetchMinorFloodFt(fetchFn: FetchFn): Promise<number> {
   try {
     const base = `${API}/mdapi/prod/webapi/stations/${TIDE_STATION}`;
     const [fl, dt] = (await Promise.all([
-      getJson(`${base}/floodlevels.json?units=english`),
-      getJson(`${base}/datums.json?units=english`),
+      getJson(`${base}/floodlevels.json?units=english`, fetchFn),
+      getJson(`${base}/datums.json?units=english`, fetchFn),
     ])) as [{ nws_minor?: number }, { datums?: { name: string; value: number }[] }];
     const mllw = dt.datums?.find((d) => d.name === "MLLW")?.value;
     if (typeof fl.nws_minor !== "number" || typeof mllw !== "number") return FALLBACK_MINOR_FLOOD_FT;
@@ -91,18 +131,223 @@ async function fetchMinorFloodFt(): Promise<number> {
   }
 }
 
+
+// ---- NWS coastal flood forecast (includes surge) ----
+
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+/** Highest tier first. */
+export const COASTAL_EVENTS = ["Coastal Flood Warning", "Coastal Flood Watch", "Coastal Flood Advisory", "Coastal Flood Statement"];
+
+/** YYYY-MM-DD in Pacific time for an ISO timestamp, or null if it does not parse. */
+export function ptDate(iso: string): string | null {
+  const t = Date.parse(iso);
+  if (!Number.isFinite(t)) return null;
+  return new Date(t).toLocaleDateString("en-CA", { timeZone: PT });
+}
+
+/** YYYY-MM-DD + n days (pure UTC calendar math). */
+function addIsoDays(ymd: string, n: number): string {
+  const d = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(5, 7) - 1, +ymd.slice(8, 10) + n));
+  return d.toISOString().slice(0, 10);
+}
+const dowOf = (ymd: string) => new Date(`${ymd}T12:00:00Z`).getUTCDay();
+
+const ENTRY_RE =
+  /(\d+(?:\.\d+)?)\s*ft\s+above\s+normal\s*\(\s*(-?\d+(?:\.\d+)?)\s*ft\s+MLLW\s*\)\s*at\s+(\d{1,2}):(\d{2})\s*([AP])\.?M\.?\s+(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)/gi;
+
+/**
+ * Parse the "At the San Francisco tidal gauge, high tide is expected to be X ft above normal (Y ft MLLW)
+ * at H:MM AM Weekday, ..." list from an NWS coastal flood description. Weekdays resolve to dates on or
+ * after the alert's `sent` date (Pacific time): the first entry is the first matching weekday on/after
+ * sent, and each later entry the first matching weekday on/after the previous entry. Anything that does
+ * not parse cleanly, or whose order is ambiguous, is dropped; nothing is guessed.
+ */
+export function parseNwsTideForecast(description: string, sentIso: string): NwsTideEntry[] {
+  const sentDate = ptDate(sentIso);
+  if (!sentDate || typeof description !== "string") return [];
+  const text = description.replace(/\s+/g, " ");
+  const gauge = /San Francisco[^.]{0,40}?gauge/i.exec(text);
+  if (!gauge) return [];
+  let section = text.slice(gauge.index + gauge[0].length);
+  const other = /\bAt the [^.]*?gauge/i.exec(section);
+  if (other) section = section.slice(0, other.index);
+
+  const out: NwsTideEntry[] = [];
+  let prevDate = sentDate;
+  let prevTime: string | null = null;
+  for (const m of section.matchAll(ENTRY_RE)) {
+    const surgeFt = Number(m[2]);
+    const hour12 = Number(m[3]);
+    const minute = Number(m[4]);
+    if (!Number.isFinite(surgeFt) || surgeFt < -5 || surgeFt > 30) continue;
+    if (hour12 < 1 || hour12 > 12 || minute > 59) continue;
+    const time = `${String((hour12 % 12) + (m[5].toUpperCase() === "P" ? 12 : 0)).padStart(2, "0")}:${m[4]}`;
+    const wd = WEEKDAYS.indexOf(m[6].toLowerCase());
+    const date = addIsoDays(prevDate, (wd - dowOf(prevDate) + 7) % 7);
+    // Same weekday as the previous entry but not later in the day: could be a week on. Do not guess.
+    if (prevTime !== null && date === prevDate && time <= prevTime) continue;
+    out.push({ date, time, ft: surgeFt });
+    prevDate = date;
+    prevTime = time;
+  }
+  return out;
+}
+
+type AlertFeature = { properties?: Record<string, unknown> };
+
+/** Active alerts payload -> Coastal Flood Warning/Watch/Advisory/Statement alerts, with any parsed numbers. */
+export function parseCoastalAlerts(features: AlertFeature[]): CoastalAlert[] {
+  const out: CoastalAlert[] = [];
+  for (const f of features) {
+    const p = f?.properties;
+    if (!p || typeof p.event !== "string" || !COASTAL_EVENTS.includes(p.event)) continue;
+    const sent = String(p.sent ?? p.effective ?? "");
+    if (!Number.isFinite(Date.parse(sent))) continue;
+    const start = ptDate(String(p.onset ?? p.effective ?? sent));
+    const endIso = p.ends ?? p.expires;
+    out.push({
+      event: p.event,
+      sent,
+      start,
+      end: typeof endIso === "string" ? ptDate(endIso) : null,
+      entries: parseNwsTideForecast(String(p.description ?? ""), sent),
+    });
+  }
+  return out;
+}
+
+/** Per date, the entries of the newest-sent alert that has numbers for that date win (ties: higher ft). */
+export function mergeNwsEntries(alerts: CoastalAlert[]): Map<string, { time: string; ft: number }[]> {
+  const winner = new Map<string, { sent: number; entries: { time: string; ft: number }[] }>();
+  for (const a of alerts) {
+    const sent = Date.parse(a.sent);
+    const byDate = new Map<string, { time: string; ft: number }[]>();
+    for (const e of a.entries) byDate.set(e.date, [...(byDate.get(e.date) ?? []), { time: e.time, ft: e.ft }]);
+    for (const [date, entries] of byDate) {
+      const cur = winner.get(date);
+      const maxFt = (l: { ft: number }[]) => Math.max(...l.map((x) => x.ft));
+      if (!cur || sent > cur.sent || (sent === cur.sent && maxFt(entries) > maxFt(cur.entries))) {
+        winner.set(date, { sent, entries: entries.sort((x, y) => (x.time < y.time ? -1 : 1)) });
+      }
+    }
+  }
+  return new Map([...winner].map(([d, w]) => [d, w.entries]));
+}
+
+const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+
+/** Overlay NWS forecasts (surge) and alert coverage on the NOAA prediction days. */
+export function applyNws(days: TideDay[], alerts: CoastalAlert[], minorFloodFt: number): TideDay[] {
+  const merged = mergeNwsEntries(alerts);
+  return days.map((d) => {
+    const nws = merged.get(d.date);
+    const covering = COASTAL_EVENTS.find((ev) =>
+      alerts.some((a) => a.event === ev && a.start != null && a.end != null && a.start <= d.date && d.date <= a.end),
+    );
+    const day: TideDay = { ...d };
+    if (covering) day.alert = covering;
+    if (nws && nws.length) {
+      day.nwsHighs = nws;
+      day.nwsFt = Math.max(...nws.map((e) => e.ft));
+      day.highs = d.highs.map((h) => {
+        let best: { ft: number; diff: number } | null = null;
+        for (const e of nws) {
+          const diff = Math.abs(minutes(e.time) - minutes(h.time));
+          if (diff <= MATCH_MIN && (!best || diff < best.diff)) best = { ft: e.ft, diff };
+        }
+        return best ? { ...h, nwsFt: best.ft } : h;
+      });
+    }
+    day.level = levelFor(d.peakFt, minorFloodFt, day.nwsFt);
+    return day;
+  });
+}
+
+// ---- Headline / banner helpers (pure; callers pass "now" in Pacific time) ----
+
+export type TideSource = "nws" | "prediction";
+export interface UpcomingHigh {
+  date: string;
+  time: string;
+  ft: number;
+  source: TideSource;
+}
+export const SOURCE_LABEL: Record<TideSource, string> = {
+  nws: "NWS forecast incl. surge",
+  prediction: "Tide prediction only",
+};
+
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function dayLabel(date: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  return `${WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${MON[m - 1]} ${d}`;
+}
+export function timeLabel(t: string): string {
+  const [h, m] = t.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")}${h < 12 ? "am" : "pm"}`;
+}
+
+/** Both sources' highs at or after now (nowYmd "YYYY-MM-DD", nowHm "HH:MM", both Pacific), chronological. */
+export function upcomingHighs(days: TideDay[], nowYmd: string, nowHm: string): UpcomingHigh[] {
+  const out: UpcomingHigh[] = [];
+  for (const d of days) {
+    if (d.date < nowYmd) continue;
+    const ok = (t: string) => d.date > nowYmd || t >= nowHm;
+    for (const h of d.highs) if (ok(h.time)) out.push({ date: d.date, time: h.time, ft: h.ft, source: "prediction" });
+    for (const h of d.nwsHighs ?? []) if (ok(h.time)) out.push({ date: d.date, time: h.time, ft: h.ft, source: "nws" });
+  }
+  return out.sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : a.date + a.time > b.date + b.time ? 1 : 0));
+}
+
+/** Highest upcoming high tide across both sources (on a tie the earliest wins; NWS beats a prediction of the same height). */
+export function highestUpcoming(days: TideDay[], nowYmd: string, nowHm: string): UpcomingHigh | null {
+  let best: UpcomingHigh | null = null;
+  for (const h of upcomingHighs(days, nowYmd, nowHm)) {
+    if (!best || h.ft > best.ft || (h.ft === best.ft && h.source === "nws" && best.source !== "nws")) best = h;
+  }
+  return best;
+}
+
+/** Banner line from the tide outlook, or null when nothing upcoming is near/above the flood level. */
+export function tideBannerLine(outlook: TideOutlook, nowYmd: string, nowHm: string): string | null {
+  if (outlook.failed || outlook.days.length === 0) return null;
+  const next = upcomingHighs(outlook.days, nowYmd, nowHm).find((h) => levelFor(h.ft, outlook.minorFloodFt) !== "normal");
+  if (next) {
+    const lvl = levelFor(next.ft, outlook.minorFloodFt) === "above" ? "at/above" : "near";
+    return `High tide ${next.ft.toFixed(1)} ft, ${dayLabel(next.date)} ${timeLabel(next.time)} (${SOURCE_LABEL[next.source]}): ${lvl} the ${outlook.minorFloodFt.toFixed(2)} ft flood level`;
+  }
+  const alertDay = outlook.days.find((d) => d.date >= nowYmd && d.alert && d.nwsFt == null);
+  if (alertDay) return `NWS coastal flood alert (${alertDay.alert}): surge is not in the tide predictions`;
+  return null;
+}
+
 /** `today` is YYYYMMDD in Pacific time. Never throws. */
-export async function fetchTideOutlook(today: string): Promise<TideOutlook> {
-  const minorFloodFt = await fetchMinorFloodFt();
+export async function fetchTideOutlook(today: string, fetchFn: FetchFn = fetch): Promise<TideOutlook> {
+  const [minorFloodFt, alertsRes] = await Promise.all([
+    fetchMinorFloodFt(fetchFn),
+    getJson(NWS_ALERTS_URL, fetchFn).then(
+      (j) => {
+        const feats = (j as { features?: unknown }).features;
+        if (!Array.isArray(feats)) throw new Error("bad alerts payload");
+        return parseCoastalAlerts(feats as AlertFeature[]);
+      },
+      (): null => null,
+    ),
+  ]);
+  const alerts = alertsRes ?? [];
+  const surge: TideOutlook["surge"] = alertsRes ? "ok" : "unavailable";
+  const coastalAlerts = alerts.map(({ event, sent, start, end }) => ({ event, sent, start, end }));
   try {
     const url =
       `${API}/api/prod/datagetter?product=predictions&station=${TIDE_STATION}` +
       `&begin_date=${today}&end_date=${addDays(today, OUTLOOK_DAYS - 1)}` +
       `&datum=MLLW&interval=hilo&units=english&time_zone=lst_ldt&format=json`;
-    const j = (await getJson(url)) as { predictions?: RawPrediction[] };
+    const j = (await getJson(url, fetchFn)) as { predictions?: RawPrediction[] };
     if (!Array.isArray(j.predictions) || j.predictions.length === 0) throw new Error("no predictions");
-    return { days: buildOutlook(j.predictions, minorFloodFt), minorFloodFt, failed: false };
+    const days = applyNws(buildOutlook(j.predictions, minorFloodFt), alerts, minorFloodFt);
+    return { days, minorFloodFt, failed: false, surge, coastalAlerts };
   } catch {
-    return { days: [], minorFloodFt, failed: true };
+    return { days: [], minorFloodFt, failed: true, surge, coastalAlerts };
   }
 }

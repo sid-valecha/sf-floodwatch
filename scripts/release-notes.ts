@@ -70,6 +70,7 @@ const body = entries
   .join("\n");
 
 const html = `<title>SF Flood Watch Release Notes</title>
+<meta name="claude:search" content="Release notes for SF Flood Watch, a live flood map of San Francisco. A dated changelog timeline, newest first, with what shipped at each time and a copyable tweet angle for each update.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">

@@ -7,7 +7,7 @@ import type {
   TideInfo,
 } from "./types";
 
-const UA = "SF Flood Watch (contact: valechasiddharth@gmail.com)";
+const UA = "flood-map/1.0"; // generic on purpose: never put personal contact details in outbound requests
 const POINT = "37.7749,-122.4194";
 const STATION = "9414290";
 const TIMEOUT_MS = 6000;
@@ -90,7 +90,7 @@ export function summarizeRain(hourly: HourlyPoint[]): RainSummary | null {
 
 async function fetchWaterLevel() {
   const d = await getJSON<{ metadata?: { name: string }; data?: { t: string; v: string }[]; error?: { message: string } }>(
-    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&datum=MLLW&units=english&time_zone=lst_ldt&station=${STATION}&format=json&application=sf-floodwatch`,
+    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&date=latest&datum=MLLW&units=english&time_zone=lst_ldt&station=${STATION}&format=json&application=flood-map`,
   );
   const row = d.data?.[0];
   if (!row) throw new Error(d.error?.message ?? "no water level data");
@@ -101,7 +101,7 @@ async function fetchWaterLevel() {
 
 async function fetchNextHigh() {
   const d = await getJSON<{ predictions?: { t: string; v: string; type: string }[]; error?: { message: string } }>(
-    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&interval=hilo&begin_date=${new Date().toISOString().slice(0, 10).replace(/-/g, "")}&range=48&datum=MLLW&units=english&time_zone=gmt&station=${STATION}&format=json&application=sf-floodwatch`,
+    `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&interval=hilo&begin_date=${new Date().toISOString().slice(0, 10).replace(/-/g, "")}&range=48&datum=MLLW&units=english&time_zone=gmt&station=${STATION}&format=json&application=flood-map`,
   );
   if (!d.predictions) throw new Error(d.error?.message ?? "no predictions");
   const now = Date.now();

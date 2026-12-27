@@ -5,7 +5,7 @@ import centroids from "./centroids.json";
 export const CENTROIDS = centroids as unknown as Record<string, [number, number]>;
 const NOMINATIM =
   "https://nominatim.openstreetmap.org/search?format=json&limit=1&viewbox=-122.52,37.83,-122.35,37.70&bounded=1";
-const UA = "SF Flood Watch (https://sf-floodwatch.vercel.app; contact: valechasiddharth@gmail.com)";
+const UA = "flood-map/1.0"; // generic on purpose: never put personal contact details in outbound requests
 
 /** query -> [lng, lat] or null (known miss). Seeded from data/geocode-cache.json. */
 export const geocodeCache = new Map<string, [number, number] | null>(

@@ -1,0 +1,11 @@
+# Rules for tasks 15-18 (read first)
+- Read `AGENTS.md` first. Next.js 16 with `cacheComponents: true`: no `Date.now()`/`new Date()` during render; API routes `await connection()`. Read the relevant guide in `node_modules/next/dist/docs/` before using an API.
+- In your worktree: `git merge --ff-only main`, then `npm ci` (do not symlink node_modules).
+- TypeScript only. No new npm dependencies. No Python.
+- Copy: say "risk", never "will flood"; never call anything "safe". Observed / Official / Modeled data stay visually distinct.
+- NEVER call the X API or the xAI API. They cost money. Test with fixtures and an injected fetch. Do not run `scripts/snapshot.ts`.
+- Outbound requests use the User-Agent `flood-map/1.0`. No names, emails or project identifiers in URLs, headers or payloads.
+- Do not push, deploy, touch `.env*`, or dispatch subagents. Touch only the files your brief owns.
+- If a tool call is denied, do not work around it. Report it.
+- Verify: `npx tsc --noEmit`, `npm run lint` (3 old errors exist; add none), `node --experimental-strip-types --no-warnings --test $(git ls-files 'src/**/*.test.ts') <your new tests>`, `npm run build`. Then commit on your branch.
+- Final message: branch, commit SHAs, test counts, concerns. Say plainly what you did not verify.

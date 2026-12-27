@@ -3,6 +3,16 @@
 Newest first. Times are PT. Each entry is something that shipped to https://sf-floodwatch.vercel.app.
 The **Tweet angle** line is a one-liner for posting about the update.
 
+## 2026-12-27
+
+### 3:25pm: Tides now include storm surge
+- The **Tide outlook** used to show normal astronomical tides only. When NWS has a coastal flood alert out, the sheet now also shows the NWS forecast, which includes storm surge, as its own clearly labeled mark.
+- Right now that matters a lot: the tide tables say 5.7 ft for **Wed Dec 30, 4:49am**, while NWS forecasts **8.0 ft**, about 1 ft above the 7.04 ft minor flood level.
+- The banner leads with the highest tide forecast to reach the flood level, and the old Nov 23–27 king tide text is gone.
+- Alerts are sorted by urgency, flood alerts first. Sandbag sites are updated from sf.gov: past pop-up events are removed.
+- Live X reports now follow the weather. They are checked more often during flood warnings and less during watches, each post is analyzed only once, and there are firm daily limits.
+- **Tweet angle:** "Tide tables say 5.7 ft in SF Wednesday morning. NWS says 8.0 ft once you add storm surge, about a foot over the minor flood level. SF Flood Watch now shows both."
+
 ## 2026-11-19
 
 ### 11:44am: Transit status, starting with BART

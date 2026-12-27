@@ -312,7 +312,12 @@ export function highestUpcoming(days: TideDay[], nowYmd: string, nowHm: string):
 /** Banner line from the tide outlook, or null when nothing upcoming is near/above the flood level. */
 export function tideBannerLine(outlook: TideOutlook, nowYmd: string, nowHm: string): string | null {
   if (outlook.failed || outlook.days.length === 0) return null;
-  const next = upcomingHighs(outlook.days, nowYmd, nowHm).find((h) => levelFor(h.ft, outlook.minorFloodFt) !== "normal");
+  // Lead with the peak when it reaches the flood level; otherwise the next one that comes near it.
+  const peak = highestUpcoming(outlook.days, nowYmd, nowHm);
+  const next =
+    peak && peak.ft >= outlook.minorFloodFt
+      ? peak
+      : upcomingHighs(outlook.days, nowYmd, nowHm).find((h) => levelFor(h.ft, outlook.minorFloodFt) !== "normal");
   if (next) {
     const lvl = levelFor(next.ft, outlook.minorFloodFt) === "above" ? "at/above" : "near";
     return `High tide ${next.ft.toFixed(1)} ft, ${dayLabel(next.date)} ${timeLabel(next.time)} (${SOURCE_LABEL[next.source]}): ${lvl} the ${outlook.minorFloodFt.toFixed(2)} ft flood level`;

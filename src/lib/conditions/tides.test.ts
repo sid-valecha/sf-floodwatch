@@ -146,7 +146,7 @@ test("highestUpcoming names the source; banner line comes from the outlook", () 
   const h = highestUpcoming(out.days, "2026-12-27", "10:00")!;
   assert.deepEqual(h, { date: "2026-12-30", time: "04:49", ft: 8, source: "nws" });
   assert.equal(highestUpcoming(out.days, "2027-02-01", "00:00"), null);
-  assert.match(tideBannerLine(out, "2026-12-27", "10:00")!, /^High tide 7\.0 ft, Tue Dec 29 4:04am \(NWS forecast incl\. surge\): near the 7\.04 ft flood level$/);
+  assert.match(tideBannerLine(out, "2026-12-27", "10:00")!, /^High tide 8\.0 ft, Wed Dec 30 4:49am \(NWS forecast incl\. surge\): at\/above the 7\.04 ft flood level$/);
   // No concern: quiet outlook hides the line
   const quiet = { days: buildOutlook(PRED, 7.04), minorFloodFt: 7.04, failed: false, surge: "ok" as const, coastalAlerts: [] };
   assert.equal(tideBannerLine(quiet, "2026-12-27", "10:00"), null);

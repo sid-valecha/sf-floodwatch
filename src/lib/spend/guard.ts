@@ -1,6 +1,6 @@
 // Reserve-before-spend guard over a SpendStore. Reservations hit the city and global counters atomically.
 // @ts-expect-error TS5097: extension import is required at runtime by node --test
-import { counterKeys, dailyCaps, type Kind } from "./policy.ts";
+import { counterKeys, dailyCaps, globalLimitFor, type Kind, type Level } from "./policy.ts";
 import type { SpendStore } from "./store";
 
 export interface Guard {
@@ -12,10 +12,11 @@ export interface Guard {
   usage(): Promise<{ x: [number, number]; xGlobal: [number, number]; grok: [number, number]; grokGlobal: [number, number] }>;
 }
 
-export function makeGuard(store: SpendStore, cityId: string, now: () => number): Guard {
+export function makeGuard(store: SpendStore, cityId: string, now: () => number, level: () => Level | null): Guard {
   const limits = (kind: Kind) => {
     const c = dailyCaps(store.shared);
-    return kind === "x" ? { city: c.xCity, global: c.xGlobal } : { city: c.grokCity, global: c.grokGlobal };
+    const [city, global] = kind === "x" ? [c.xCity, c.xGlobal] : [c.grokCity, c.grokGlobal];
+    return { city, global: globalLimitFor(level(), global) };
   };
   return {
     async reserve(kind, n) {

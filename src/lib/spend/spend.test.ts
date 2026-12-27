@@ -99,12 +99,12 @@ function deps(w: World, store: SpendStore, o: Partial<RefreshDeps> = {}): Refres
 }
 const shared = (w: World) => new MemoryStore(() => w.now, true);
 const payloadOf = async (store: SpendStore, c = SF) => JSON.parse((await store.get(key(c.id, "payload")))!) as ReportsPayload;
-const xUsed = async (store: SpendStore, w: World, c = SF) => (await makeGuard(store, c.id, () => w.now).usage()).x[0];
+const xUsed = async (store: SpendStore, w: World, c = SF) => (await makeGuard(store, c.id, () => w.now, () => "active").usage()).x[0];
 
 // ---------- policy ----------
 test("levels from NWS event names; failed lookup is watch, never active", () => {
   assert.equal(levelFromEvents(["Flash Flood Warning"]), "active");
-  assert.equal(levelFromEvents(["Coastal Flood Advisory", "Wind Advisory"]), "active");
+  assert.equal(levelFromEvents(["Coastal Flood Advisory", "Wind Advisory"]), "watch");
   assert.equal(levelFromEvents(["Flood Warning"]), "active");
   assert.equal(levelFromEvents(["Coastal Flood Watch"]), "watch");
   assert.equal(levelFromEvents(["Flash Flood Watch"]), "watch");
@@ -138,7 +138,7 @@ test("PT day rollover happens at Pacific midnight, not UTC midnight", () => {
 test("PT day rollover resets the counters", async () => {
   const w = world({ now: Date.UTC(2026, 11, 28, 7, 59, 0) });
   const store = shared(w);
-  const g = makeGuard(store, "sf", () => w.now);
+  const g = makeGuard(store, "sf", () => w.now, () => "active");
   assert.equal(await g.reserve("x", 500), true);
   assert.equal(await g.reserve("x", 1), false); // city cap
   w.now = Date.UTC(2026, 11, 28, 8, 0, 1);
@@ -148,9 +148,9 @@ test("PT day rollover resets the counters", async () => {
 test("global cap blocks city B after city A used it", async () => {
   const w = world();
   const store = shared(w);
-  const a = makeGuard(store, "a", () => w.now);
-  const b = makeGuard(store, "b", () => w.now);
-  const c = makeGuard(store, "c", () => w.now);
+  const a = makeGuard(store, "a", () => w.now, () => "active");
+  const b = makeGuard(store, "b", () => w.now, () => "active");
+  const c = makeGuard(store, "c", () => w.now, () => "active");
   assert.equal(await a.reserve("x", 500), true);
   assert.equal(await b.reserve("x", 500), true);
   assert.equal(await c.reserve("x", 25), false); // global 1000 used; c's own city cap is untouched
@@ -164,9 +164,9 @@ test("global cap blocks city B after city A used it", async () => {
 test("reserve is all-or-nothing across both counters", async () => {
   const w = world();
   const store = shared(w);
-  const a = makeGuard(store, "a", () => w.now);
+  const a = makeGuard(store, "a", () => w.now, () => "active");
   assert.equal(await a.reserve("grok", 300), true);
-  const b = makeGuard(store, "b", () => w.now);
+  const b = makeGuard(store, "b", () => w.now, () => "active");
   assert.equal(await b.reserve("grok", 301), false); // over city cap: global must not move
   assert.equal(await b.reserve("grok", 300), true); // global 600 exactly
   assert.equal((await b.usage()).grokGlobal[0], 600);
@@ -280,7 +280,7 @@ test("no Redis + non-sf city makes zero paid calls; sf works on one third caps",
   const sf = await refreshCity(SF, deps(w, mem));
   assert.equal(sf.status, "refreshed");
   assert.equal(w.xCalls.length, 1);
-  const g = makeGuard(mem, "sf", () => w.now);
+  const g = makeGuard(mem, "sf", () => w.now, () => "active");
   assert.equal((await g.usage()).x[1], 166);
 });
 
@@ -359,7 +359,7 @@ test("failed vision batch: text retry is reserved from the Grok budget; a post g
   const store = shared(w);
   await refreshCity(SF, deps(w, store));
   assert.deepEqual(w.xaiCalls.map((c) => c.vision), [true, false]); // vision, then text
-  const g = makeGuard(store, "sf", () => w.now);
+  const g = makeGuard(store, "sf", () => w.now, () => "active");
   assert.equal((await g.usage()).grok[0], 2); // 1 for vision (kept after failure) + 1 for the text retry
   assert.equal(JSON.parse((await store.get(key("sf", `post:${p.id}`)))!).state, "done");
   // text succeeded here; now make both fail on a different post: 1 attempt per refresh, 2 refreshes max
@@ -381,7 +381,7 @@ test("text retry is refused when the Grok budget is gone", async () => {
   const p = post(T0 - 60_000, 1);
   const w = world({ xPosts: [p], failVision: true });
   const store = shared(w);
-  const g = makeGuard(store, "sf", () => w.now);
+  const g = makeGuard(store, "sf", () => w.now, () => "active");
   assert.equal(await g.reserve("grok", 299), true); // 1 left: vision uses it, text retry refused
   await refreshCity(SF, deps(w, store));
   assert.deepEqual(w.xaiCalls.map((c) => c.vision), [true]);
@@ -392,7 +392,7 @@ test("x_search fallback: active only, once an hour per city, reserves 20", async
   const store = shared(w);
   await refreshCity(SF, deps(w, store));
   assert.equal(w.xaiCalls.filter((c) => c.search).length, 1);
-  const g = makeGuard(store, "sf", () => w.now);
+  const g = makeGuard(store, "sf", () => w.now, () => "active");
   assert.ok((await g.usage()).grok[0] >= 20);
   w.now += 11 * 60_000;
   await store.delIfEquals(key("sf", "backoff"), "1");
@@ -407,7 +407,7 @@ test("x_search fallback: active only, once an hour per city, reserves 20", async
 test("X over budget never falls back to Grok x_search", async () => {
   const w = world();
   const store = shared(w);
-  const g = makeGuard(store, "sf", () => w.now);
+  const g = makeGuard(store, "sf", () => w.now, () => "active");
   await g.reserve("x", 500);
   await refreshCity(SF, deps(w, store));
   assert.equal(w.xCalls.length, 0);
@@ -418,7 +418,7 @@ test("X over budget never falls back to Grok x_search", async () => {
 test("interval doubles at 80% of a budget", async () => {
   const w = world({ xPosts: [post(T0 - 60_000)] });
   const store = shared(w);
-  await makeGuard(store, "sf", () => w.now).reserve("x", 400); // 80% of 500
+  await makeGuard(store, "sf", () => w.now, () => "active").reserve("x", 400); // 80% of 500
   await refreshCity(SF, deps(w, store));
   w.now += 11 * 60_000;
   assert.equal((await refreshCity(SF, deps(w, store))).status, "fresh"); // 10 min would have passed
@@ -442,4 +442,32 @@ test("RedisStore sends Upstash REST commands: Bearer auth, array body, atomic EV
   assert.deepEqual(seen[1].body.slice(2), [1, "lock", "me"]);
   await s.setNx("lock", "me", 70);
   assert.deepEqual(seen[2].body, ["SET", "lock", "me", "NX", "EX", 70]);
+});
+
+// ---------- priority: active flooding first ----------
+test("watch cities stop at their share of the global budget; an active city can still use the rest", async () => {
+  const w = world();
+  const store = shared(w);
+  const share = Math.floor(POLICY.xPostsPerDayGlobal * POLICY.watchGlobalShare);
+  const watch = makeGuard(store, "a", () => w.now, () => "watch");
+  assert.equal(await watch.reserve("x", share), true);
+  assert.equal(await watch.reserve("x", 1), false);
+  assert.equal(await makeGuard(store, "b", () => w.now, () => "watch").reserve("x", 1), false);
+  assert.equal(await makeGuard(store, "c", () => w.now, () => "active").reserve("x", 500), true);
+});
+
+test("a watch city makes no paid calls once active cities have used past its share", async () => {
+  const w = world({ events: ["Flood Watch"], xPosts: [post(T0 - 60_000)] });
+  const store = shared(w);
+  await makeGuard(store, "b", () => w.now, () => "active").reserve("x", 450);
+  await refreshCity(city("la"), deps(w, store));
+  assert.equal(w.xCalls.length, 0);
+  assert.equal(w.xaiCalls.length, 0);
+});
+
+test("unknown level counts as watch and quiet gets nothing", async () => {
+  const w = world();
+  const store = shared(w);
+  assert.equal(await makeGuard(store, "a", () => w.now, () => null).reserve("grok", 241), false);
+  assert.equal(await makeGuard(store, "a", () => w.now, () => "quiet").reserve("grok", 1), false);
 });

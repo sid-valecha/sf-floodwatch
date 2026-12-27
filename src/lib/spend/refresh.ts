@@ -225,7 +225,7 @@ export const BACKOFF_NOTE = "Live reports are temporarily unavailable; showing t
 export async function refreshCity(city: ReportsCity, deps: RefreshDeps): Promise<RefreshResult> {
   const { store, now } = deps;
   const res: RefreshResult = { status: "error", city: city.id, level: null, xRead: 0, grokAnalysed: 0, cachedSkips: 0, store: store.kind, budgetHit: false };
-  const guard = makeGuard(store, city.id, now);
+  const guard = makeGuard(store, city.id, now, () => res.level);
   const k = (s: string) => key(city.id, s);
   let token: string | null = null;
   try {

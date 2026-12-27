@@ -14,6 +14,9 @@ export const POLICY = {
   watchIntervalMs: 30 * 60_000,
   // At this share of any city/global budget the interval doubles.
   slowdownFraction: 0.8,
+  // Cities with active flooding come first: a watch-level city may only draw while the global count is under
+  // this share, so the rest of the day's global budget is always held for active cities.
+  watchGlobalShare: 0.4,
   // Without a shared store (no Redis) every daily cap is divided by this, and only SF may spend.
   unsharedDivisor: 3,
   unsharedCityIds: ["sf"],
@@ -33,8 +36,8 @@ export const POLICY = {
 export type Level = "active" | "watch" | "quiet";
 export type Kind = "x" | "grok";
 
-const ACTIVE_EVENTS = new Set(["flood warning", "flash flood warning", "coastal flood warning", "flood advisory", "coastal flood advisory"]);
-const WATCH_EVENTS = new Set(["flood watch", "flash flood watch", "coastal flood watch"]);
+const ACTIVE_EVENTS = new Set(["flood warning", "flash flood warning", "coastal flood warning", "flood advisory"]);
+const WATCH_EVENTS = new Set(["flood watch", "flash flood watch", "coastal flood watch", "coastal flood advisory"]); // coastal advisories are often dry-weather tides
 
 /** `null` means the NWS lookup failed: assume watch, never active. */
 export function levelFromEvents(events: string[] | null): Level {
@@ -60,6 +63,13 @@ export function dailyCaps(shared: boolean): Caps {
     grokGlobal: Math.floor(POLICY.grokPostsPerDayGlobal / d),
     grokCity: Math.floor(POLICY.grokPostsPerDayCity / d),
   };
+}
+
+/** The global limit a city at this level may push the shared counter up to. Unknown level counts as watch. */
+export function globalLimitFor(level: Level | null, globalCap: number): number {
+  if (level === "active") return globalCap;
+  if (level === "quiet") return 0;
+  return Math.floor(globalCap * POLICY.watchGlobalShare);
 }
 
 /** Without a shared store only the listed cities may spend. */

@@ -1,9 +1,10 @@
 // Runs the live reports pipeline once and writes data/reports.snapshot.json + data/geocode-cache.json.
-//   npx tsx --env-file=.env.local scripts/snapshot.ts                    # live: X API (or Grok x_search) + Grok
-//   npx tsx --env-file=.env.local scripts/snapshot.ts --posts-from f.json  # re-run extraction on saved posts (no X spend)
-//   --save-posts f.json  saves the fetched raw posts for later --posts-from runs
+//   npx tsx --env-file=.env.local scripts/snapshot.ts --posts-from f.json  # extraction (Grok only) on saved posts
+// This script never reads X: the guarded live refresh lives in the app (src/lib/spend). It bypasses the spend
+// caps, so run it by hand and rarely.
 import { readFileSync, writeFileSync } from "node:fs";
-import { fetchPosts, runPipeline } from "../src/lib/reports/pipeline";
+import { CITIES } from "../src/lib/reports/cities";
+import { runPipeline } from "../src/lib/reports/pipeline";
 import { geocodeCache } from "../src/lib/reports/place";
 import type { RawPost } from "../src/lib/reports/sources";
 import type { ReportsPayload } from "../src/lib/types";
@@ -17,15 +18,10 @@ async function main() {
   if (!process.env.XAI_API_KEY) throw new Error("XAI_API_KEY not set (use --env-file=.env.local)");
   console.log(`keys: X_BEARER_TOKEN ${process.env.X_BEARER_TOKEN ? "set" : "unset"}, XAI_API_KEY set`);
   const from = arg("--posts-from");
-  let posts: RawPost[];
-  let source = arg("--source") ?? "file"; // label for --posts-from runs, e.g. "X API"
-  if (from) posts = JSON.parse(readFileSync(from, "utf8")) as RawPost[];
-  else {
-    ({ posts, source } = await fetchPosts());
-    const save = arg("--save-posts"); // save before extraction so a Grok failure never wastes X spend
-    if (save) writeFileSync(save, JSON.stringify(posts, null, 1));
-  }
-  const r = { ...(await runPipeline(posts)), source };
+  if (!from) throw new Error("--posts-from <file.json> is required (this script no longer reads X)");
+  const posts = JSON.parse(readFileSync(from, "utf8")) as RawPost[];
+  const source = arg("--source") ?? "file"; // label, e.g. "X API"
+  const r = { ...(await runPipeline(CITIES.sf, posts)), source };
 
   const payload: ReportsPayload = {
     reports: r.reports,

@@ -69,7 +69,10 @@ const body = entries
   })
   .join("\n");
 
-const html = `<title>SF Flood Watch Release Notes</title>
+const html = `<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF Flood Watch Release Notes</title>
 <meta name="claude:search" content="Release notes for SF Flood Watch, a live flood map of San Francisco. A dated changelog timeline, newest first, with what shipped at each time and a copyable tweet angle for each update.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">

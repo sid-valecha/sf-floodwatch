@@ -5,6 +5,11 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 12:20pm: Ready for more traffic
+- All servers now share one store (Upstash Redis, free plan). Everyone sees the same X reports, and pins survive a new release.
+- The daily limits on X and Grok use are now one shared count. Before, each server kept its own.
+- **Tweet angle:** "Bay Area Flood Watch is ready for more people. If your street is flooding, check the map and send it to your neighbors."
+
 ### 12:04pm: Easier to use from a shared link
 - **Search tells you when there's no match**, instead of doing nothing. Searching for a place in another region now switches the tab, list and link too.
 - **Older updates are marked.** In the updates list, anything over 6 hours old sits under "Earlier: over 6 hours ago, may have changed".

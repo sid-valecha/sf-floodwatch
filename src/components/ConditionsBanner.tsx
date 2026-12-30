@@ -36,22 +36,29 @@ export function ConditionsBanner({
   const [tideLine, setTideLine] = useState<string | null>(null);
   useEffect(() => {
     let cancelled = false;
-    const load = () =>
+    let timer: ReturnType<typeof setTimeout>;
+    // A failed lookup keeps the previous line and looks again in a minute; it never clears a tide warning.
+    const load = () => {
+      let ok = false;
       fetch(`/api/tides?city=${city.id}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((o: TideOutlook | null) => {
-          if (cancelled || !o) return;
+          if (cancelled || !o || o.failed) return;
+          ok = o.surge === "ok";
           const now = new Date();
           const ymd = now.toLocaleDateString("en-CA", { timeZone: PT });
           const hm = now.toLocaleTimeString("en-GB", { timeZone: PT, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
           setTideLine(tideBannerLine(o, ymd, hm));
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => {
+          if (!cancelled) timer = setTimeout(load, ok ? 30 * 60_000 : 60_000);
+        });
+    };
     load();
-    const t = setInterval(load, 30 * 60_000);
     return () => {
       cancelled = true;
-      clearInterval(t);
+      clearTimeout(timer);
     };
   }, [city.id]);
 
@@ -71,7 +78,7 @@ export function ConditionsBanner({
     ? alerts.length > 1
       ? `${top.event} +${alerts.length - 1}`
       : top.event
-    : failed.includes("nws-alerts")
+    : failed.some((f) => f.startsWith("nws-alerts"))
       ? "NWS alerts unavailable"
       : "No active NWS alerts";
   const tideNow = tide.waterLevelFt != null ? `${tide.waterLevelFt.toFixed(1)} ft` : null;
@@ -105,7 +112,13 @@ export function ConditionsBanner({
       {open && (
         <div className="max-h-[50dvh] space-y-2 overflow-y-auto border-t border-white/10 px-2.5 py-2">
           {alerts.length === 0 ? (
-            <p className="text-slate-300">No active NWS alerts for {city.nws.areaName}.</p>
+            <p className="text-slate-300">
+              {failed.includes("nws-alerts")
+                ? "NWS alerts can't be loaded right now. There may be active alerts: check weather.gov."
+                : failed.includes("nws-alerts-partial")
+                  ? "Some NWS alerts can't be loaded right now, so this list may be incomplete."
+                  : `No active NWS alerts for ${city.nws.areaName}.`}
+            </p>
           ) : (
             flood.map((a) => (
               <div key={a.id ?? a.event + a.ends}>

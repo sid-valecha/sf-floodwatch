@@ -4,6 +4,7 @@
 import { geometryTouchesBox } from "./geo.ts";
 import type { Report } from "./types";
 import type { RoadIncident } from "./conditions/types";
+import type { RiverGauge } from "./conditions/gauges";
 
 export interface NeighborhoodStats {
   sfpucPct: number;
@@ -45,6 +46,8 @@ export interface RiskOptions {
 }
 
 const HOUR = 3600_000;
+/** A gauge this close to a place's outline box (about 1 km) counts as nearby. */
+const GAUGE_MARGIN_DEG = 0.01;
 const SEVERITY_WEIGHT = { low: 0.5, med: 1, high: 2 } as const;
 
 const timeFmt = new Intl.DateTimeFormat("en-US", {
@@ -78,6 +81,7 @@ export function scoreNeighborhood(
   now: number,
   roadIncidents: RoadIncident[] = [],
   opts: RiskOptions = {},
+  gauges: RiverGauge[] = [],
 ): RiskResult {
   const { sfpuc = true, coastalOnlyCoastal = false, femaLabel = "Coastal flood zone", femaDetail = "in FEMA high-risk coastal zone" } = opts;
   const factors: RiskFactor[] = [];
@@ -199,8 +203,26 @@ export function scoreNeighborhood(
     });
   }
 
+  // River gauges near the place (official): the worst one counts.
+  const [x0, y0, x1, y1] = stats.bbox;
+  const m = GAUGE_MARGIN_DEG;
+  const gaugePts = (g: RiverGauge) =>
+    Math.max({ none: 0, action: 1, minor: 2, moderate: 3, major: 4 }[g.category ?? "none"], g.forecast ? 1 : 0);
+  const river = gauges
+    .filter((g) => g.lng >= x0 - m && g.lng <= x1 + m && g.lat >= y0 - m && g.lat <= y1 + m)
+    .sort((a, b) => gaugePts(b) - gaugePts(a))[0];
+  const riverFlooding = !!river?.category && river.category !== "action";
+  if (river) {
+    const status = river.category === "action" ? "near flood stage" : river.category ? `at ${river.category} flood stage` : `forecast to reach ${river.forecast?.category} flood stage`;
+    factors.push({ kind: "official", label: "River gauge nearby", points: gaugePts(river), detail: `${river.name}: ${status}` });
+  }
+
   const score = factors.reduce((a, f) => a + f.points, 0);
   let level: RiskResult["level"] = score >= 6 ? "High" : score >= 3 ? "Moderate" : "Low";
+  if (riverFlooding && level === "Low") {
+    level = "Moderate";
+    factors.push({ kind: "official", label: "Raised to Moderate", points: 0, detail: "Raised to Moderate: river at flood stage nearby" });
+  }
   if (freshHigh && level === "Low") {
     level = "Moderate";
     factors.push({ kind: "observed", label: "Raised to Moderate", points: 0, detail: "Raised to Moderate: high-severity report <2h" });

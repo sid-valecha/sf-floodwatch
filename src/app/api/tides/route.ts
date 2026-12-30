@@ -11,5 +11,5 @@ export async function GET(req: Request) {
     now: Date.now,
     today: () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }).replaceAll("-", ""),
   });
-  return Response.json(data, data.failed || data.surge !== "ok" ? undefined : { headers: cdnCache(60) });
+  return Response.json(data, { headers: cdnCache(data.failed || data.surge !== "ok" ? 10 : 60) });
 }

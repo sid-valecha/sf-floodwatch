@@ -23,5 +23,5 @@ export async function GET() {
       ),
     fetchGauges: () => fetchGauges(regionAt),
   });
-  return Response.json(data, data.failed.length ? undefined : { headers: cdnCache(20) });
+  return Response.json(data, { headers: cdnCache(data.failed.length ? 5 : 20) });
 }

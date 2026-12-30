@@ -35,7 +35,9 @@ export interface ServerCity {
 
 const SF: ServerCity = {
   id: "sf",
-  nwsPoints: ["37.7749,-122.4194"],
+  // By county and forecast zone: a single point misses a warning polygon that covers only part of the city.
+  nwsPoints: ["zones:CAC075,CAZ006"],
+  forecastPoint: "37.7749,-122.4194",
   forecastUrl: "https://forecast.weather.gov/MapClick.php?lat=37.7749&lon=-122.4194",
   showAlertArea: false,
   tide: { station: "9414290", stationName: "San Francisco", fallbackMinorFt: 7.04, gauge: "San Francisco" },

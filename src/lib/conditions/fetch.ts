@@ -1,6 +1,8 @@
 // @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { fetchMergedAlerts } from "./alerts.ts";
 // @ts-expect-error TS5097
+import { nextHighFromTable } from "./tide-table.ts";
+// @ts-expect-error TS5097
 import { getServerCity, type ServerCity } from "../cities/server.ts";
 import type {
   ConditionsPayload,
@@ -54,7 +56,7 @@ async function fetchAlerts(city: ServerCity, fetchFn: typeof fetch = fetch) {
     const id = p.id ?? f.id;
     if (typeof id === "string") a.id = id;
     if (city.showAlertArea && typeof p.areaDesc === "string" && p.areaDesc) a.area = p.areaDesc;
-    if (city.showAlertArea && f.geometry) a.geometry = f.geometry;
+    if (f.geometry) a.geometry = f.geometry;
     return a;
   });
   const features = merged.features
@@ -123,6 +125,9 @@ async function fetchWaterLevel(city: ServerCity) {
 }
 
 async function fetchNextHigh(city: ServerCity) {
+  // Predictions are fixed astronomy, so the stored NOAA table is as good as the live service and cannot go down.
+  const stored = nextHighFromTable(city.tide.station, Date.now());
+  if (stored) return stored;
   const d = await getJSON<{ predictions?: { t: string; v: string; type: string }[]; error?: { message: string } }>(
     `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&interval=hilo&begin_date=${new Date().toISOString().slice(0, 10).replace(/-/g, "")}&range=48&datum=MLLW&units=english&time_zone=gmt&station=${city.tide.station}&format=json&application=flood-map`,
   );

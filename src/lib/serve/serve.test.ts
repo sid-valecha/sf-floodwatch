@@ -223,3 +223,33 @@ test("storm level: merged across LA's four points; a failed point with no active
   assert.equal(await getLevel(sf, { store: new MemoryStore(), fetchImpl: spy } as never), "quiet");
   assert.deepEqual(seen, ["https://api.weather.gov/alerts/active?point=37.7749,-122.4194"]);
 });
+
+test("conditions: an expired copy is served at once and refreshed behind the response", async () => {
+  _resetConditions();
+  const clock = { t: 1_000_000 };
+  const { deps, bg } = conditionsDeps(clock, []);
+  let n = 0;
+  const d = { ...deps, getConditions: async () => payload(`v${++n}`) };
+  await serveConditions("sf", d);
+  bg.length = 0;
+  clock.t += 6 * 60_000;
+  assert.equal((await serveConditions("sf", d)).fetchedAt, "v1");
+  for (const f of bg.splice(0)) await f();
+  assert.equal((await serveConditions("sf", d)).fetchedAt, "v2");
+});
+
+test("conditions: an NWS blip keeps the last good alerts for 15 minutes, then reports the failure", async () => {
+  _resetConditions();
+  const clock = { t: 1_000_000 };
+  const { deps, bg } = conditionsDeps(clock, []);
+  let down = false;
+  const d = { ...deps, getConditions: async () => (down ? { ...payload("bad"), failed: ["nws-alerts" as const] } : payload("good")) };
+  await serveConditions("sf", d);
+  down = true;
+  clock.t += 6 * 60_000;
+  await serveConditions("sf", d);
+  for (const f of bg.splice(0)) await f();
+  assert.equal((await serveConditions("sf", d)).fetchedAt, "good");
+  clock.t += 10 * 60_000;
+  assert.deepEqual((await serveConditions("sf", d)).failed, ["nws-alerts"]);
+});

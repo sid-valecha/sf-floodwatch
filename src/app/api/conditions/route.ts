@@ -14,5 +14,5 @@ export async function GET(req: Request) {
     getConditions: (c) => getConditions(c),
     fetchChp: async () => [], // road incidents for the whole Bay come from /api/live
   });
-  return Response.json(data, data.failed.length ? undefined : { headers: cdnCache(30) });
+  return Response.json(data, { headers: cdnCache(data.failed.length ? 10 : 30) });
 }

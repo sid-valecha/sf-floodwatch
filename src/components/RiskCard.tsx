@@ -19,6 +19,7 @@ export function RiskCard({
   name,
   risk,
   unavailable = false,
+  missing = [],
   reports,
   now,
   onSelectReport,
@@ -29,6 +30,8 @@ export function RiskCard({
   risk: RiskResult | null;
   /** Official data is missing (not just loading), so no rating is shown. */
   unavailable?: boolean;
+  /** Live sources that failed: the rating stands, but it may read low. */
+  missing?: string[];
   reports: Report[];
   now: number;
   onSelectReport: (r: Report) => void;
@@ -55,6 +58,10 @@ export function RiskCard({
           <p className={`mt-2 inline-block rounded-full px-3 py-1 text-sm font-bold ring-1 ${PILL[risk.level]}`}>
             {risk.level} risk
           </p>
+        )}
+
+        {risk && missing.length > 0 && (
+          <p className="mt-2 text-xs text-amber-200">Not loading right now: {missing.join(" and ")}. The real risk may be higher.</p>
         )}
 
         <ul className="mt-3 space-y-2">

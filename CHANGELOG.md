@@ -5,6 +5,17 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 11:59am: Better ratings when official sources go down
+- **Rivers and creeks now count in the risk rating.** A gauge at flood stage in or near a place raises it to at least Moderate. Gilroy now rates High, partly because Uvas Creek is at minor flood stage there.
+- **San Francisco now checks alerts for the whole city**, not one point downtown, so a warning covering only part of SF isn't missed.
+- NOAA's tide service went down today. High tide predictions are now stored in the app, so an outage can't lower a rating or hide a tide warning.
+- If alerts can't be loaded, the map says so. Before, the open panel could say "No active NWS alerts".
+- Alerts, river and road data that hasn't updated for 15 minutes is no longer shown as current. The page refreshes when you come back to it.
+- Coastal alerts and high tides now count for Marin City, Mill Valley, Benicia, Suisun City, Petaluma, Union City, San Carlos and Belmont.
+- X report pins no longer disappear when a new server starts up.
+- Five more verified incidents: US 101 in South San Jose, Treasure Island, SFO, Moss Beach and I-880 in Hayward.
+- **Tweet angle:** "Bay Area Flood Watch now uses live creek and river gauges in its risk ratings. If a creek near you is at flood stage, your neighborhood's card says so."
+
 ### 11:47am: The whole Bay Area
 - SF Flood Watch is now **Bay Area Flood Watch**. One map, with tabs at the bottom for **All Bay, SF, Peninsula, South Bay, East Bay and North Bay**. Each tab shows how many live updates that region has.
 - Every region has its own link to share: /sf, /peninsula, /south-bay, /east-bay, /north-bay. Links show a preview card on X.

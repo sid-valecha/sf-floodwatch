@@ -77,6 +77,8 @@ function touchesOpenWater(ring: number[][], midLat: number): boolean {
 
 const stats: Record<string, unknown> = {};
 const cents: Record<string, [number, number]> = {};
+// On tidal water, but missed by the FEMA test below (levees, sloughs, or no mapped coastal zone).
+const TIDAL_BY_HAND = new Set(["Marin City", "Mill Valley", "Benicia", "Suisun City", "Petaluma", "Union City", "San Carlos", "Belmont"]);
 const log: Record<string, unknown>[] = [];
 for (const f of hoods) {
   const name = String(f.properties.nhood), region = String(f.properties.region);
@@ -104,7 +106,7 @@ for (const f of hoods) {
   }
   const pct = (k: number) => (n ? r1((k / n) * 100) : 0);
   const shore = (nC > 0 || nT > 0) && nh.some((p) => touchesOpenWater(p.poly[0], midLat));
-  const coastal = shore && (pct(nC) > 0.3 || pct(nT) > 0.3);
+  const coastal = TIDAL_BY_HAND.has(name) || (shore && (pct(nC) > 0.3 || pct(nT) > 0.3));
   const c = repPoint(polysOf(f));
   stats[name] = { sfpucPct: 0, femaHighPct: pct(nH), femaModPct: 0, centroid: c, bbox: [r5(minX), r5(minY), r5(maxX), r5(maxY)], coastal, region };
   cents[name] = c;

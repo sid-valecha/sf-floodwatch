@@ -137,3 +137,25 @@ test("CHP incident older than 2h or outside bbox is ignored", () => {
   assert.equal(r.factors.some((x) => x.label === "CHP roadway flooding"), false);
   assert.equal(r.score, 0);
 });
+
+const gauge = (over: Record<string, unknown> = {}) => ({
+  id: "G", name: "Uvas Creek", lng: -122.4, lat: 37.77, region: "south-bay" as const, category: "minor" as const,
+  stageFt: 10, observedAt: new Date(NOW).toISOString(), url: "u", ...over,
+});
+
+test("a river at flood stage nearby raises the rating to at least Moderate; a far one does not count", () => {
+  const near = scoreNeighborhood("Mission", base, noCond, [], NOW, [], {}, [gauge()]);
+  assert.equal(near.level, "Moderate");
+  assert.match(near.factors.find((f) => f.label === "River gauge nearby")!.detail, /Uvas Creek: at minor flood stage/);
+  const far = scoreNeighborhood("Mission", base, noCond, [], NOW, [], {}, [gauge({ lat: 37.9 })]);
+  assert.equal(far.level, "Low");
+  assert.ok(!far.factors.some((f) => f.label === "River gauge nearby"));
+});
+
+test("only the worst nearby gauge counts; near flood stage or a forecast adds a point without raising the level", () => {
+  const r = scoreNeighborhood("Mission", base, noCond, [], NOW, [], {}, [gauge({ category: "action" }), gauge({ category: "major" })]);
+  assert.equal(r.score, 4);
+  const f = scoreNeighborhood("Mission", base, noCond, [], NOW, [], {}, [gauge({ category: null, forecast: { category: "minor", stageFt: 9, time: "x" } })]);
+  assert.equal(f.score, 1);
+  assert.equal(f.level, "Low");
+});

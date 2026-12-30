@@ -1016,7 +1016,7 @@
    -122.50704,
    37.87938
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "north-bay"
  },
  "Baywood Park": {
@@ -2614,7 +2614,7 @@
    -121.96991,
    38.26513
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "north-bay"
  },
  "Rodeo": {
@@ -2767,7 +2767,7 @@
    -122.26107,
    37.53422
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "peninsula"
  },
  "Lexington Hills": {
@@ -2818,7 +2818,7 @@
    -122.51399,
    37.92942
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "north-bay"
  },
  "Angwin": {
@@ -2988,7 +2988,7 @@
    -122.23813,
    37.52127
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "peninsula"
  },
  "San Bruno": {
@@ -4127,7 +4127,7 @@
    -122.10376,
    38.10938
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "north-bay"
  },
  "Petaluma": {
@@ -4144,7 +4144,7 @@
    -122.56767,
    38.29931
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "north-bay"
  },
  "Brentwood": {
@@ -4399,7 +4399,7 @@
    -121.93977,
    37.63656
   ],
-  "coastal": false,
+  "coastal": true,
   "region": "east-bay"
  },
  "Walnut Creek": {

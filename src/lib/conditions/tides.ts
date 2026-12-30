@@ -5,6 +5,8 @@
 // @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { fetchMergedAlerts } from "./alerts.ts";
 // @ts-expect-error TS5097
+import { tablePredictions } from "./tide-table.ts";
+// @ts-expect-error TS5097
 import { getServerCity, type ServerCity } from "../cities/server.ts";
 
 export const TIDE_STATION = "9414290";
@@ -357,6 +359,9 @@ export async function fetchTideOutlook(
   const alerts = parseCoastalAlerts(merged.features as AlertFeature[], city.tide.gauge);
   const surge: TideOutlook["surge"] = merged.failedPoints === 0 ? "ok" : "unavailable";
   const coastalAlerts = alerts.map(({ event, sent, start, end }) => ({ event, sent, start, end }));
+  const outlook = (predictions: RawPrediction[]): TideOutlook => ({
+    days: applyNws(buildOutlook(predictions, minorFloodFt), alerts, minorFloodFt), minorFloodFt, failed: false, surge, coastalAlerts,
+  });
   try {
     const url =
       `${API}/api/prod/datagetter?product=predictions&station=${station}` +
@@ -364,9 +369,11 @@ export async function fetchTideOutlook(
       `&datum=MLLW&interval=hilo&units=english&time_zone=lst_ldt&format=json`;
     const j = (await getJson(url, fetchFn)) as { predictions?: RawPrediction[] };
     if (!Array.isArray(j.predictions) || j.predictions.length === 0) throw new Error("no predictions");
-    const days = applyNws(buildOutlook(j.predictions, minorFloodFt), alerts, minorFloodFt);
-    return { days, minorFloodFt, failed: false, surge, coastalAlerts };
+    return outlook(j.predictions);
   } catch {
+    // NOAA is down: the stored table holds the same predictions.
+    const stored = tablePredictions(station, today, addDays(today, OUTLOOK_DAYS - 1));
+    if (stored.length) return outlook(stored);
     return { days: [], minorFloodFt, failed: true, surge, coastalAlerts };
   }
 }

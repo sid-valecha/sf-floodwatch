@@ -8,6 +8,8 @@ import { isFresh, once, type Entry } from "./keyed.ts";
 
 const TTL_MS = 5 * 60_000;
 const PARTIAL_TTL_MS = 30_000;
+/** Alerts and forecast older than this are never served as current. */
+const MAX_STALE_MS = 15 * 60_000;
 const CHP_TTL_MS = 2 * 60_000;
 const CHP_FAIL_TTL_MS = 30_000;
 
@@ -22,6 +24,8 @@ export interface ConditionsDeps {
 
 const cache = new Map<string, Entry<ConditionsPayload>>();
 const inflight = new Map<string, Promise<ConditionsPayload>>();
+/** When the entry's data was really fetched (an entry kept through an outage gets a new `at`, not a new `okAt`). */
+const okAt = new Map<string, number>();
 const chpCache = new Map<string, Entry<RoadIncident[]>>();
 const chpInflight = new Map<string, Promise<void>>();
 
@@ -47,19 +51,45 @@ function getRoadIncidents(id: ServerCityId, deps: ConditionsDeps): RoadIncident[
   return c?.data ?? [];
 }
 
+/** Alerts or forecast missing: what ratings and the banner cannot do without. */
+const lacksCore = (d: ConditionsPayload) => d.failed.some((f) => f.startsWith("nws-"));
+
+function refreshConditions(id: ServerCityId, deps: ConditionsDeps): Promise<ConditionsPayload> {
+  return once(inflight, id, async () => {
+    const data = await deps.getConditions(getServerCity(id));
+    const now = deps.now();
+    const prev = cache.get(id);
+    // A blip must not wipe out good alerts: keep the last full answer for a short while.
+    if (lacksCore(data) && prev && !lacksCore(prev.data) && now - (okAt.get(id) ?? -Infinity) < MAX_STALE_MS) {
+      cache.set(id, { at: now, ttl: PARTIAL_TTL_MS, data: prev.data });
+      return prev.data;
+    }
+    // Full successes cache 5 min; partial results only 30 s so one upstream blip doesn't stick; total failure isn't cached.
+    if (!(data.failed.includes("nws-alerts") && data.failed.includes("nws-forecast"))) {
+      cache.set(id, { at: now, ttl: data.failed.length === 0 ? TTL_MS : PARTIAL_TTL_MS, data });
+      okAt.set(id, now);
+    }
+    return data;
+  });
+}
+
 export async function serveConditions(id: ServerCityId, deps: ConditionsDeps): Promise<ConditionsPayload> {
   const roadIncidents = getRoadIncidents(id, deps);
   const hit = cache.get(id);
-  if (isFresh(hit, deps.now())) return { ...hit.data, roadIncidents };
-  const data = await once(inflight, id, () => deps.getConditions(getServerCity(id)));
-  // Full successes cache 5 min; partial results only 30 s so one upstream blip doesn't stick; total failure isn't cached.
-  if (data.failed.length < 4) cache.set(id, { at: deps.now(), ttl: data.failed.length === 0 ? TTL_MS : PARTIAL_TTL_MS, data });
-  return { ...data, roadIncidents };
+  const fresh: boolean = isFresh(hit, deps.now());
+  if (hit && fresh) return { ...hit.data, roadIncidents };
+  // Expired but recent: answer now, refresh behind the response, so a slow source never makes visitors wait.
+  if (hit && !lacksCore(hit.data) && deps.now() - (okAt.get(id) ?? -Infinity) < MAX_STALE_MS) {
+    deps.schedule(() => refreshConditions(id, deps).catch(() => {}));
+    return { ...hit.data, roadIncidents };
+  }
+  return { ...(await refreshConditions(id, deps)), roadIncidents };
 }
 
 /** Test hook. */
 export function _resetConditions() {
   cache.clear();
+  okAt.clear();
   inflight.clear();
   chpCache.clear();
   chpInflight.clear();

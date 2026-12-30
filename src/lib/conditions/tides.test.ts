@@ -175,7 +175,7 @@ test("fetchTideOutlook: merges NWS surge; alerts failure is reported as surge un
   assert.equal(a.failed, false);
   assert.equal(a.days.find((d: { date: string }) => d.date === "2026-12-30")!.level, "above");
   assert.deepEqual(a.coastalAlerts.map((x: { event: string }) => x.event), ["Coastal Flood Watch", "Coastal Flood Advisory"]);
-  assert.ok(ok.urls.includes("https://api.weather.gov/alerts/active?point=37.7749,-122.4194"));
+  assert.ok(ok.urls.includes("https://api.weather.gov/alerts/active?zone=CAC075,CAZ006"));
 
   const bad = await fetchTideOutlook("20261227", fakeFetch({ alertsFail: true }).f);
   assert.equal(bad.surge, "unavailable");

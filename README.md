@@ -36,8 +36,9 @@ It combines what people are reporting on X, official NWS/NOAA data, and modeled 
 
 - **Reports:** X API v2 recent search → **Grok vision** (xAI Responses API) extracts the neighborhood, cross street, severity and confidence from the text + photo → Nominatim geocodes the cross street, or the pin goes near the neighborhood center (marked approximate). Each post is analyzed once. Checks run every 10 min during flood warnings and advisories, every 30 min during watches or coastal flood advisories, and not at all otherwise, with daily caps per city and overall (`src/lib/spend/policy.ts`). Hand-checked news incidents are in `data/bay/incidents.json`. Without API keys the app still shows news, official and modeled data.
 - **Conditions:** api.weather.gov alerts and hourly forecast, NOAA CO-OPS tides, RainViewer radar, CHP public incident feed (roadway flooding, matched to neighborhoods server-side).
-- **Risk score:** simple and explainable, with points for SFPUC/FEMA zone coverage, forecast rain, the tide (coastal only), active NWS flood alerts and recency-weighted reports. A fresh high-severity report raises an area to at least Moderate.
+- **Risk score:** simple and explainable, with points for SFPUC/FEMA zone coverage, forecast rain, the tide (coastal only), active NWS flood alerts, river gauges in or near the place, and recency-weighted reports. A fresh high-severity report, or a nearby river at flood stage, raises an area to at least Moderate.
 - **Regions:** `src/lib/cities/regions.ts` lists the tabs; `src/lib/cities/bay.ts` holds each region's local help. Data sources are in `data/bay/SOURCES.md`. A Los Angeles version is built but switched off (`src/lib/cities/la.ts`).
+- **Outages:** high tide predictions are stored in `data/bay/tide-highs.json` (through June 2027; rebuild with `scripts/bay/tide-table.sh`). Alerts and live data older than 15 minutes on the page count as unavailable.
 - **Live official data:** `/api/live` serves CHP road flooding and river gauges for the nine counties.
 - **Stack:** Next.js (App Router) + TypeScript + Tailwind + MapLibre GL, deployed on Vercel. No database (yet).
 

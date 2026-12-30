@@ -180,6 +180,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
     let cancelled = false;
     let repoll: ReturnType<typeof setTimeout> | undefined;
     let retry: ReturnType<typeof setTimeout> | undefined;
+    let repolls = 0;
     const load = (): Promise<void> =>
       fetch("/api/reports")
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("reports " + r.status))))
@@ -187,10 +188,15 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           if (cancelled) return;
           if (!p || !Array.isArray(p.reports)) throw new Error("bad payload");
           setReportsFailed(false);
-          // Snapshot served while live data loads: re-poll once after 20 s.
-          if (p.mode === "snapshot" && !repoll) repoll = setTimeout(() => void load(), 20_000);
+          // Snapshot served while live data loads: look again every 20 s, a few times.
+          if (p.mode === "snapshot" && repolls < 5) {
+            repolls++;
+            clearTimeout(repoll);
+            repoll = setTimeout(() => void load(), 20_000);
+          }
           // Stale hiding (12h X, 24h news) happens in the `reports` memo against the ticking `now`.
-          setPayload(p);
+          // A server that just started has no X reports yet: never let it wipe out the ones on screen (they age out by themselves).
+          setPayload((prev) => (p.mode === "snapshot" && prev?.mode === "live" ? prev : p));
         })
         .catch(() => {
           if (cancelled) return;
@@ -397,7 +403,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
       coastalOnlyCoastal: placeCity.risk.coastalOnlyCoastal,
       femaLabel: placeCity.risk.femaLabel,
       femaDetail: placeCity.risk.femaDetail,
-    });
+    }, live?.gauges ?? []);
   }, [nhoodName, stats, placeConditions, riskReady, allReports, now, live, placeCity.risk]);
   const nhoodReports = useMemo(
     () => (nhoodName ? allReports.filter((r) => r.neighborhood === nhoodName) : []),
@@ -611,6 +617,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           name={sheet.name}
           risk={risk}
           unavailable={riskUnavailable}
+          missing={(live?.failed ?? []).map((f) => (f === "chp" ? "CHP road reports" : "river gauges"))}
           reports={nhoodReports}
           now={now}
           onSelectReport={openReport}

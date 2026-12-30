@@ -22,7 +22,7 @@ test("a flash flood polygon between LA's points is found through the county; far
   const m = await fetchMergedAlerts(getServerCity("la").nwsPoints, f);
   assert.deepEqual(m.features.map((x: { properties?: Record<string, unknown> }) => x.properties?.id), ["pasadena"]);
   assert.equal(urls.filter((u) => u.includes("point=")).length, 4);
-  assert.deepEqual(getServerCity("sf").nwsPoints, ["37.7749,-122.4194"]);
+  assert.deepEqual(getServerCity("sf").nwsPoints, ["zones:CAC075,CAZ006"]);
 });
 
 test("a polygon warning raises risk only where it touches; an alert without a polygon still counts", () => {

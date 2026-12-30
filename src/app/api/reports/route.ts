@@ -30,6 +30,8 @@ function withNews(p: ReportsPayload): Response {
 
 export async function GET(req: Request) {
   await connection(); // never prerender: this route reads live upstreams
+  // Odd query strings would dodge the CDN copy and wake extra servers, each with its own spending counter.
+  if ([...new URL(req.url).searchParams.keys()].some((k) => k !== "city")) return Response.json({ error: "unknown parameter" }, { status: 400 });
   if (!parseCity(new URL(req.url).searchParams.get("city"))) return Response.json({ error: "unknown city" }, { status: 400 });
   const fallback = (note: string) => withNews(emptyReportsPayload(note, Date.now()));
 

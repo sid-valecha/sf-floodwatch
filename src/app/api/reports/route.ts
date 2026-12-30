@@ -5,7 +5,7 @@ import { paidCities } from "@/lib/reports/cities";
 import { BACKOFF_NOTE, QUIET_NOTE, readServed } from "@/lib/spend/refresh";
 import { getCity, parseCity } from "@/lib/cities";
 import { cdnCache } from "@/lib/serve/headers";
-import { emptyReportsPayload, kickRefresh } from "@/lib/serve/reports";
+import { emptyReportsPayload, kickRefresh, refreshMayBeDue } from "@/lib/serve/reports";
 import type { Report, ReportsPayload } from "@/lib/types";
 
 export const maxDuration = 60; // the refresh aborts at PIPELINE_DEADLINE_MS (50 s)
@@ -47,7 +47,7 @@ export async function GET(req: Request) {
     console.error(`[reports] store unreachable, no paid calls: ${(e as Error).message.slice(0, 120)}`);
     return fallback(BACKOFF_NOTE);
   }
-  kick(city);
+  if (refreshMayBeDue(served, Date.now())) kick(city);
   if (served.payload) {
     const note = served.payload.note ?? (served.level === "quiet" ? QUIET_NOTE : served.backoff ? BACKOFF_NOTE : undefined);
     return withNews(note ? { ...served.payload, note } : served.payload);

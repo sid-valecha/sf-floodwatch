@@ -9,7 +9,7 @@ import { _resetTransit, serveTransit } from "./transit.ts";
 // @ts-expect-error TS5097
 import { createKicker, once } from "./keyed.ts";
 // @ts-expect-error TS5097
-import { emptyReportsPayload } from "./reports.ts";
+import { emptyReportsPayload, refreshMayBeDue } from "./reports.ts";
 // @ts-expect-error TS5097
 import { fetchMergedAlerts, mergeAlertFeatures } from "../conditions/alerts.ts";
 // @ts-expect-error TS5097
@@ -252,4 +252,14 @@ test("conditions: an NWS blip keeps the last good alerts for 15 minutes, then re
   assert.equal((await serveConditions("sf", d)).fetchedAt, "good");
   clock.t += 10 * 60_000;
   assert.deepEqual((await serveConditions("sf", d)).failed, ["nws-alerts"]);
+});
+
+test("reports: a refresh check is skipped while nothing can be due", () => {
+  const now = Date.parse("2026-12-30T12:00:00Z");
+  const at = (min: number) => ({ ...emptyReportsPayload("", now - min * 60_000), mode: "live" as const });
+  assert.equal(refreshMayBeDue({ payload: null, level: null, backoff: false }, now), true);
+  assert.equal(refreshMayBeDue({ payload: at(2), level: "active", backoff: false }, now), false);
+  assert.equal(refreshMayBeDue({ payload: at(10), level: "active", backoff: false }, now), true);
+  assert.equal(refreshMayBeDue({ payload: at(60), level: "quiet", backoff: false }, now), false);
+  assert.equal(refreshMayBeDue({ payload: null, level: "active", backoff: true }, now), false);
 });

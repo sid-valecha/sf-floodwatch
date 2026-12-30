@@ -5,6 +5,10 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 12:43pm: Evacuation orders at the top
+- **Confirmed evacuation orders now show as a red bar at the top of the map.** The first is for two campgrounds near Morgan Hill, issued at 11:48am. Each one is checked by hand against a source, and links to it. A bar disappears after 12 hours, and orders can be lifted sooner, so check your county's emergency page.
+- **Tweet angle:** "Evacuation order issued at 11:48am for Thousand Trails RV Park and Uvas Pines campground near Morgan Hill. Check Santa Clara County for the latest status. Map:"
+
 ### 12:35pm: Far more live X reports
 - **The map now reads local agencies on X**: 511 SF Bay, Caltrans, CHP offices, and city and fire accounts. They post flooded roads with the exact spot, often without a photo, so the old photo-only search missed them. X pins went from 4 to 15 right away.
 - **Freeway closures land on the real crossing.** "SR-87 at US-101" is now pinned there, using a table of highway crossings from OpenStreetMap. If a post names a highway that doesn't run near the place, it isn't pinned.

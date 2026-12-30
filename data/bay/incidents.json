@@ -644,5 +644,25 @@
   "lng": -122.080796,
   "lat": 37.6688205,
   "approximate": true
+ },
+ {
+  "id": "news-morgan-hill-uvas-evacuation-order",
+  "source": "news",
+  "url": "https://www.kron4.com/weather/storm-updates-bay-area-braces-for-more-flooding-heavy-rain-and-high-winds-wednesday/",
+  "createdAt": "2026-12-30T11:48:00-08:00",
+  "author": "KRON4",
+  "summary": "Evacuation order: Thousand Trails RV Park and Uvas Pines campground (zone SCC-165-B), due to life-threatening flooding.",
+  "evacuation": true,
+  "severity": "high",
+  "neighborhood": "Morgan Hill",
+  "region": "south-bay",
+  "crossStreet": "Uvas Rd",
+  "locationEvidence": "text",
+  "locationDetail": "Thousand Trails, 12895 Uvas Rd, unincorporated Morgan Hill",
+  "confidence": 0.95,
+  "isFirsthand": false,
+  "lng": -121.6687214,
+  "lat": 37.0588403,
+  "approximate": false
  }
 ]

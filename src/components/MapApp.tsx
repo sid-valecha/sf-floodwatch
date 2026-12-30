@@ -245,6 +245,11 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
     [live, now, windowDef],
   );
   const gauges = useMemo(() => live?.gauges ?? [], [live]);
+  // Hand-confirmed evacuation orders, whatever the time filter says.
+  const evacuations = useMemo(
+    () => allReports.filter((r) => r.evacuation && ageMs(r.createdAt, now) < maxAgeMs("x") && (regionId === "bay" || r.region === regionId)),
+    [allReports, now, regionId],
+  );
   const regionOfReport = useCallback((r: Report) => r.region ?? stats?.[r.neighborhood]?.region ?? null, [stats]);
   // Everything live, per region: gauges first when a river is flooding now, then newest first.
   const feeds = useMemo(() => {
@@ -526,6 +531,19 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
         <div className="pointer-events-auto mt-2 min-w-0">
           <ConditionsBanner city={city} data={conditions} failed={conditionsFailed} onOpenTides={openTides} transitWeather={city.layers.transit && (transit?.alerts ?? []).some((a) => a.kind === "advisory" && a.weatherRelated)} onOpenTransit={openTransit} />
         </div>
+        {evacuations.map((r) => (
+          <button
+            key={r.id}
+            onClick={() => openReport(r)}
+            className="pointer-events-auto mt-1 flex min-h-11 w-full min-w-0 items-center gap-2 rounded-xl bg-rose-700 px-3 text-left text-xs font-semibold text-white shadow-lg ring-1 ring-rose-300/60"
+          >
+            <span className="min-w-0 flex-1">
+              Evacuation order: near {r.neighborhood}
+              <span className="block text-[11px] font-normal text-rose-100">Issued {formatAge(r.createdAt, now)}. Tap for the area and source.</span>
+            </span>
+            <span aria-hidden>›</span>
+          </button>
+        ))}
         <div className="pointer-events-none mt-2 flex min-w-0 flex-col items-start gap-1">
           <div className="pointer-events-none flex w-full min-w-0 items-center justify-between gap-2">
           <div

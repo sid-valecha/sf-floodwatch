@@ -33,6 +33,12 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
             </button>
           </div>
           <p className="text-[15px] font-medium leading-snug">{r.summary}</p>
+          {r.evacuation && (
+            <p className="text-sm text-rose-200">
+              Orders can change or be lifted. Check your county&apos;s emergency page or{" "}
+              <a href="https://protect.genasys.com" target="_blank" rel="noopener noreferrer" className="underline">evacuation zones ↗</a>.
+            </p>
+          )}
           {r.recap && <p className="text-xs text-amber-200">Looks back at earlier flooding. It may have cleared since.</p>}
           <p className="text-sm text-slate-300">
             {r.crossStreet ? `${r.crossStreet}, ` : ""}

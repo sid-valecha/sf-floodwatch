@@ -72,8 +72,8 @@ const body = entries
 const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SF Flood Watch Release Notes</title>
-<meta name="claude:search" content="Release notes for SF Flood Watch, a live flood map of San Francisco. A dated changelog timeline, newest first, with what shipped at each time and a copyable tweet angle for each update.">
+<title>Bay Area Flood Watch Release Notes</title>
+<meta name="claude:search" content="Release notes for Bay Area Flood Watch, a live flood map of the San Francisco Bay Area. A dated changelog timeline, newest first, with what shipped at each time and a copyable tweet angle for each update.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -120,7 +120,7 @@ footer { margin-top: 24px; font-size: 14px; color: var(--muted); }
 </style>
 <main>
   <div class="masthead">
-    <h1>SF Flood Watch release notes</h1>
+    <h1>Bay Area Flood Watch release notes</h1>
     <p>Every improvement shipped to <a href="https://sf-floodwatch.vercel.app">sf-floodwatch.vercel.app</a>, newest first. Times are Pacific.</p>
     <div class="meta"><span>Last updated <strong>${esc(updated)}</strong></span><span>${entries.length} releases</span><a href="https://github.com/sid-valecha/sf-floodwatch">Source on GitHub</a></div>
   </div>

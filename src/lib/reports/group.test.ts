@@ -88,6 +88,7 @@ test("the same street and place is one incident even when the keys differ", () =
     { report: mk("1", { crossStreet: "US-101 & Alum Rock Ave" }), incidentKey: "us-101-alum-rock" },
     { report: mk("2", { crossStreet: "US 101 & Alum Rock Ave" }), incidentKey: "alum-rock-freeway-flood" },
     { report: mk("3", { crossStreet: "SR-87 & US-101" }), incidentKey: "sr-87" },
+    { report: mk("4", { crossStreet: "US-101 & CA-87" }), incidentKey: "ca-87-closed" },
   ]);
   assert.equal(out.length, 2);
 });

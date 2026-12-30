@@ -14,6 +14,11 @@ function better(a: Report, b: Report): boolean {
 
 const norm = (k: string | null | undefined) => (k ?? "").trim().toLowerCase();
 
+/** "SR-87 & US-101" and "US 101 / CA-87" are the same spot. */
+const streetId = (s: string | null) =>
+  norm(s).replace(/\b(?:us|sr|ca|i|hwy|highway|route|interstate)[\s.-]*(\d{1,3})\b/g, "$1").split(/&|\/|,|\band\b|\bat\b/)
+    .map((p) => p.replace(/[^a-z0-9]+/g, " ").trim()).filter(Boolean).sort().join("|");
+
 /**
  * Groups by neighborhood + incident key (reports without a key stay alone) and keeps one report per group.
  * The kept report gets alsoReportedBy (group size - 1) and relatedUrls (up to 3 other post URLs).
@@ -23,7 +28,7 @@ export function mergeIncidents(items: { report: Report; incidentKey?: string | n
   const byStreet = new Map<string, string>();
   items.forEach((it, i) => {
     // Agencies repeat the same closure for hours, and each batch may name it differently: same street and place = same incident.
-    const street = norm(it.report.crossStreet).replace(/[^a-z0-9]+/g, " ").trim();
+    const street = streetId(it.report.crossStreet);
     const known = street ? byStreet.get(`${it.report.neighborhood}\u0000${street}`) : undefined;
     const k = known ?? norm(it.incidentKey);
     if (street && k) byStreet.set(`${it.report.neighborhood}\u0000${street}`, k);

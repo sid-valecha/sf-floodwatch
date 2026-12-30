@@ -44,3 +44,7 @@ node --experimental-strip-types --no-warnings scripts/bay/verify.ts
 
 ## Edits after the build
 - Renamed by hand: "Mountain View (Santa Clara)" -> "Mountain View"; the small Contra Costa CDP of the same name -> "Mountain View CDP (Martinez)" (2026-12-30).
+
+## crossings.json
+
+Where numbered highways meet other roads, computed from OpenStreetMap (© OpenStreetMap contributors, ODbL), downloaded 2026-12-30 through Overpass: `highway` = motorway to tertiary with a `ref` or `name`, in the nine-county box. Rebuild with `scripts/bay/crossings.ts`.

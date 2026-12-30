@@ -6,7 +6,7 @@ import type { LocationEvidence, Report } from "../types";
 import { extract, type Extraction } from "./extract";
 import { mergeIncidents } from "./group";
 import { centroidPoint, centroidsFor, geocode, isGeocodeCached } from "./place";
-import { findCrossing, highwayFits } from "./roads";
+import { findCrossing, highwayFits, isHighwayOnly } from "./roads";
 import type { RawPost, ReportsCity } from "./sources";
 import { refreshCity, type PlacedItem, type RefreshDeps } from "../spend/refresh";
 import { storeFromEnv, type SpendStore } from "../spend/store";
@@ -65,7 +65,7 @@ async function toReport(
   if (onHighway) ({ point, neighborhood } = onHighway);
   // The highway named in the post runs nowhere near this place: a wrong pin is worse than none.
   else if (cityId === "bay" && x.cross_street && !highwayFits(x.cross_street, centroidsFor(cityId)[neighborhood])) return null;
-  if (!point && x.cross_street && allowGeocode) point = await geocode(x.cross_street, signal, cityId, neighborhood);
+  if (!point && x.cross_street && allowGeocode && !(cityId === "bay" && isHighwayOnly(x.cross_street))) point = await geocode(x.cross_street, signal, cityId, neighborhood);
   if (!point) {
     point = centroidPoint(neighborhood, post.id, cityId);
     approximate = true;

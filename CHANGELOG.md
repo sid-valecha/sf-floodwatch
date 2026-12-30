@@ -5,6 +5,12 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 3:40pm: Betty Ann Gardens order lifted, fewer wrong pins
+- **San José says Betty Ann Gardens residents may return home.** The old evacuation pin is gone. The city says Upper Penitencia Creek still poses a flood risk, so be ready to leave again.
+- A post that names only a freeway, with no crossing, now gets an approximate pin in that area instead of an exact-looking one.
+- Statewide news stories are no longer pinned to the city behind the reporter, and posts about lifted evacuations no longer count as flooding.
+- **Tweet angle:** "San José says Betty Ann Gardens residents may return home, but Upper Penitencia Creek still poses a flood risk. Live map:"
+
 ### 1:22pm: Missing flood zones near Gilroy and other edges
 - **FEMA flood zones now draw around Morgan Hill and Gilroy when you search for them from the All Bay map.** Before, they loaded only if you had also opened the South tab. The ratings were already counting them; only the map was missing them.
 - The same fix covers other places outside a tab's frame, such as the San Mateo coast, northern Sonoma County and eastern Solano County.

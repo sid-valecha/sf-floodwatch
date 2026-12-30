@@ -52,3 +52,9 @@ export function highwayFits(crossStreet: string, place: Pt): boolean {
   const pts = routes[r];
   return !!pts && km(nearest(pts, place), place) <= 12;
 }
+
+/** true for "US-101" or "I-280 NB": a highway with no crossing. An address lookup would pick any spot along it. */
+export function isHighwayOnly(crossStreet: string): boolean {
+  const rest = crossStreet.replace(/\b(?:US|SR|CA|I|Hwy|Highway|Route|Interstate|State Route)[\s.-]*\d{1,3}\b/i, "");
+  return rest !== crossStreet && !/[a-z0-9]/i.test(rest.replace(/\b(?:north|south|east|west|northbound|southbound|eastbound|westbound|nb|sb|eb|wb|n|s|e|w|freeway|fwy|highway|hwy)\b/gi, ""));
+}

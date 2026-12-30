@@ -1,7 +1,8 @@
-// /api/live: road flooding (CHP) and river gauges (NWPS) for the whole Bay. Each source has its own cache.
+// /api/live: road flooding (CHP), river gauges (NWPS) and 311 flooding calls for the whole Bay. Each source has its own cache.
 // Cold start waits for data so nobody sees a false "nothing"; after that it is stale-while-revalidate.
 import type { RoadIncident } from "../conditions/types";
 import type { RiverGauge } from "../conditions/gauges";
+import type { Report } from "../types";
 // @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { isFresh, once, type Entry } from "./keyed.ts";
 
@@ -15,14 +16,17 @@ const MAX_STALE_MS = 45 * 60_000;
 export interface LivePayload {
   roadIncidents: RoadIncident[];
   gauges: RiverGauge[];
+  /** Open street-flooding calls to 311 (San Francisco only for now). */
+  calls: Report[];
   /** Sources that have no usable data right now. */
-  failed: ("chp" | "gauges")[];
+  failed: ("chp" | "gauges" | "311")[];
 }
 export interface LiveDeps {
   now: () => number;
   schedule: (fn: () => Promise<unknown>) => void;
   fetchChp: () => Promise<RoadIncident[]>;
   fetchGauges: () => Promise<RiverGauge[]>;
+  fetchCalls: () => Promise<Report[]>;
   warn?: (msg: string) => void;
 }
 
@@ -59,11 +63,16 @@ async function read<T>(id: string, load: () => Promise<T[]>, deps: LiveDeps): Pr
 }
 
 export async function serveLive(deps: LiveDeps): Promise<LivePayload> {
-  const [roads, gauges] = await Promise.all([read("chp", deps.fetchChp, deps), read("gauges", deps.fetchGauges, deps)]);
+  const [roads, gauges, calls] = await Promise.all([
+    read("chp", deps.fetchChp, deps),
+    read("gauges", deps.fetchGauges, deps),
+    read("311", deps.fetchCalls, deps),
+  ]);
   const failed: LivePayload["failed"] = [];
   if (!roads) failed.push("chp");
   if (!gauges) failed.push("gauges");
-  return { roadIncidents: roads ?? [], gauges: gauges ?? [], failed };
+  if (!calls) failed.push("311");
+  return { roadIncidents: roads ?? [], gauges: gauges ?? [], calls: calls ?? [], failed };
 }
 
 /** Test hook. */

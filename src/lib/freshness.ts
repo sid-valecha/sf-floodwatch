@@ -1,12 +1,12 @@
 // Freshness rules: full color <2h, faded 2–6h, dimmer 6–12h, hidden after the max age.
-// X posts hide at 12h; news pins at 24h so this morning's incidents survive into the evening.
+// X posts and 311 calls hide at 12h; news pins at 24h so this morning's incidents survive into the evening.
 const HOUR = 3600_000;
 
 export function ageMs(iso: string, now = Date.now()) {
   return Math.max(0, now - new Date(iso).getTime());
 }
 
-export function maxAgeMs(source: "x" | "news") {
+export function maxAgeMs(source: "x" | "news" | "311") {
   return (source === "news" ? 24 : 12) * HOUR;
 }
 

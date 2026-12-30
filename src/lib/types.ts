@@ -6,7 +6,7 @@ export type InfoKind = "observed" | "official" | "modeled";
 
 export type Severity = "low" | "med" | "high";
 
-export type ReportSourceName = "x" | "news";
+export type ReportSourceName = "x" | "news" | "311";
 
 export type LocationEvidence = "text" | "image" | "both" | "neighborhood";
 

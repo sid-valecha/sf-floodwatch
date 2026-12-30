@@ -159,3 +159,11 @@ test("only the worst nearby gauge counts; near flood stage or a forecast adds a 
   assert.equal(f.score, 1);
   assert.equal(f.level, "Low");
 });
+
+test("311 calls add at most one point together, however many come in", () => {
+  const calls = Array.from({ length: 12 }, (_, i) => ({ ...report(`c${i}`, 1, "low"), source: "311" as const }));
+  const pts = (rs: Report[]) => scoreNeighborhood("Mission", base, noCond, rs, NOW).factors.find((f) => f.label === "Reports")?.points;
+  assert.equal(pts(calls.slice(0, 1)), 0.5);
+  assert.equal(pts(calls), 1);
+  assert.equal(pts([...calls, report("x", 1, "med")]), 2);
+});

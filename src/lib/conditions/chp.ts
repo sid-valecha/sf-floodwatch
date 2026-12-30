@@ -133,7 +133,7 @@ const readNeighborhoods = (id: string) =>
     : id === "sf"
       ? readFile(path.join(process.cwd(), "public", "data", "neighborhoods.geojson"), "utf8")
       : readFile(path.join(process.cwd(), "public", "data", "bay", "neighborhoods.geojson"), "utf8");
-function loadNeighborhoods(id: string): Promise<NhoodFeature[]> {
+export function loadNeighborhoods(id: string): Promise<NhoodFeature[]> {
   const file = id === "sf" || id === "la" ? id : "bay";
   let p = nhoodsCache.get(file);
   if (!p) {

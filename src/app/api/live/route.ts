@@ -1,8 +1,10 @@
 import { after, connection } from "next/server";
 import { getServerCity } from "@/lib/cities/server";
 import { regionAt } from "@/lib/cities/region-lookup";
-import { fetchChpFlooding, newestPerPlace } from "@/lib/conditions/chp";
+import { fetchChpFlooding, loadNeighborhoods, newestPerPlace } from "@/lib/conditions/chp";
 import { fetchGauges } from "@/lib/conditions/gauges";
+import { fetch311 } from "@/lib/conditions/open311";
+import { findNeighborhood } from "@/lib/geo";
 import { cdnCache } from "@/lib/serve/headers";
 import { serveLive } from "@/lib/serve/live";
 
@@ -22,6 +24,11 @@ export async function GET() {
         }),
       ),
     fetchGauges: () => fetchGauges(regionAt),
+    fetchCalls: async () => {
+      const outlines = await loadNeighborhoods("bay");
+      if (!outlines.length) throw new Error("neighborhoods unavailable"); // not the same as "no calls"
+      return fetch311(getServerCity("sf").open311!, Date.now(), (lng, lat) => findNeighborhood(lng, lat, outlines));
+    },
   });
   return Response.json(data, { headers: cdnCache(data.failed.length ? 5 : 20) });
 }

@@ -5,6 +5,13 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 3:59pm: San Francisco 311 flooding calls
+- **Street flooding that people report to SF 311 is now on the map**, usually within minutes. The SF tab went from 1 update to 17.
+- Each pin says "311 call, not verified" and links to the city's public record. It disappears when the city closes the case, or after 12 hours.
+- Pins show the block or corner, never a house number. Calls about private property aren't shown, and neither are the caller's words or photo.
+- 311 calls add at most 1 point to a neighborhood's risk score, however many there are.
+- **Tweet angle:** "SF got 187 street and property flooding calls to 311 on Monday and Tuesday. Open street flooding calls now show up live on the map:"
+
 ### 3:40pm: Betty Ann Gardens order lifted, fewer wrong pins
 - **San José says Betty Ann Gardens residents may return home.** The old evacuation pin is gone. The city says Upper Penitencia Creek still poses a flood risk, so be ready to leave again.
 - A post that names only a freeway, with no crossing, now gets an approximate pin in that area instead of an exact-looking one.

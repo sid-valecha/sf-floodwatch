@@ -35,6 +35,7 @@ export const COLORS = {
   official: "#f59e0b",
   observed: "#f43f5e",
   news: "#e879f9",
+  call311: "#fda4af",
 };
 
 const STYLE = "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json";
@@ -262,7 +263,7 @@ export default function FloodMap(props: Props) {
         source: "reports",
         paint: {
           "circle-radius": ["match", ["get", "severity"], "high", 20, "med", 15, 11],
-          "circle-color": ["match", ["get", "source"], "news", COLORS.news, COLORS.observed],
+          "circle-color": ["match", ["get", "source"], "news", COLORS.news, "311", COLORS.call311, COLORS.observed],
           "circle-opacity": ["*", 0.22, ["get", "opacity"]],
           "circle-blur": 0.4,
         },
@@ -273,7 +274,7 @@ export default function FloodMap(props: Props) {
         source: "reports",
         paint: {
           "circle-radius": ["match", ["get", "severity"], "high", 8, "med", 7, 6],
-          "circle-color": ["match", ["get", "source"], "news", COLORS.news, COLORS.observed],
+          "circle-color": ["match", ["get", "source"], "news", COLORS.news, "311", COLORS.call311, COLORS.observed],
           "circle-opacity": ["get", "opacity"],
           "circle-stroke-color": "#fff",
           "circle-stroke-width": ["case", ["get", "approximate"], 0.5, 1.5],

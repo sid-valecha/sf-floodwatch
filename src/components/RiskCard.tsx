@@ -99,12 +99,12 @@ export function RiskCard({
                     onClick={() => onSelectReport(r)}
                     className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left text-xs hover:bg-white/5"
                   >
-                    <span className={`h-2 w-2 shrink-0 rounded-full ${r.source === "news" ? "bg-fuchsia-400" : "bg-rose-500"}`} />
+                    <span className={`h-2 w-2 shrink-0 rounded-full ${r.source === "news" ? "bg-fuchsia-400" : r.source === "311" ? "bg-rose-300" : "bg-rose-500"}`} />
                     <span className="min-w-0 flex-1 truncate text-slate-200 underline decoration-white/20 underline-offset-2">
                       {r.summary}
                     </span>
                     <span className="shrink-0 text-slate-400">
-                      {formatAge(r.createdAt, now)} · {r.source === "news" ? "news" : "X"} ↗
+                      {formatAge(r.createdAt, now)} · {r.source === "news" ? "news" : r.source === "311" ? "311" : "X"} ↗
                     </span>
                   </button>
                 </li>

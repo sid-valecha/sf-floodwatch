@@ -48,6 +48,8 @@ export interface RiskOptions {
 const HOUR = 3600_000;
 /** A gauge this close to a place's outline box (about 1 km) counts as nearby. */
 const GAUGE_MARGIN_DEG = 0.01;
+/** 311 calls are unverified and can come in bulk: together they add at most this much. */
+const MAX_311_POINTS = 1;
 const SEVERITY_WEIGHT = { low: 0.5, med: 1, high: 2 } as const;
 
 const timeFmt = new Intl.DateTimeFormat("en-US", {
@@ -157,6 +159,7 @@ export function scoreNeighborhood(
   // Reports (observed)
   const mine = reports.filter((r) => r.neighborhood === name);
   let sum = 0;
+  let calls = 0;
   const ids: string[] = [];
   let recent2h = 0;
   let recent12h = 0;
@@ -168,7 +171,9 @@ export function scoreNeighborhood(
     const age = Math.max(0, rawAge);
     const rec = recency(age);
     if (rec === 0) continue;
-    sum += (SEVERITY_WEIGHT[r.severity] ?? 1) * rec * (r.recap ? 0.5 : 1); // a look back at earlier flooding counts half
+    const w = (SEVERITY_WEIGHT[r.severity] ?? 1) * rec * (r.recap ? 0.5 : 1); // a look back at earlier flooding counts half
+    if (r.source === "311") calls += w;
+    else sum += w;
     ids.push(r.id);
     recent12h++;
     if (age < 2 * HOUR) {
@@ -176,7 +181,7 @@ export function scoreNeighborhood(
       if (r.severity === "high" && !r.recap) freshHigh = true;
     }
   }
-  const repPts = roundHalf(Math.min(4, sum));
+  const repPts = roundHalf(Math.min(4, sum + Math.min(MAX_311_POINTS, calls)));
   factors.push({
     kind: "observed",
     label: "Reports",

@@ -18,19 +18,20 @@ function Thumb({ r }: { r: Report }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={r.imageUrl} alt="" referrerPolicy="no-referrer" onError={() => setBad(true)} className="h-12 w-12 shrink-0 rounded-md object-cover" />
   ) : (
-    <span className={`h-12 w-1 shrink-0 rounded ${r.source === "news" ? "bg-fuchsia-400" : "bg-rose-500"}`} />
+    <span className={`h-12 w-1 shrink-0 rounded ${r.source === "news" ? "bg-fuchsia-400" : r.source === "311" ? "bg-rose-300" : "bg-rose-500"}`} />
   );
 }
 
 const CHIP = {
   x: "bg-rose-500/25 text-rose-200",
   news: "bg-fuchsia-500/25 text-fuchsia-200",
+  "311": "bg-rose-300/20 text-rose-100",
   official: "bg-amber-400/20 text-amber-200",
 } as const;
 
 function row(it: FeedItem, now: number) {
   if (it.kind === "report")
-    return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${it.r.recap ? "earlier flooding, posted " : ""}${formatAge(it.at, now)}`, chip: it.r.source === "news" ? "news" : "X", tone: it.r.source };
+    return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${it.r.recap ? "earlier flooding, posted " : ""}${formatAge(it.at, now)}`, chip: it.r.source === "x" ? "X" : it.r.source, tone: it.r.source };
   if (it.kind === "road")
     return { id: it.i.id, title: `Road flooding: ${it.i.location}`, sub: `${it.i.neighborhood ?? `CHP ${it.i.area} area`} · ${formatAge(it.at, now)}`, chip: "CHP", tone: "official" as const };
   return { id: it.g.id, title: it.g.name, sub: `${gaugeStatus(it.g)} · ${it.g.stageFt.toFixed(1)} ft · ${formatAge(it.at, now)}`, chip: "river", tone: "official" as const };

@@ -15,6 +15,7 @@ const LOCATED_BY: Record<Report["locationEvidence"], string> = {
 
 export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; report: Report; onClose: () => void }) {
   const isNews = r.source === "news";
+  const is311 = r.source === "311";
   const [imgBad, setImgBad] = useState(false);
   return (
     <div className="absolute inset-x-0 bottom-0 z-20 p-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] sm:left-auto sm:right-3 sm:bottom-3 sm:w-96">
@@ -26,7 +27,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
         <div className="space-y-2 p-4">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-wide">
             <span className={isNews ? "text-fuchsia-300" : "text-rose-300"}>
-              Observed · {isNews ? "news report" : "X post"} · {r.severity} severity
+              {is311 ? "Observed · 311 call, not verified" : `Observed · ${isNews ? "news report" : "X post"} · ${r.severity} severity`}
             </span>
             <button onClick={onClose} className="-m-2 p-2 text-slate-400" aria-label="Close">
               ✕
@@ -39,18 +40,21 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
               <a href="https://protect.genasys.com" target="_blank" rel="noopener noreferrer" className="underline">evacuation zones ↗</a>.
             </p>
           )}
+          {is311 && (
+            <p className="text-xs text-slate-300">Someone reported this to the city. The case is still open. It leaves the map when the city closes it, or after 12 hours.</p>
+          )}
           {r.recap && <p className="text-xs text-amber-200">Looks back at earlier flooding. It may have cleared since.</p>}
           <p className="text-sm text-slate-300">
-            {r.crossStreet ? `${r.crossStreet}, ` : ""}
+            {r.crossStreet && !is311 ? `${r.crossStreet}, ` : ""}
             {r.neighborhood}
           </p>
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-400">
-            <dt>Posted</dt>
+            <dt>{is311 ? "Reported" : "Posted"}</dt>
             <dd className="text-slate-200">{formatAge(r.createdAt)}</dd>
             <dt>Location</dt>
             <dd className="text-slate-200">
-              {isNews && r.locationEvidence === "text" ? "Located from article text" : LOCATED_BY[r.locationEvidence]}
-              {r.approximate ? " (approx.)" : ""}
+              {is311 ? (r.approximate ? "City block" : "Street corner") : isNews && r.locationEvidence === "text" ? "Located from article text" : LOCATED_BY[r.locationEvidence]}
+              {r.approximate && !is311 ? " (approx.)" : ""}
             </dd>
             {r.locationDetail && !(r.locationDetail in LOCATED_BY) && (
               <>
@@ -58,7 +62,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
                 <dd className="text-slate-200">{r.locationDetail}</dd>
               </>
             )}
-            {!isNews && (
+            {!isNews && !is311 && (
               <>
                 <dt>Confidence</dt>
                 <dd className="text-slate-200">{Math.round(r.confidence * 100)}%</dd>
@@ -67,7 +71,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
           </dl>
           {!!r.alsoReportedBy && r.alsoReportedBy > 0 && (
             <p className="text-xs text-slate-400">
-              +{r.alsoReportedBy} similar {r.alsoReportedBy === 1 ? "post" : "posts"}
+              +{r.alsoReportedBy} {is311 ? "more " : "similar "}{is311 ? "call" : "post"}{r.alsoReportedBy === 1 ? "" : "s"}{is311 ? " about this spot" : ""}
               {r.relatedUrls?.map((u, i) => (
                 <span key={u}>
                   {" "}
@@ -84,7 +88,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
             rel="noopener noreferrer"
             className="mt-1 inline-block rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium hover:bg-white/15"
           >
-            {isNews ? "Open article ↗" : "Open source ↗"}{r.author ? ` ${isNews ? "· " : "@"}${r.author}` : ""}
+            {is311 ? "Open the 311 record ↗" : isNews ? "Open article ↗" : "Open source ↗"}{r.author ? ` ${isNews ? "· " : "@"}${r.author}` : ""}
           </a>
           <ReportFloodingButton city={city} />
         </div>

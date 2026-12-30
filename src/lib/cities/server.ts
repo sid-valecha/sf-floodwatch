@@ -2,6 +2,7 @@
 // No next/* imports so node --test can load it. LA values come from data/la/city.json.
 import laCity from "../../../data/la/city.json" with { type: "json" };
 
+import type { Open311Config } from "../conditions/open311";
 import type { RegionId } from "./regions";
 
 export type ServerCityId = RegionId | "la";
@@ -31,6 +32,8 @@ export interface ServerCity {
     /** Drop incidents that fall in no neighborhood polygon (LACC covers all of LA County). */
     requireNeighborhood: boolean;
   };
+  /** The city's 311 line, when it has an Open311 feed. */
+  open311?: Open311Config;
 }
 
 const SF: ServerCity = {
@@ -46,6 +49,12 @@ const SF: ServerCity = {
     bbox: { minLat: 37.7, maxLat: 37.84, minLng: -122.53, maxLng: -122.35 },
     neighborhoodsFile: "public/data/neighborhoods.geojson",
     requireNeighborhood: false,
+  },
+  open311: {
+    baseUrl: "https://mobile311.sfgov.org/open311/v2",
+    serviceCode: "PUC:Water:Sewer",
+    match: { "oform.puc_sewer.Nature_of_request": "Flooding", "oform.puc_sewer.Request_type": "On street" },
+    recordUrl: "https://mobile311.sfgov.org/tickets/",
   },
 };
 

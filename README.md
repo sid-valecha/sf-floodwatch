@@ -21,6 +21,7 @@ It combines what people are reporting on X, official NWS/NOAA data, and modeled 
 |---|---|---|
 | 🔴 Pink pins | **Observed** | Flood photos posted on X in the last ~6h. Grok reads each post *and its photo* (street signs, storefronts, landmarks) to place it. Tap a pin to see the photo, the summary, how it was located, the confidence, and a link to the post. |
 | 🟣 Purple pins | **Observed (news)** | Incidents from news reports, with article links. |
+| 🌸 Light pink pins | **Observed (311)** | Street flooding that residents reported to SF 311 and the city has not closed yet. Not verified. Shown by block or corner, from the city's public Open311 feed. San Francisco only for now. |
 | 🟡 Amber | **Official** | NWS alerts (banner and dashed polygons), the hourly rain chance, the tide at the San Francisco gauge (NOAA 9414290), live rain radar, CHP roadway flooding (amber rings), and river gauges near or above flood stage (solid dots, NOAA National Water Prediction Service). |
 | 🔵 Blue fills | **Modeled** | FEMA flood zones and known flood spots everywhere; in San Francisco also the SFPUC 100-year storm flood-risk zone and storm drains (zoom in). |
 
@@ -40,7 +41,7 @@ It combines what people are reporting on X, official NWS/NOAA data, and modeled 
 - **Regions:** `src/lib/cities/regions.ts` lists the tabs; `src/lib/cities/bay.ts` holds each region's local help. Data sources are in `data/bay/SOURCES.md`. A Los Angeles version is built but switched off (`src/lib/cities/la.ts`).
 - **Shared store:** in production, X reports and the daily X/Grok spending counts live in Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Without it each server keeps its own, on a third of the limits.
 - **Outages:** high tide predictions are stored in `data/bay/tide-highs.json` (through June 2027; rebuild with `scripts/bay/tide-table.sh`). Alerts and live data older than 15 minutes on the page count as unavailable.
-- **Live official data:** `/api/live` serves CHP road flooding and river gauges for the nine counties.
+- **Live city and road data:** `/api/live` serves CHP road flooding and river gauges for the nine counties, and SF 311 flooding calls. 311 uses the Open311 standard (`src/lib/conditions/open311.ts`), so another city with an Open311 feed needs only a config block in `src/lib/cities/server.ts`.
 - **Stack:** Next.js (App Router) + TypeScript + Tailwind + MapLibre GL, deployed on Vercel. No database (yet).
 
 Data: DataSF (SFPUC 100-yr storm flood risk zone, FEMA flood hazards, Analysis Neighborhoods, catch basins), NWS, NOAA, RainViewer, OpenStreetMap/CARTO.

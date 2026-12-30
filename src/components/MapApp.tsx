@@ -220,10 +220,10 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   // All recent reports (per-source max age). Risk scoring always uses this unfiltered list.
   const allReports = useMemo(
     () =>
-      (now > 0 ? (payload?.reports ?? []) : [])
+      (now > 0 ? [...(payload?.reports ?? []), ...(live?.calls ?? [])] : [])
         .filter((r) => ageMs(r.createdAt, now) < maxAgeMs(r.source))
         .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)),
-    [payload, now],
+    [payload, live, now],
   );
   const windowDef = WINDOWS.find((w) => w.key === windowKey) ?? WINDOWS[4];
   // Display list (map pins, feed, counts) narrowed by the time window.
@@ -584,9 +584,10 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             loading={(!payload && !reportsFailed) || (!live && !liveFailed)}
             unavailable={[
               ...(reportsFailed && !payload ? ["X and news reports"] : []),
-              ...(liveFailed && !live ? ["CHP road flooding", "river gauges"] : []),
+              ...(liveFailed && !live ? ["CHP road flooding", "river gauges", "SF 311 calls"] : []),
               ...(live?.failed.includes("chp") ? ["CHP road flooding"] : []),
               ...(live?.failed.includes("gauges") ? ["river gauges"] : []),
+              ...(live?.failed.includes("311") && (regionId === "bay" || regionId === "sf") ? ["SF 311 calls"] : []),
             ]}
             now={now}
             open={feedOpen}
@@ -595,7 +596,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           />
         )}
         <div className="pointer-events-auto mb-1 inline-flex max-w-full flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
-          <Legend dot="bg-rose-500" label="Observed" sub="X / news" />
+          <Legend dot="bg-rose-500" label="Observed" sub="X / news / 311" />
           <Legend dot="bg-amber-400" label="Official" sub="NWS / NOAA" />
           <Legend dot="bg-sky-400" label="Modeled" sub="risk zones" />
         </div>
@@ -636,7 +637,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           name={sheet.name}
           risk={risk}
           unavailable={riskUnavailable}
-          missing={(live?.failed ?? []).map((f) => (f === "chp" ? "CHP road reports" : "river gauges"))}
+          missing={(live?.failed ?? []).filter((f) => f !== "311" || nhoodRegion === "sf").map((f) => ({ chp: "CHP road reports", gauges: "river gauges", "311": "SF 311 calls" })[f])}
           reports={nhoodReports}
           reportsUnavailable={reportsFailed && !payload}
           now={now}

@@ -5,6 +5,11 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 1:22pm: Missing flood zones near Gilroy and other edges
+- **FEMA flood zones now draw around Morgan Hill and Gilroy when you search for them from the All Bay map.** Before, they loaded only if you had also opened the South tab. The ratings were already counting them; only the map was missing them.
+- The same fix covers other places outside a tab's frame, such as the San Mateo coast, northern Sonoma County and eastern Solano County.
+- **Tweet angle:** "Search Gilroy or Morgan Hill on Bay Area Flood Watch and the FEMA flood zones now show on the map."
+
 ### 12:43pm: Evacuation orders at the top
 - **Confirmed evacuation orders now show as a red bar at the top of the map.** The first is for two campgrounds near Morgan Hill, issued at 11:48am. Each one is checked by hand against a source, and links to it. A bar disappears after 12 hours, and orders can be lifted sooner, so check your county's emergency page.
 - **Tweet angle:** "Evacuation order issued at 11:48am for Thousand Trails RV Park and Uvas Pines campground near Morgan Hill. Check Santa Clara County for the latest status. Map:"

@@ -85,3 +85,18 @@ test("news incidents: valid region, place in that region, source link, and a tim
     assert.doesNotMatch(r.summary, /\bsafe\b|will flood/i);
   }
 });
+
+test("flood zones: every zone in a region's file is inside the area that loads it", () => {
+  for (const id of PLACE_REGIONS) {
+    const [[w, s], [e, n]] = getRegion(id).floodBounds!;
+    const check = (c: unknown): void => {
+      const pts = c as unknown[];
+      if (typeof pts[0] !== "number") return pts.forEach(check);
+      const [lng, lat] = pts as number[];
+      assert.ok(lng >= w && lng <= e && lat >= s && lat <= n, `${id}: ${lng},${lat}`);
+    };
+    for (const f of json(`public/data/bay/fema-${id}.geojson`).features) check(f.geometry.coordinates);
+  }
+  // Gilroy sits outside the South Bay tab's frame, which is how its zones went missing.
+  assert.ok(getRegion("south-bay").floodBounds![0][1] < 37.0);
+});

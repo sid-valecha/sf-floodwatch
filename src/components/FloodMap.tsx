@@ -153,7 +153,8 @@ export default function FloodMap(props: Props) {
         const chosen = latest.current.frame.region;
         for (const r of PLACE_REGIONS) {
           const src = `fema-${r}`;
-          const [[w, s], [e, n]] = getRegion(r).bounds;
+          const region = getRegion(r);
+          const [[w, s], [e, n]] = region.floodBounds ?? region.bounds;
           if (map.getSource(src)) continue;
           if (r !== chosen && (!zoomedIn || v.getWest() > e || v.getEast() < w || v.getSouth() > n || v.getNorth() < s)) continue;
           map.addSource(src, { type: "geojson", data: `${city.dataDir}/fema-${r}.geojson` });

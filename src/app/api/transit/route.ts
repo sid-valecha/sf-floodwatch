@@ -2,6 +2,7 @@ import { after, connection } from "next/server";
 import { fetchBart } from "@/lib/transit/bart";
 import { pendingLabels } from "@/lib/transit/sources";
 import { parseCity } from "@/lib/cities";
+import { cdnCache } from "@/lib/serve/headers";
 import { serveTransit } from "@/lib/serve/transit";
 
 export async function GET(req: Request) {
@@ -14,5 +15,5 @@ export async function GET(req: Request) {
     fetchBart,
     pending: pendingLabels,
   });
-  return Response.json(payload);
+  return Response.json(payload, payload.failed.length ? undefined : { headers: cdnCache(30) });
 }

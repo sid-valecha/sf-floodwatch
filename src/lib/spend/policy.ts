@@ -19,7 +19,9 @@ export const POLICY = {
   watchGlobalShare: 0.4,
   // Without a shared store (no Redis) every daily cap is divided by this, and only SF may spend.
   unsharedDivisor: 3,
-  unsharedCityIds: ["sf"],
+  unsharedCityIds: ["bay", "sf"],
+  // The Bay Area map is the only paid feed today, so it may use the whole (unchanged) global budget.
+  soloCityIds: ["bay"],
   // Grok x_search fallback (no readable post cap): active only, once an hour per city, flat reservation.
   grokSearchReserve: 20,
   grokSearchMinIntervalMs: 3600_000,
@@ -55,13 +57,14 @@ export interface Caps {
   grokCity: number;
 }
 
-export function dailyCaps(shared: boolean): Caps {
+export function dailyCaps(shared: boolean, cityId?: string): Caps {
+  const solo = !!cityId && (POLICY.soloCityIds as readonly string[]).includes(cityId);
   const d = shared ? 1 : POLICY.unsharedDivisor;
   return {
     xGlobal: Math.floor(POLICY.xPostsPerDayGlobal / d),
-    xCity: Math.floor(POLICY.xPostsPerDayCity / d),
+    xCity: Math.floor((solo ? POLICY.xPostsPerDayGlobal : POLICY.xPostsPerDayCity) / d),
     grokGlobal: Math.floor(POLICY.grokPostsPerDayGlobal / d),
-    grokCity: Math.floor(POLICY.grokPostsPerDayCity / d),
+    grokCity: Math.floor((solo ? POLICY.grokPostsPerDayGlobal : POLICY.grokPostsPerDayCity) / d),
   };
 }
 

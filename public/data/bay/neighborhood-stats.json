@@ -1,0 +1,4830 @@
+{
+ "Western Addition": {
+  "sfpucPct": 5.7,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43065,
+   37.78183
+  ],
+  "bbox": [
+   -122.44279,
+   37.77644,
+   -122.42025,
+   37.79037
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "West of Twin Peaks": {
+  "sfpucPct": 2.6,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.45995,
+   37.73519
+  ],
+  "bbox": [
+   -122.47609,
+   37.71717,
+   -122.43242,
+   37.75304
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Visitacion Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.41006,
+   37.71289
+  ],
+  "bbox": [
+   -122.42455,
+   37.70833,
+   -122.39833,
+   37.71984
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Twin Peaks": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4498,
+   37.75212
+  ],
+  "bbox": [
+   -122.46152,
+   37.74553,
+   -122.43884,
+   37.75904
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "South of Market": {
+  "sfpucPct": 14.7,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.40593,
+   37.7772
+  ],
+  "bbox": [
+   -122.4187,
+   37.76924,
+   -122.39275,
+   37.78574
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Treasure Island": {
+  "sfpucPct": 0,
+  "femaHighPct": 25.2,
+  "femaModPct": 20,
+  "centroid": [
+   -122.36953,
+   37.82063
+  ],
+  "bbox": [
+   -122.37912,
+   37.80701,
+   -122.35885,
+   37.8333
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Presidio Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.45168,
+   37.7863
+  ],
+  "bbox": [
+   -122.45948,
+   37.78126,
+   -122.44279,
+   37.79188
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Presidio": {
+  "sfpucPct": 0,
+  "femaHighPct": 4,
+  "femaModPct": 2.1,
+  "centroid": [
+   -122.46637,
+   37.79735
+  ],
+  "bbox": [
+   -122.48594,
+   37.78678,
+   -122.4463,
+   37.81103
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Potrero Hill": {
+  "sfpucPct": 0.3,
+  "femaHighPct": 4.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.39361,
+   37.75887
+  ],
+  "bbox": [
+   -122.40649,
+   37.74943,
+   -122.3792,
+   37.76726
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Portola": {
+  "sfpucPct": 5,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.40898,
+   37.72678
+  ],
+  "bbox": [
+   -122.42175,
+   37.71618,
+   -122.39886,
+   37.73797
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Pacific Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43481,
+   37.79103
+  ],
+  "bbox": [
+   -122.44673,
+   37.78483,
+   -122.42233,
+   37.79669
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Outer Richmond": {
+  "sfpucPct": 0.1,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49186,
+   37.77808
+  ],
+  "bbox": [
+   -122.51495,
+   37.77076,
+   -122.47171,
+   37.78632
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Outer Mission": {
+  "sfpucPct": 5.3,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.444,
+   37.72061
+  ],
+  "bbox": [
+   -122.46894,
+   37.70821,
+   -122.42611,
+   37.73508
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Sunset/Parkside": {
+  "sfpucPct": 1.3,
+  "femaHighPct": 4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49255,
+   37.74839
+  ],
+  "bbox": [
+   -122.51247,
+   37.7288,
+   -122.47486,
+   37.76549
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Oceanview/Merced/Ingleside": {
+  "sfpucPct": 0.2,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46092,
+   37.71697
+  ],
+  "bbox": [
+   -122.47265,
+   37.70823,
+   -122.44788,
+   37.72527
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "North Beach": {
+  "sfpucPct": 2,
+  "femaHighPct": 1.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.40963,
+   37.80464
+  ],
+  "bbox": [
+   -122.42081,
+   37.79707,
+   -122.4004,
+   37.81202
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Noe Valley": {
+  "sfpucPct": 0.3,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4333,
+   37.74893
+  ],
+  "bbox": [
+   -122.4474,
+   37.74161,
+   -122.42133,
+   37.75663
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Lone Mountain/USF": {
+  "sfpucPct": 1,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4496,
+   37.7776
+  ],
+  "bbox": [
+   -122.45886,
+   37.77193,
+   -122.44092,
+   37.78289
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Lincoln Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.50145,
+   37.78448
+  ],
+  "bbox": [
+   -122.51078,
+   37.78063,
+   -122.49302,
+   37.7887
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Seacliff": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.48706,
+   37.78668
+  ],
+  "bbox": [
+   -122.49349,
+   37.7835,
+   -122.47235,
+   37.79084
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Nob Hill": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.41495,
+   37.7918
+  ],
+  "bbox": [
+   -122.42278,
+   37.78662,
+   -122.40715,
+   37.7991
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Mission Bay": {
+  "sfpucPct": 20.4,
+  "femaHighPct": 6.2,
+  "femaModPct": 19.1,
+  "centroid": [
+   -122.39355,
+   37.77169
+  ],
+  "bbox": [
+   -122.40499,
+   37.76438,
+   -122.38146,
+   37.78294
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Mission": {
+  "sfpucPct": 11.1,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.41552,
+   37.76013
+  ],
+  "bbox": [
+   -122.42695,
+   37.74783,
+   -122.40298,
+   37.77564
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Russian Hill": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.41985,
+   37.80046
+  ],
+  "bbox": [
+   -122.42667,
+   37.79217,
+   -122.41228,
+   37.81188
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Marina": {
+  "sfpucPct": 1.7,
+  "femaHighPct": 1.8,
+  "femaModPct": 3.2,
+  "centroid": [
+   -122.43636,
+   37.80142
+  ],
+  "bbox": [
+   -122.44958,
+   37.79471,
+   -122.4236,
+   37.81075
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Lakeshore": {
+  "sfpucPct": 1.3,
+  "femaHighPct": 3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49034,
+   37.72018
+  ],
+  "bbox": [
+   -122.50854,
+   37.70813,
+   -122.47122,
+   37.73556
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Tenderloin": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4153,
+   37.7832
+  ],
+  "bbox": [
+   -122.42157,
+   37.77515,
+   -122.40734,
+   37.78829
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "McLaren Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4187,
+   37.71793
+  ],
+  "bbox": [
+   -122.42731,
+   37.7101,
+   -122.40667,
+   37.72471
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Japantown": {
+  "sfpucPct": 15.9,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43422,
+   37.78508
+  ],
+  "bbox": [
+   -122.44318,
+   37.78289,
+   -122.42469,
+   37.78713
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Inner Sunset": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46474,
+   37.75846
+  ],
+  "bbox": [
+   -122.47731,
+   37.74865,
+   -122.44634,
+   37.76637
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Hayes Valley": {
+  "sfpucPct": 4,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.42902,
+   37.77478
+  ],
+  "bbox": [
+   -122.44149,
+   37.76931,
+   -122.41926,
+   37.78007
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Haight Ashbury": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.44447,
+   37.76837
+  ],
+  "bbox": [
+   -122.4539,
+   37.76148,
+   -122.43157,
+   37.77376
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Golden Gate Park": {
+  "sfpucPct": 1.3,
+  "femaHighPct": 3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.48194,
+   37.76903
+  ],
+  "bbox": [
+   -122.51315,
+   37.76359,
+   -122.44073,
+   37.77476
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Inner Richmond": {
+  "sfpucPct": 1.7,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46544,
+   37.78095
+  ],
+  "bbox": [
+   -122.47263,
+   37.77314,
+   -122.45837,
+   37.78971
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Glen Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43637,
+   37.73961
+  ],
+  "bbox": [
+   -122.45162,
+   37.73318,
+   -122.42329,
+   37.7466
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Financial District/South Beach": {
+  "sfpucPct": 1.1,
+  "femaHighPct": 1.5,
+  "femaModPct": 9.3,
+  "centroid": [
+   -122.39707,
+   37.7904
+  ],
+  "bbox": [
+   -122.40879,
+   37.77885,
+   -122.38434,
+   37.80602
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Excelsior": {
+  "sfpucPct": 1.5,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43181,
+   37.71853
+  ],
+  "bbox": [
+   -122.45428,
+   37.70822,
+   -122.41446,
+   37.73202
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Chinatown": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.40709,
+   37.79613
+  ],
+  "bbox": [
+   -122.41291,
+   37.79204,
+   -122.40015,
+   37.80218
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Castro/Upper Market": {
+  "sfpucPct": 0.4,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43523,
+   37.76232
+  ],
+  "bbox": [
+   -122.44792,
+   37.75543,
+   -122.42555,
+   37.7696
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Bernal Heights": {
+  "sfpucPct": 8.7,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.41567,
+   37.74034
+  ],
+  "bbox": [
+   -122.42857,
+   37.73155,
+   -122.40356,
+   37.74947
+  ],
+  "coastal": false,
+  "region": "sf"
+ },
+ "Bayview Hunters Point": {
+  "sfpucPct": 7.6,
+  "femaHighPct": 7.1,
+  "femaModPct": 6.8,
+  "centroid": [
+   -122.38603,
+   37.73089
+  ],
+  "bbox": [
+   -122.40705,
+   37.70835,
+   -122.35697,
+   37.75319
+  ],
+  "coastal": true,
+  "region": "sf"
+ },
+ "Alto": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.51803,
+   37.9056
+  ],
+  "bbox": [
+   -122.52618,
+   37.90006,
+   -122.51425,
+   37.90839
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Clyde": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.02782,
+   38.02519
+  ],
+  "bbox": [
+   -122.03168,
+   38.02043,
+   -122.02283,
+   38.03068
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Port Costa": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.18496,
+   38.0446
+  ],
+  "bbox": [
+   -122.19244,
+   38.04112,
+   -122.17887,
+   38.04889
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Rollingwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.33056,
+   37.96541
+  ],
+  "bbox": [
+   -122.33702,
+   37.96312,
+   -122.32197,
+   37.96777
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Fruitdale": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -121.93569,
+   37.31161
+  ],
+  "bbox": [
+   -121.93978,
+   37.30521,
+   -121.93178,
+   37.31698
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Mountain View CDP (Martinez)": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.11687,
+   38.00931
+  ],
+  "bbox": [
+   -122.12468,
+   38.00486,
+   -122.11071,
+   38.0144
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Carmet": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.8,
+  "femaModPct": 0,
+  "centroid": [
+   -123.07189,
+   38.37431
+  ],
+  "bbox": [
+   -123.0789,
+   38.3691,
+   -123.06415,
+   38.37853
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Bayview": {
+  "sfpucPct": 0,
+  "femaHighPct": 9.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.31982,
+   38.0056
+  ],
+  "bbox": [
+   -122.32867,
+   38.00064,
+   -122.31333,
+   38.01162
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Montalvin Manor": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.33001,
+   37.99774
+  ],
+  "bbox": [
+   -122.33856,
+   37.99133,
+   -122.32069,
+   38.00348
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Tomales": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.90538,
+   38.24703
+  ],
+  "bbox": [
+   -122.91159,
+   38.24039,
+   -122.89718,
+   38.25268
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Broadmoor": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.48143,
+   37.69156
+  ],
+  "bbox": [
+   -122.48901,
+   37.68606,
+   -122.47181,
+   37.69628
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Burbank": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -121.93085,
+   37.32012
+  ],
+  "bbox": [
+   -121.9397,
+   37.31618,
+   -121.92218,
+   37.32691
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Sonoma State University": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.67285,
+   38.34062
+  ],
+  "bbox": [
+   -122.67987,
+   38.33617,
+   -122.66682,
+   38.34597
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Shell Ridge": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.03449,
+   37.90601
+  ],
+  "bbox": [
+   -122.05135,
+   37.89876,
+   -122.02592,
+   37.9112
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Ladera": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.19891,
+   37.3999
+  ],
+  "bbox": [
+   -122.20686,
+   37.39407,
+   -122.19149,
+   37.40565
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Acalanes Ridge": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.07778,
+   37.9073
+  ],
+  "bbox": [
+   -122.08657,
+   37.8971,
+   -122.06964,
+   37.91136
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Muir Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 12.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.58686,
+   37.86514
+  ],
+  "bbox": [
+   -122.59841,
+   37.85704,
+   -122.57452,
+   37.87503
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "West Menlo Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.20355,
+   37.4338
+  ],
+  "bbox": [
+   -122.21399,
+   37.42584,
+   -122.19014,
+   37.44038
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Marin City": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.51373,
+   37.8711
+  ],
+  "bbox": [
+   -122.52095,
+   37.86322,
+   -122.50704,
+   37.87938
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Baywood Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.34263,
+   37.53045
+  ],
+  "bbox": [
+   -122.35024,
+   37.51723,
+   -122.32998,
+   37.54069
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Elmira": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.2,
+  "femaModPct": 0,
+  "centroid": [
+   -121.90762,
+   38.35226
+  ],
+  "bbox": [
+   -121.91555,
+   38.34634,
+   -121.89693,
+   38.35903
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "East Richmond Heights": {
+  "sfpucPct": 0,
+  "femaHighPct": 2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.31397,
+   37.94504
+  ],
+  "bbox": [
+   -122.32286,
+   37.9382,
+   -122.30319,
+   37.95281
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Castle Hill": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.05853,
+   37.87466
+  ],
+  "bbox": [
+   -122.06671,
+   37.86419,
+   -122.05084,
+   37.88166
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Belvedere": {
+  "sfpucPct": 0,
+  "femaHighPct": 40.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46642,
+   37.87381
+  ],
+  "bbox": [
+   -122.4742,
+   37.8627,
+   -122.45701,
+   37.88395
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Cambrian Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -121.92868,
+   37.25608
+  ],
+  "bbox": [
+   -121.94048,
+   37.24924,
+   -121.91777,
+   37.2635
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Contra Costa Centre": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.05393,
+   37.92606
+  ],
+  "bbox": [
+   -122.06056,
+   37.91705,
+   -122.04662,
+   37.93669
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Eldridge": {
+  "sfpucPct": 0,
+  "femaHighPct": 6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.50653,
+   38.33383
+  ],
+  "bbox": [
+   -122.51579,
+   38.32044,
+   -122.49453,
+   38.34913
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Tara Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.31881,
+   37.99386
+  ],
+  "bbox": [
+   -122.3322,
+   37.9856,
+   -122.30729,
+   38.0016
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "North Gate": {
+  "sfpucPct": 0,
+  "femaHighPct": 14.7,
+  "femaModPct": 0,
+  "centroid": [
+   -121.99778,
+   37.90552
+  ],
+  "bbox": [
+   -122.00721,
+   37.89674,
+   -121.98862,
+   37.91324
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Sereno del Mar": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.2,
+  "femaModPct": 0,
+  "centroid": [
+   -123.07325,
+   38.38359
+  ],
+  "bbox": [
+   -123.08355,
+   38.3749,
+   -123.06128,
+   38.39065
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Pacheco": {
+  "sfpucPct": 0,
+  "femaHighPct": 24.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.06989,
+   37.98781
+  ],
+  "bbox": [
+   -122.08044,
+   37.97588,
+   -122.05653,
+   38.00008
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Alum Rock": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -121.82375,
+   37.36933
+  ],
+  "bbox": [
+   -121.83871,
+   37.35754,
+   -121.81217,
+   37.38135
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Stinson Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 37.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.65016,
+   37.90253
+  ],
+  "bbox": [
+   -122.68099,
+   37.88522,
+   -122.62653,
+   37.90924
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Kensington": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.28054,
+   37.90834
+  ],
+  "bbox": [
+   -122.29104,
+   37.89784,
+   -122.26639,
+   37.9189
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "San Miguel": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.03685,
+   37.88667
+  ],
+  "bbox": [
+   -122.05193,
+   37.87947,
+   -122.01953,
+   37.89537
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Boyes Hot Springs": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.48879,
+   38.31262
+  ],
+  "bbox": [
+   -122.50205,
+   38.3026,
+   -122.47274,
+   38.32297
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Crockett": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.22012,
+   38.05186
+  ],
+  "bbox": [
+   -122.24007,
+   38.04453,
+   -122.20594,
+   38.05771
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Salmon Creek": {
+  "sfpucPct": 0,
+  "femaHighPct": 13.3,
+  "femaModPct": 0,
+  "centroid": [
+   -123.0595,
+   38.34624
+  ],
+  "bbox": [
+   -123.0691,
+   38.33365,
+   -123.04444,
+   38.3574
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "El Verano": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49157,
+   38.29752
+  ],
+  "bbox": [
+   -122.50303,
+   38.28699,
+   -122.47637,
+   38.30726
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Saranap": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.07596,
+   37.88778
+  ],
+  "bbox": [
+   -122.09175,
+   37.88063,
+   -122.06125,
+   37.89761
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Emerald Lake Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.26734,
+   37.46619
+  ],
+  "bbox": [
+   -122.28012,
+   37.45456,
+   -122.2554,
+   37.47772
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Petaluma Center": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.7888,
+   38.25064
+  ],
+  "bbox": [
+   -122.80318,
+   38.24217,
+   -122.77138,
+   38.25756
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "North Fair Oaks": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.20343,
+   37.4754
+  ],
+  "bbox": [
+   -122.21764,
+   37.46514,
+   -122.18601,
+   37.48523
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Cherryland": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.10379,
+   37.67924
+  ],
+  "bbox": [
+   -122.12219,
+   37.6668,
+   -122.09015,
+   37.68804
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Camino Tassajara": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -121.88506,
+   37.79088
+  ],
+  "bbox": [
+   -121.89613,
+   37.78037,
+   -121.87482,
+   37.79976
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Highlands": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.3459,
+   37.52009
+  ],
+  "bbox": [
+   -122.36113,
+   37.50708,
+   -122.3302,
+   37.53416
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Nicasio": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.70079,
+   38.06052
+  ],
+  "bbox": [
+   -122.71608,
+   38.04828,
+   -122.68469,
+   38.07149
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Loyola": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.09789,
+   37.35032
+  ],
+  "bbox": [
+   -122.11284,
+   37.33149,
+   -122.08554,
+   37.36584
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Oakville": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4067,
+   38.43836
+  ],
+  "bbox": [
+   -122.42254,
+   38.43068,
+   -122.38886,
+   38.44718
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Diablo": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.95652,
+   37.84079
+  ],
+  "bbox": [
+   -121.976,
+   37.83184,
+   -121.94123,
+   37.85292
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "North Richmond": {
+  "sfpucPct": 0,
+  "femaHighPct": 14.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.37104,
+   37.96413
+  ],
+  "bbox": [
+   -122.40113,
+   37.95039,
+   -122.35809,
+   37.97398
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Fetters Hot Springs-Agua Caliente": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4871,
+   38.32744
+  ],
+  "bbox": [
+   -122.50287,
+   38.31524,
+   -122.47408,
+   38.33952
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Emeryville": {
+  "sfpucPct": 0,
+  "femaHighPct": 18.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.29325,
+   37.83814
+  ],
+  "bbox": [
+   -122.31591,
+   37.82711,
+   -122.27564,
+   37.84999
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "San Geronimo": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.66341,
+   38.00675
+  ],
+  "bbox": [
+   -122.68035,
+   37.99692,
+   -122.64489,
+   38.01638
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Yountville": {
+  "sfpucPct": 0,
+  "femaHighPct": 8.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.36711,
+   38.39634
+  ],
+  "bbox": [
+   -122.38698,
+   38.37988,
+   -122.35024,
+   38.41339
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Vine Hill": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.08729,
+   38.00708
+  ],
+  "bbox": [
+   -122.10565,
+   37.99267,
+   -122.07,
+   38.01864
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Ross": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.56158,
+   37.96385
+  ],
+  "bbox": [
+   -122.58263,
+   37.95526,
+   -122.54047,
+   37.97306
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Graton": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.866,
+   38.4375
+  ],
+  "bbox": [
+   -122.8774,
+   38.4222,
+   -122.85053,
+   38.45507
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Temelec": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49815,
+   38.25773
+  ],
+  "bbox": [
+   -122.51777,
+   38.2467,
+   -122.48136,
+   38.26905
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Alhambra Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.13615,
+   37.96678
+  ],
+  "bbox": [
+   -122.16624,
+   37.95621,
+   -122.11867,
+   37.98001
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Monte Sereno": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.5,
+  "femaModPct": 0,
+  "centroid": [
+   -121.98816,
+   37.24043
+  ],
+  "bbox": [
+   -122.00517,
+   37.22655,
+   -121.96918,
+   37.25243
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Strawberry": {
+  "sfpucPct": 0,
+  "femaHighPct": 20.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.50813,
+   37.89257
+  ],
+  "bbox": [
+   -122.52094,
+   37.87579,
+   -122.49635,
+   37.90933
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Piedmont": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.23007,
+   37.82252
+  ],
+  "bbox": [
+   -122.24939,
+   37.81228,
+   -122.21018,
+   37.83314
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Downtown (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 16.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.26737,
+   37.80107
+  ],
+  "bbox": [
+   -122.28429,
+   37.78803,
+   -122.24916,
+   37.81262
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Rutherford": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.42314,
+   38.45678
+  ],
+  "bbox": [
+   -122.43997,
+   38.44463,
+   -122.40785,
+   38.46983
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Loma Mar": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.30074,
+   37.26575
+  ],
+  "bbox": [
+   -122.31515,
+   37.25477,
+   -122.28536,
+   37.27833
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Woodacre": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.63843,
+   38.0052
+  ],
+  "bbox": [
+   -122.66373,
+   37.99378,
+   -122.61428,
+   38.01499
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Ashland": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.11596,
+   37.69421
+  ],
+  "bbox": [
+   -122.13235,
+   37.68439,
+   -122.09401,
+   37.70983
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Sebastopol": {
+  "sfpucPct": 0,
+  "femaHighPct": 19.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.82742,
+   38.39992
+  ],
+  "bbox": [
+   -122.84816,
+   38.385,
+   -122.80629,
+   38.41273
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Colma": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.45283,
+   37.6767
+  ],
+  "bbox": [
+   -122.47069,
+   37.66537,
+   -122.43262,
+   37.68884
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Cotati": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.70927,
+   38.32782
+  ],
+  "bbox": [
+   -122.72962,
+   38.31495,
+   -122.68803,
+   38.34308
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Silverado Resort": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.25556,
+   38.35363
+  ],
+  "bbox": [
+   -122.26735,
+   38.33773,
+   -122.23998,
+   38.36684
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Sausalito": {
+  "sfpucPct": 0,
+  "femaHighPct": 13.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49328,
+   37.85811
+  ],
+  "bbox": [
+   -122.51017,
+   37.84419,
+   -122.47737,
+   37.87279
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Albany": {
+  "sfpucPct": 0,
+  "femaHighPct": 14.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.30172,
+   37.88971
+  ],
+  "bbox": [
+   -122.32691,
+   37.88128,
+   -122.28167,
+   37.89893
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Fulton": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.77339,
+   38.49374
+  ],
+  "bbox": [
+   -122.78942,
+   38.48164,
+   -122.76041,
+   38.50892
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Monte Rio": {
+  "sfpucPct": 0,
+  "femaHighPct": 25.9,
+  "femaModPct": 0,
+  "centroid": [
+   -123.01474,
+   38.46837
+  ],
+  "bbox": [
+   -123.03198,
+   38.45578,
+   -122.99132,
+   38.48024
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Glen Ellen": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.54122,
+   38.35637
+  ],
+  "bbox": [
+   -122.56283,
+   38.33927,
+   -122.52125,
+   38.3716
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "East Foothills": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -121.81376,
+   37.38259
+  ],
+  "bbox": [
+   -121.834,
+   37.368,
+   -121.79188,
+   37.39655
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Fairfax": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.59515,
+   37.9886
+  ],
+  "bbox": [
+   -122.6169,
+   37.97335,
+   -122.57935,
+   38.00977
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Moss Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.5036,
+   37.51838
+  ],
+  "bbox": [
+   -122.51949,
+   37.49279,
+   -122.48682,
+   37.5374
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Reliez Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.10273,
+   37.93995
+  ],
+  "bbox": [
+   -122.1203,
+   37.9173,
+   -122.08645,
+   37.95924
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Jenner": {
+  "sfpucPct": 0,
+  "femaHighPct": 23.2,
+  "femaModPct": 0,
+  "centroid": [
+   -123.12031,
+   38.45108
+  ],
+  "bbox": [
+   -123.13796,
+   38.43173,
+   -123.09906,
+   38.46949
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "East Palo Alto": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.13522,
+   37.46712
+  ],
+  "bbox": [
+   -122.15642,
+   37.45186,
+   -122.11516,
+   37.48419
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Calistoga": {
+  "sfpucPct": 0,
+  "femaHighPct": 13.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.5824,
+   38.58179
+  ],
+  "bbox": [
+   -122.60429,
+   38.56734,
+   -122.55476,
+   38.59807
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "San Pablo": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.34253,
+   37.96293
+  ],
+  "bbox": [
+   -122.35861,
+   37.94909,
+   -122.31842,
+   37.98156
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Valley Ford": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.91477,
+   38.32456
+  ],
+  "bbox": [
+   -122.9367,
+   38.30857,
+   -122.89573,
+   38.33909
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "San Anselmo": {
+  "sfpucPct": 0,
+  "femaHighPct": 8.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.57024,
+   37.98175
+  ],
+  "bbox": [
+   -122.58671,
+   37.96747,
+   -122.5504,
+   37.99942
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Sonoma": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.45991,
+   38.29019
+  ],
+  "bbox": [
+   -122.48189,
+   38.27444,
+   -122.43369,
+   38.30764
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Stanford": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.16738,
+   37.42522
+  ],
+  "bbox": [
+   -122.19132,
+   37.40632,
+   -122.14924,
+   37.44363
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Moskowite Corner": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.19435,
+   38.44643
+  ],
+  "bbox": [
+   -122.21559,
+   38.43418,
+   -122.17285,
+   38.45719
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Black Point-Green Point": {
+  "sfpucPct": 0,
+  "femaHighPct": 41.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.5193,
+   38.11204
+  ],
+  "bbox": [
+   -122.54898,
+   38.09786,
+   -122.48831,
+   38.13212
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Bodega": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.97115,
+   38.34882
+  ],
+  "bbox": [
+   -122.98823,
+   38.3295,
+   -122.9536,
+   38.36928
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Dillon Beach": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.9556,
+   38.24332
+  ],
+  "bbox": [
+   -122.97766,
+   38.22636,
+   -122.9361,
+   38.26997
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Sleepy Hollow": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.58779,
+   38.01206
+  ],
+  "bbox": [
+   -122.61684,
+   37.99223,
+   -122.55768,
+   38.02918
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Fairview": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.04729,
+   37.67584
+  ],
+  "bbox": [
+   -122.07302,
+   37.65576,
+   -122.01983,
+   37.69602
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "San Lorenzo": {
+  "sfpucPct": 0,
+  "femaHighPct": 8.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.1332,
+   37.67332
+  ],
+  "bbox": [
+   -122.16205,
+   37.66253,
+   -122.10343,
+   37.68586
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Kentfield": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.54972,
+   37.94872
+  ],
+  "bbox": [
+   -122.57098,
+   37.92757,
+   -122.51782,
+   37.96383
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "El Sobrante": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.30026,
+   37.97558
+  ],
+  "bbox": [
+   -122.32654,
+   37.94693,
+   -122.26413,
+   37.98964
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Brisbane": {
+  "sfpucPct": 0,
+  "femaHighPct": 14,
+  "femaModPct": 0,
+  "centroid": [
+   -122.40214,
+   37.69015
+  ],
+  "bbox": [
+   -122.42616,
+   37.67176,
+   -122.38099,
+   37.70827
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Larkspur": {
+  "sfpucPct": 0,
+  "femaHighPct": 21,
+  "femaModPct": 0,
+  "centroid": [
+   -122.53116,
+   37.93936
+  ],
+  "bbox": [
+   -122.55322,
+   37.92167,
+   -122.50138,
+   37.95851
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Corte Madera": {
+  "sfpucPct": 0,
+  "femaHighPct": 44.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.51286,
+   37.9238
+  ],
+  "bbox": [
+   -122.53968,
+   37.90783,
+   -122.48522,
+   37.94222
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Millbrae": {
+  "sfpucPct": 0,
+  "femaHighPct": 9.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.40222,
+   37.59943
+  ],
+  "bbox": [
+   -122.42493,
+   37.58161,
+   -122.37377,
+   37.61498
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Cloverdale": {
+  "sfpucPct": 0,
+  "femaHighPct": 16.5,
+  "femaModPct": 0,
+  "centroid": [
+   -123.01488,
+   38.79487
+  ],
+  "bbox": [
+   -123.0351,
+   38.77149,
+   -122.98814,
+   38.81934
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Norris Canyon": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.8,
+  "femaModPct": 0,
+  "centroid": [
+   -121.98807,
+   37.74574
+  ],
+  "bbox": [
+   -122.01177,
+   37.72659,
+   -121.95771,
+   37.76871
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Point Reyes Station": {
+  "sfpucPct": 0,
+  "femaHighPct": 26.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.80927,
+   38.08468
+  ],
+  "bbox": [
+   -122.82744,
+   38.06161,
+   -122.78401,
+   38.11404
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Glenview/Redwood Heights (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.20798,
+   37.80316
+  ],
+  "bbox": [
+   -122.24652,
+   37.78383,
+   -122.17707,
+   37.82165
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "El Cerrito": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.30251,
+   37.91964
+  ],
+  "bbox": [
+   -122.32317,
+   37.89755,
+   -122.28121,
+   37.93834
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Santa Venetia": {
+  "sfpucPct": 0,
+  "femaHighPct": 25.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.50327,
+   38.0056
+  ],
+  "bbox": [
+   -122.52972,
+   37.99135,
+   -122.45657,
+   38.02085
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Clayton": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.9,
+  "femaModPct": 0,
+  "centroid": [
+   -121.9301,
+   37.94033
+  ],
+  "bbox": [
+   -121.95652,
+   37.91976,
+   -121.91171,
+   37.95586
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Montara": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.49237,
+   37.54826
+  ],
+  "bbox": [
+   -122.51949,
+   37.5325,
+   -122.45979,
+   37.56629
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Pescadero": {
+  "sfpucPct": 0,
+  "femaHighPct": 28.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.37255,
+   37.25074
+  ],
+  "bbox": [
+   -122.40726,
+   37.23386,
+   -122.34162,
+   37.26588
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Penngrove": {
+  "sfpucPct": 0,
+  "femaHighPct": 3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.67075,
+   38.30057
+  ],
+  "bbox": [
+   -122.69998,
+   38.2807,
+   -122.63913,
+   38.3175
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Suisun City": {
+  "sfpucPct": 0,
+  "femaHighPct": 18.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.01026,
+   38.24733
+  ],
+  "bbox": [
+   -122.05446,
+   38.23008,
+   -121.96991,
+   38.26513
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Rodeo": {
+  "sfpucPct": 0,
+  "femaHighPct": 12.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.25255,
+   38.03674
+  ],
+  "bbox": [
+   -122.27556,
+   38.01419,
+   -122.23409,
+   38.05832
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "La Honda": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.2651,
+   37.31823
+  ],
+  "bbox": [
+   -122.28693,
+   37.29524,
+   -122.2416,
+   37.34351
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Foster City": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.26619,
+   37.55516
+  ],
+  "bbox": [
+   -122.28845,
+   37.5334,
+   -122.24396,
+   37.57543
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Lagunitas-Forest Knolls": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.69124,
+   38.01804
+  ],
+  "bbox": [
+   -122.72366,
+   38.00151,
+   -122.66036,
+   38.03354
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Healdsburg": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.86451,
+   38.62262
+  ],
+  "bbox": [
+   -122.90255,
+   38.5814,
+   -122.84249,
+   38.65692
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Tiburon": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.47558,
+   37.89437
+  ],
+  "bbox": [
+   -122.50715,
+   37.8527,
+   -122.41858,
+   37.92099
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Burlingame": {
+  "sfpucPct": 0,
+  "femaHighPct": 18.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.36671,
+   37.58592
+  ],
+  "bbox": [
+   -122.40362,
+   37.5688,
+   -122.33083,
+   37.60402
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Geyserville": {
+  "sfpucPct": 0,
+  "femaHighPct": 58.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.90345,
+   38.71732
+  ],
+  "bbox": [
+   -122.94212,
+   38.69047,
+   -122.87438,
+   38.73543
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Belmont": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.29526,
+   37.51538
+  ],
+  "bbox": [
+   -122.32888,
+   37.49705,
+   -122.26107,
+   37.53422
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Lexington Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.98787,
+   37.16165
+  ],
+  "bbox": [
+   -122.01633,
+   37.14173,
+   -121.95655,
+   37.18411
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Tamalpais-Homestead Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.53817,
+   37.87927
+  ],
+  "bbox": [
+   -122.57702,
+   37.85009,
+   -122.50742,
+   37.91002
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Mill Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.54202,
+   37.90855
+  ],
+  "bbox": [
+   -122.57702,
+   37.88638,
+   -122.51399,
+   37.92942
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Angwin": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4513,
+   38.57762
+  ],
+  "bbox": [
+   -122.48608,
+   38.55311,
+   -122.4203,
+   38.60344
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "El Granada": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46484,
+   37.51406
+  ],
+  "bbox": [
+   -122.48964,
+   37.49315,
+   -122.44306,
+   37.53333
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Occidental": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.93488,
+   38.40033
+  ],
+  "bbox": [
+   -122.97426,
+   38.37225,
+   -122.8998,
+   38.42981
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Atherton": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -122.20309,
+   37.454
+  ],
+  "bbox": [
+   -122.23366,
+   37.42411,
+   -122.16786,
+   37.47676
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "St. Helena": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46761,
+   38.50458
+  ],
+  "bbox": [
+   -122.49303,
+   38.48649,
+   -122.43639,
+   38.55879
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Pinole": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.28337,
+   37.9931
+  ],
+  "bbox": [
+   -122.31854,
+   37.97295,
+   -122.236,
+   38.01523
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Kenwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.53871,
+   38.41534
+  ],
+  "bbox": [
+   -122.56546,
+   38.39159,
+   -122.5112,
+   38.4354
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Forestville": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.88991,
+   38.4825
+  ],
+  "bbox": [
+   -122.92016,
+   38.46338,
+   -122.85161,
+   38.50421
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Larkfield-Wikiup": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.75361,
+   38.513
+  ],
+  "bbox": [
+   -122.78776,
+   38.48841,
+   -122.7185,
+   38.53207
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "San Carlos": {
+  "sfpucPct": 0,
+  "femaHighPct": 5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.26822,
+   37.49811
+  ],
+  "bbox": [
+   -122.3026,
+   37.47516,
+   -122.23813,
+   37.52127
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "San Bruno": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43137,
+   37.62558
+  ],
+  "bbox": [
+   -122.47272,
+   37.60468,
+   -122.40009,
+   37.64232
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "North Oakland/Adams Point (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.25824,
+   37.83354
+  ],
+  "bbox": [
+   -122.28875,
+   37.80747,
+   -122.22484,
+   37.85381
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Deer Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.46789,
+   38.53605
+  ],
+  "bbox": [
+   -122.49844,
+   38.51119,
+   -122.44187,
+   38.55915
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Lucas Valley-Marinwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.5765,
+   38.0405
+  ],
+  "bbox": [
+   -122.62062,
+   38.02117,
+   -122.53629,
+   38.0613
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Timber Cove": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.6,
+  "femaModPct": 0,
+  "centroid": [
+   -123.25896,
+   38.54104
+  ],
+  "bbox": [
+   -123.29865,
+   38.52287,
+   -123.22136,
+   38.56361
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Blackhawk": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.9,
+  "femaModPct": 0,
+  "centroid": [
+   -121.90704,
+   37.81593
+  ],
+  "bbox": [
+   -121.95197,
+   37.79821,
+   -121.87185,
+   37.83944
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Bethel Island": {
+  "sfpucPct": 0,
+  "femaHighPct": 97.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.64036,
+   38.02886
+  ],
+  "bbox": [
+   -121.67633,
+   38.00883,
+   -121.6072,
+   38.04828
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Bolinas": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.70951,
+   37.91774
+  ],
+  "bbox": [
+   -122.73688,
+   37.89382,
+   -122.68199,
+   37.94663
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Eastlake/Fruitvale (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.23047,
+   37.78852
+  ],
+  "bbox": [
+   -122.26839,
+   37.76457,
+   -122.19486,
+   37.80981
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Campbell": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.95385,
+   37.28016
+  ],
+  "bbox": [
+   -121.99196,
+   37.25441,
+   -121.91805,
+   37.30699
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Hillsborough": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.35858,
+   37.55723
+  ],
+  "bbox": [
+   -122.39354,
+   37.53005,
+   -122.32845,
+   37.58079
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "American Canyon": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.25844,
+   38.1794
+  ],
+  "bbox": [
+   -122.28391,
+   38.15517,
+   -122.22627,
+   38.22568
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Allendale": {
+  "sfpucPct": 0,
+  "femaHighPct": 0,
+  "femaModPct": 0,
+  "centroid": [
+   -121.98141,
+   38.44262
+  ],
+  "bbox": [
+   -122.0205,
+   38.42548,
+   -121.93317,
+   38.45715
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Half Moon Bay": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.43789,
+   37.46827
+  ],
+  "bbox": [
+   -122.4768,
+   37.42492,
+   -122.41652,
+   37.52075
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Los Altos": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.09646,
+   37.36835
+  ],
+  "bbox": [
+   -122.12949,
+   37.32972,
+   -122.06175,
+   37.40643
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Byron": {
+  "sfpucPct": 0,
+  "femaHighPct": 27.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.64213,
+   37.87566
+  ],
+  "bbox": [
+   -121.6781,
+   37.84524,
+   -121.6125,
+   37.89648
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Hercules": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.25644,
+   38.00641
+  ],
+  "bbox": [
+   -122.29512,
+   37.98341,
+   -122.20962,
+   38.03574
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Hartley": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -121.95203,
+   38.42029
+  ],
+  "bbox": [
+   -121.9987,
+   38.40066,
+   -121.89401,
+   38.43755
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Inverness": {
+  "sfpucPct": 0,
+  "femaHighPct": 14,
+  "femaModPct": 0,
+  "centroid": [
+   -122.8471,
+   38.08205
+  ],
+  "bbox": [
+   -122.88805,
+   38.04694,
+   -122.80417,
+   38.11449
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Discovery Bay": {
+  "sfpucPct": 0,
+  "femaHighPct": 30.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.59896,
+   37.90629
+  ],
+  "bbox": [
+   -121.6322,
+   37.88929,
+   -121.56321,
+   37.93282
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Pleasant Hill": {
+  "sfpucPct": 0,
+  "femaHighPct": 6.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.07588,
+   37.95414
+  ],
+  "bbox": [
+   -122.10437,
+   37.92526,
+   -122.04978,
+   37.98195
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Rio Vista": {
+  "sfpucPct": 0,
+  "femaHighPct": 21.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.70247,
+   38.17648
+  ],
+  "bbox": [
+   -121.73247,
+   38.14256,
+   -121.66835,
+   38.20507
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Cazadero": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -123.09782,
+   38.52649
+  ],
+  "bbox": [
+   -123.13858,
+   38.50639,
+   -123.0603,
+   38.55026
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Dixon": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.82758,
+   38.45296
+  ],
+  "bbox": [
+   -121.86786,
+   38.38007,
+   -121.78622,
+   38.48901
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Rohnert Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.69645,
+   38.34789
+  ],
+  "bbox": [
+   -122.73197,
+   38.31431,
+   -122.66669,
+   38.37237
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Bay Point": {
+  "sfpucPct": 0,
+  "femaHighPct": 34.8,
+  "femaModPct": 0,
+  "centroid": [
+   -121.96152,
+   38.03292
+  ],
+  "bbox": [
+   -122.0066,
+   38.01057,
+   -121.92693,
+   38.05608
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Windsor": {
+  "sfpucPct": 0,
+  "femaHighPct": 9.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.80545,
+   38.54486
+  ],
+  "bbox": [
+   -122.86114,
+   38.4923,
+   -122.75968,
+   38.57028
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Daly City": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4692,
+   37.68642
+  ],
+  "bbox": [
+   -122.5006,
+   37.64851,
+   -122.40529,
+   37.70862
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Central East Oakland (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.18646,
+   37.75838
+  ],
+  "bbox": [
+   -122.22492,
+   37.72519,
+   -122.14874,
+   37.78683
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Bloomfield": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.85022,
+   38.31827
+  ],
+  "bbox": [
+   -122.87907,
+   38.28419,
+   -122.81428,
+   38.34429
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Coliseum/Airport (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 36,
+  "femaModPct": 0,
+  "centroid": [
+   -122.21466,
+   37.72748
+  ],
+  "bbox": [
+   -122.2563,
+   37.6954,
+   -122.18157,
+   37.76147
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Knightsen": {
+  "sfpucPct": 0,
+  "femaHighPct": 23,
+  "femaModPct": 0,
+  "centroid": [
+   -121.65118,
+   37.96326
+  ],
+  "bbox": [
+   -121.67777,
+   37.93994,
+   -121.62008,
+   37.99065
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Green Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.16218,
+   38.26068
+  ],
+  "bbox": [
+   -122.20585,
+   38.23503,
+   -122.132,
+   38.29601
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Cambrian/Pioneer (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.2,
+  "femaModPct": 0,
+  "centroid": [
+   -121.90714,
+   37.25187
+  ],
+  "bbox": [
+   -121.95241,
+   37.22506,
+   -121.8689,
+   37.2757
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "North Oakland Hills (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.2158,
+   37.84333
+  ],
+  "bbox": [
+   -122.25242,
+   37.80499,
+   -122.17417,
+   37.88537
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "North (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 27.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.92755,
+   37.38604
+  ],
+  "bbox": [
+   -121.96802,
+   37.34621,
+   -121.90096,
+   37.42299
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "West Oakland (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 12.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.30748,
+   37.81342
+  ],
+  "bbox": [
+   -122.34667,
+   37.79253,
+   -122.26829,
+   37.8368
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Portola Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.2202,
+   37.37109
+  ],
+  "bbox": [
+   -122.25388,
+   37.3383,
+   -122.19002,
+   37.40124
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "Los Altos Hills": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.13855,
+   37.36674
+  ],
+  "bbox": [
+   -122.17186,
+   37.33661,
+   -122.09459,
+   37.39924
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Moraga": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.12252,
+   37.84392
+  ],
+  "bbox": [
+   -122.15853,
+   37.80836,
+   -122.08783,
+   37.87572
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "South San Francisco": {
+  "sfpucPct": 0,
+  "femaHighPct": 13.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.42038,
+   37.65352
+  ],
+  "bbox": [
+   -122.47186,
+   37.63449,
+   -122.37429,
+   37.67333
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Alamo": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.01362,
+   37.85477
+  ],
+  "bbox": [
+   -122.0555,
+   37.82786,
+   -121.96045,
+   37.88073
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Bodega Bay": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.9,
+  "femaModPct": 0,
+  "centroid": [
+   -123.03085,
+   38.325
+  ],
+  "bbox": [
+   -123.07977,
+   38.29571,
+   -122.98659,
+   38.3477
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Guerneville": {
+  "sfpucPct": 0,
+  "femaHighPct": 16.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.98938,
+   38.51369
+  ],
+  "bbox": [
+   -123.0354,
+   38.48181,
+   -122.95405,
+   38.55421
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Willow Glen (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 9.1,
+  "femaModPct": 0,
+  "centroid": [
+   -121.90994,
+   37.29228
+  ],
+  "bbox": [
+   -121.94185,
+   37.26187,
+   -121.87682,
+   37.32451
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Menlo Park": {
+  "sfpucPct": 0,
+  "femaHighPct": 44.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.16764,
+   37.47248
+  ],
+  "bbox": [
+   -122.22927,
+   37.41689,
+   -122.12051,
+   37.50703
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "East Oakland Hills (Oakland)": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.1503,
+   37.76871
+  ],
+  "bbox": [
+   -122.1978,
+   37.72859,
+   -122.11481,
+   37.81099
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Berkeley": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.27599,
+   37.87222
+  ],
+  "bbox": [
+   -122.32519,
+   37.84587,
+   -122.23419,
+   37.90582
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "West Valley (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -121.97915,
+   37.30575
+  ],
+  "bbox": [
+   -122.03509,
+   37.26648,
+   -121.9218,
+   37.3514
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Cupertino": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.0465,
+   37.31683
+  ],
+  "bbox": [
+   -122.09218,
+   37.27897,
+   -121.99576,
+   37.34063
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "South (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 8.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.84724,
+   37.29846
+  ],
+  "bbox": [
+   -121.8843,
+   37.27443,
+   -121.80538,
+   37.33626
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Woodside": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.25856,
+   37.42212
+  ],
+  "bbox": [
+   -122.30332,
+   37.37193,
+   -122.22327,
+   37.46078
+  ],
+  "coastal": false,
+  "region": "peninsula"
+ },
+ "San Martin": {
+  "sfpucPct": 0,
+  "femaHighPct": 20.8,
+  "femaModPct": 0,
+  "centroid": [
+   -121.59634,
+   37.08287
+  ],
+  "bbox": [
+   -121.63039,
+   37.04965,
+   -121.54747,
+   37.1199
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Los Gatos": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.95546,
+   37.22976
+  ],
+  "bbox": [
+   -121.99707,
+   37.19926,
+   -121.90554,
+   37.26517
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Central (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.89397,
+   37.33588
+  ],
+  "bbox": [
+   -121.94075,
+   37.30751,
+   -121.84858,
+   37.36417
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Alameda": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.26632,
+   37.76658
+  ],
+  "bbox": [
+   -122.333,
+   37.71985,
+   -122.22338,
+   37.79905
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Mountain View": {
+  "sfpucPct": 0,
+  "femaHighPct": 11.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.07958,
+   37.40006
+  ],
+  "bbox": [
+   -122.11762,
+   37.35407,
+   -122.04498,
+   37.45195
+  ],
+  "coastal": true,
+  "region": "south-bay"
+ },
+ "San Mateo": {
+  "sfpucPct": 0,
+  "femaHighPct": 6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.31228,
+   37.55204
+  ],
+  "bbox": [
+   -122.355,
+   37.51259,
+   -122.27497,
+   37.59153
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Pacifica": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.4782,
+   37.61135
+  ],
+  "bbox": [
+   -122.51533,
+   37.56634,
+   -122.44392,
+   37.66637
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Saratoga": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.02628,
+   37.26835
+  ],
+  "bbox": [
+   -122.06857,
+   37.23772,
+   -121.9895,
+   37.29641
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Morgan Hill": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.64187,
+   37.13254
+  ],
+  "bbox": [
+   -121.69805,
+   37.08882,
+   -121.58325,
+   37.16972
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Orinda": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.17904,
+   37.88078
+  ],
+  "bbox": [
+   -122.22525,
+   37.83887,
+   -122.13944,
+   37.92145
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Milpitas": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.89112,
+   37.43374
+  ],
+  "bbox": [
+   -121.93105,
+   37.39611,
+   -121.83766,
+   37.46666
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "San Leandro": {
+  "sfpucPct": 0,
+  "femaHighPct": 14.8,
+  "femaModPct": 0,
+  "centroid": [
+   -122.15997,
+   37.70742
+  ],
+  "bbox": [
+   -122.20973,
+   37.66756,
+   -122.12256,
+   37.7428
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Martinez": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.11608,
+   37.99845
+  ],
+  "bbox": [
+   -122.1585,
+   37.95356,
+   -122.07516,
+   38.04701
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Newark": {
+  "sfpucPct": 0,
+  "femaHighPct": 46.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.03071,
+   37.52009
+  ],
+  "bbox": [
+   -122.07089,
+   37.47866,
+   -121.98777,
+   37.56341
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Benicia": {
+  "sfpucPct": 0,
+  "femaHighPct": 10.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.15256,
+   38.07253
+  ],
+  "bbox": [
+   -122.19957,
+   38.03913,
+   -122.10376,
+   38.10938
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Petaluma": {
+  "sfpucPct": 0,
+  "femaHighPct": 9.2,
+  "femaModPct": 0,
+  "centroid": [
+   -122.62672,
+   38.24222
+  ],
+  "bbox": [
+   -122.6824,
+   38.20527,
+   -122.56767,
+   38.29931
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Brentwood": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.71898,
+   37.93558
+  ],
+  "bbox": [
+   -121.76004,
+   37.88883,
+   -121.67792,
+   37.97125
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Calero (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 0.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.78807,
+   37.16052
+  ],
+  "bbox": [
+   -121.84411,
+   37.12272,
+   -121.73265,
+   37.19351
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Dublin": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.1,
+  "femaModPct": 0,
+  "centroid": [
+   -121.89635,
+   37.71612
+  ],
+  "bbox": [
+   -121.9878,
+   37.69784,
+   -121.83255,
+   37.74494
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Lafayette": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.11886,
+   37.89195
+  ],
+  "bbox": [
+   -122.16522,
+   37.84927,
+   -122.07799,
+   37.93939
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Oakley": {
+  "sfpucPct": 0,
+  "femaHighPct": 36.2,
+  "femaModPct": 0,
+  "centroid": [
+   -121.69515,
+   37.99293
+  ],
+  "bbox": [
+   -121.75622,
+   37.96879,
+   -121.62259,
+   38.02108
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Gilroy": {
+  "sfpucPct": 0,
+  "femaHighPct": 17.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.58543,
+   37.00461
+  ],
+  "bbox": [
+   -121.64352,
+   36.97236,
+   -121.51869,
+   37.04823
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Berryessa (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.5,
+  "femaModPct": 0,
+  "centroid": [
+   -121.84931,
+   37.40188
+  ],
+  "bbox": [
+   -121.909,
+   37.3624,
+   -121.77821,
+   37.4345
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Sea Ranch": {
+  "sfpucPct": 0,
+  "femaHighPct": 2,
+  "femaModPct": 0,
+  "centroid": [
+   -123.45276,
+   38.71656
+  ],
+  "bbox": [
+   -123.53353,
+   38.64753,
+   -123.36458,
+   38.77813
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "San Rafael": {
+  "sfpucPct": 0,
+  "femaHighPct": 20.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.52193,
+   37.99011
+  ],
+  "bbox": [
+   -122.58972,
+   37.94289,
+   -122.44945,
+   38.0291
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Castro Valley": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.06262,
+   37.70883
+  ],
+  "bbox": [
+   -122.13114,
+   37.67248,
+   -122.00243,
+   37.75269
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Alviso (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 95.1,
+  "femaModPct": 0,
+  "centroid": [
+   -121.98184,
+   37.44277
+  ],
+  "bbox": [
+   -122.04607,
+   37.41239,
+   -121.92337,
+   37.46919
+  ],
+  "coastal": true,
+  "region": "south-bay"
+ },
+ "Danville": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -121.96983,
+   37.81216
+  ],
+  "bbox": [
+   -122.02608,
+   37.77984,
+   -121.89159,
+   37.8463
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Santa Clara": {
+  "sfpucPct": 0,
+  "femaHighPct": 7.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.96797,
+   37.36459
+  ],
+  "bbox": [
+   -122.00472,
+   37.32309,
+   -121.92968,
+   37.41901
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Napa": {
+  "sfpucPct": 0,
+  "femaHighPct": 18.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.30146,
+   38.29801
+  ],
+  "bbox": [
+   -122.35879,
+   38.20867,
+   -122.22227,
+   38.35083
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Union City": {
+  "sfpucPct": 0,
+  "femaHighPct": 8.7,
+  "femaModPct": 0,
+  "centroid": [
+   -122.01879,
+   37.60276
+  ],
+  "bbox": [
+   -122.09676,
+   37.5614,
+   -121.93977,
+   37.63656
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Walnut Creek": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.3,
+  "femaModPct": 0,
+  "centroid": [
+   -122.03959,
+   37.9017
+  ],
+  "bbox": [
+   -122.10001,
+   37.8425,
+   -121.98061,
+   37.94632
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Pittsburg": {
+  "sfpucPct": 0,
+  "femaHighPct": 14.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.89652,
+   38.01816
+  ],
+  "bbox": [
+   -121.98608,
+   37.983,
+   -121.83321,
+   38.05441
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "San Ramon": {
+  "sfpucPct": 0,
+  "femaHighPct": 1.9,
+  "femaModPct": 0,
+  "centroid": [
+   -121.9354,
+   37.76207
+  ],
+  "bbox": [
+   -122.00502,
+   37.72128,
+   -121.87698,
+   37.79511
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Redwood City": {
+  "sfpucPct": 0,
+  "femaHighPct": 51.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.22533,
+   37.50196
+  ],
+  "bbox": [
+   -122.29114,
+   37.44721,
+   -122.16422,
+   37.55373
+  ],
+  "coastal": true,
+  "region": "peninsula"
+ },
+ "Sunnyvale": {
+  "sfpucPct": 0,
+  "femaHighPct": 24.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.02554,
+   37.38362
+  ],
+  "bbox": [
+   -122.06519,
+   37.33023,
+   -121.9824,
+   37.44923
+  ],
+  "coastal": true,
+  "region": "south-bay"
+ },
+ "Alum Rock (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.5,
+  "femaModPct": 0,
+  "centroid": [
+   -121.81572,
+   37.36329
+  ],
+  "bbox": [
+   -121.88562,
+   37.31853,
+   -121.74447,
+   37.40531
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Almaden (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.84867,
+   37.20126
+  ],
+  "bbox": [
+   -121.913,
+   37.15715,
+   -121.75929,
+   37.24331
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Palo Alto": {
+  "sfpucPct": 0,
+  "femaHighPct": 20.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.14991,
+   37.39209
+  ],
+  "bbox": [
+   -122.20265,
+   37.28822,
+   -122.08544,
+   37.46628
+  ],
+  "coastal": true,
+  "region": "south-bay"
+ },
+ "Pleasanton": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.4,
+  "femaModPct": 0,
+  "centroid": [
+   -121.88048,
+   37.66631
+  ],
+  "bbox": [
+   -121.95496,
+   37.62005,
+   -121.79905,
+   37.70291
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Coyote (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 12.7,
+  "femaModPct": 0,
+  "centroid": [
+   -121.71324,
+   37.19105
+  ],
+  "bbox": [
+   -121.77934,
+   37.14676,
+   -121.62914,
+   37.23803
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Livermore": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.1,
+  "femaModPct": 0,
+  "centroid": [
+   -121.76114,
+   37.68629
+  ],
+  "bbox": [
+   -121.84826,
+   37.62857,
+   -121.69673,
+   37.7322
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Edenvale (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.8,
+  "femaModPct": 0,
+  "centroid": [
+   -121.80443,
+   37.24793
+  ],
+  "bbox": [
+   -121.8783,
+   37.20691,
+   -121.71866,
+   37.28844
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Novato": {
+  "sfpucPct": 0,
+  "femaHighPct": 26.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.55741,
+   38.09172
+  ],
+  "bbox": [
+   -122.62366,
+   38.03955,
+   -122.48555,
+   38.14782
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "Sunol": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.7,
+  "femaModPct": 0,
+  "centroid": [
+   -121.88469,
+   37.59002
+  ],
+  "bbox": [
+   -121.94839,
+   37.51736,
+   -121.81001,
+   37.65181
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Antioch": {
+  "sfpucPct": 0,
+  "femaHighPct": 2.8,
+  "femaModPct": 0,
+  "centroid": [
+   -121.79632,
+   37.97883
+  ],
+  "bbox": [
+   -121.86059,
+   37.92085,
+   -121.73239,
+   38.03006
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Vacaville": {
+  "sfpucPct": 0,
+  "femaHighPct": 5.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.96792,
+   38.35882
+  ],
+  "bbox": [
+   -122.03238,
+   38.30864,
+   -121.8968,
+   38.41747
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Concord": {
+  "sfpucPct": 0,
+  "femaHighPct": 3.9,
+  "femaModPct": 0,
+  "centroid": [
+   -122.00126,
+   37.97215
+  ],
+  "bbox": [
+   -122.06457,
+   37.92386,
+   -121.93283,
+   38.02274
+  ],
+  "coastal": false,
+  "region": "east-bay"
+ },
+ "Richmond": {
+  "sfpucPct": 0,
+  "femaHighPct": 12.1,
+  "femaModPct": 0,
+  "centroid": [
+   -122.33897,
+   37.94944
+  ],
+  "bbox": [
+   -122.43009,
+   37.89542,
+   -122.24345,
+   38.01293
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Evergreen (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 1,
+  "femaModPct": 0,
+  "centroid": [
+   -121.75603,
+   37.30305
+  ],
+  "bbox": [
+   -121.8315,
+   37.23676,
+   -121.69501,
+   37.36073
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Vallejo": {
+  "sfpucPct": 0,
+  "femaHighPct": 13.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.23395,
+   38.11199
+  ],
+  "bbox": [
+   -122.3499,
+   38.05992,
+   -122.16578,
+   38.17323
+  ],
+  "coastal": true,
+  "region": "north-bay"
+ },
+ "San Felipe (San Jose)": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.6,
+  "femaModPct": 0,
+  "centroid": [
+   -121.6438,
+   37.21899
+  ],
+  "bbox": [
+   -121.71866,
+   37.1624,
+   -121.54958,
+   37.30423
+  ],
+  "coastal": false,
+  "region": "south-bay"
+ },
+ "Fairfield": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.6,
+  "femaModPct": 0,
+  "centroid": [
+   -122.03349,
+   38.25823
+  ],
+  "bbox": [
+   -122.17066,
+   38.15844,
+   -121.89218,
+   38.31327
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Santa Rosa": {
+  "sfpucPct": 0,
+  "femaHighPct": 4.5,
+  "femaModPct": 0,
+  "centroid": [
+   -122.69997,
+   38.44926
+  ],
+  "bbox": [
+   -122.83444,
+   38.36429,
+   -122.57004,
+   38.50818
+  ],
+  "coastal": false,
+  "region": "north-bay"
+ },
+ "Hayward": {
+  "sfpucPct": 0,
+  "femaHighPct": 32.4,
+  "femaModPct": 0,
+  "centroid": [
+   -122.07658,
+   37.63283
+  ],
+  "bbox": [
+   -122.16011,
+   37.56052,
+   -121.9204,
+   37.68973
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ },
+ "Fremont": {
+  "sfpucPct": 0,
+  "femaHighPct": 30.3,
+  "femaModPct": 0,
+  "centroid": [
+   -121.99101,
+   37.52548
+  ],
+  "bbox": [
+   -122.1324,
+   37.45419,
+   -121.87011,
+   37.60668
+  ],
+  "coastal": true,
+  "region": "east-bay"
+ }
+}

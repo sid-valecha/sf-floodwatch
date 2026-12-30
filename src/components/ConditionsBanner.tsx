@@ -64,7 +64,9 @@ export function ConditionsBanner({
   }
 
   const { alerts, rain, tide, hourly, failed } = data;
-  const top = alerts[0];
+  const flood = alerts.filter((a) => /flood/i.test(a.event));
+  const others = [...new Set(alerts.filter((a) => !/flood/i.test(a.event)).map((a) => a.event))];
+  const top = flood[0] ?? alerts[0]; // this is a flood map: a flood alert always leads
   const alertLabel = top
     ? alerts.length > 1
       ? `${top.event} +${alerts.length - 1}`
@@ -101,18 +103,19 @@ export function ConditionsBanner({
       </button>
 
       {open && (
-        <div className="space-y-2 border-t border-white/10 px-2.5 py-2">
+        <div className="max-h-[50dvh] space-y-2 overflow-y-auto border-t border-white/10 px-2.5 py-2">
           {alerts.length === 0 ? (
             <p className="text-slate-300">No active NWS alerts for {city.nws.areaName}.</p>
           ) : (
-            alerts.map((a) => (
+            flood.map((a) => (
               <div key={a.id ?? a.event + a.ends}>
                 <p className="font-semibold text-amber-300">{a.event}</p>
-                {a.area && <p className="text-slate-400">Area: {a.area}</p>}
+                {a.area && <p className="line-clamp-2 text-slate-400">Area: {a.area}</p>}
                 {a.headline && <p className="text-slate-300">{a.headline}</p>}
               </div>
             ))
           )}
+          {others.length > 0 && <p className="text-slate-300">Also in effect: {others.join(", ")}.</p>}
           {alerts.length > 0 && (
             <a
               href={alerts[0].url}

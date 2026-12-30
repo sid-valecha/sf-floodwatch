@@ -16,22 +16,25 @@ import { BART_ADVISORIES_URL, type TransitAlert } from "@/lib/transit/bart";
 import type { TransitPayload } from "@/lib/transit/sources";
 import { useEffect, useState } from "react";
 
-const LINK = "text-amber-300 underline underline-offset-2";
-const shell =
+export const LINK = "text-amber-300 underline underline-offset-2";
+export const shell =
   "absolute inset-x-0 bottom-0 z-20 p-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] sm:left-auto sm:right-3 sm:bottom-3 sm:w-96";
-const card = "max-h-[70dvh] overflow-y-auto rounded-2xl bg-slate-950/95 p-4 shadow-2xl ring-1 ring-white/10 backdrop-blur";
+export const card = "max-h-[70dvh] overflow-y-auto rounded-2xl bg-slate-950/95 p-4 shadow-2xl ring-1 ring-white/10 backdrop-blur";
 
 /** OFFICIAL: report flooding to 311 (amber outline). Used in RiskCard and ReportSheet. */
 export function ReportFloodingButton({ city }: { city: CityConfig }) {
   const r = city.help.report;
   return (
     <div className="mt-3">
-      <a
-        href={`tel:${r.phone}`}
-        className="flex min-h-11 items-center justify-center rounded-lg border border-amber-400 px-3 text-sm font-semibold text-amber-300 hover:bg-amber-400/10"
-      >
-        Report flooding here · call {r.phone}
-      </a>
+      {city.id === "sf" && (
+        <a
+          href={`tel:${r.phone}`}
+          className="flex min-h-11 items-center justify-center rounded-lg border border-amber-400 px-3 text-center text-sm font-semibold text-amber-300 hover:bg-amber-400/10"
+        >
+          Report flooding here · call {r.phone}
+        </a>
+      )}
+      {city.id !== "sf" && <p className="mt-1 text-xs text-slate-300">To report street flooding here, call your city or county public works.</p>}
       <p className="mt-1 text-[11px] text-slate-400">
         Emergency? Call {r.emergency}.{" "}
         <a href={r.page} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -42,7 +45,7 @@ export function ReportFloodingButton({ city }: { city: CityConfig }) {
   );
 }
 
-function Head({ title, onClose }: { title: string; onClose: () => void }) {
+export function Head({ title, onClose }: { title: string; onClose: () => void }) {
   return (
     <div className="flex items-start justify-between gap-2">
       <h2 className="text-base font-semibold leading-tight">{title}</h2>
@@ -441,9 +444,7 @@ export function HelpSheet({
             <span>
               <b>Observed</b>{" "}
               <span className="text-slate-300">
-                {city.layers.snapshotBadge
-                  ? "· reports from X and news, with photos. Fades as it ages."
-                  : "· reports from X, with photos. Fades as it ages. Not on for this city yet."}
+                · reports from X and news. Fades as it ages.
               </span>
             </span>
           </li>
@@ -452,7 +453,7 @@ export function HelpSheet({
             <span>
               <b>Official</b>{" "}
               <span className="text-slate-300">
-                · {city.officialSources}: alerts, tides, {city.layers.sandbagPins ? "sandbag sites, " : ""}CHP roadway flooding incidents.
+                · {city.officialSources}: alerts, tides, {city.layers.sandbagPins ? "sandbag sites, " : ""}CHP road flooding, NOAA river gauges near or above flood stage.
               </span>
             </span>
           </li>
@@ -471,11 +472,17 @@ export function HelpSheet({
             {h.alerts.actions.flatMap((a, i) => (i === 0 ? [ext(a)] : [" · ", ext(a)]))}
           </li>
           <li>
-            <b>Report flooding.</b> Call{" "}
-            <a href={`tel:${h.report.phone}`} className={LINK}>
-              {h.report.phone}
-            </a>{" "}
-            ({h.report.phoneNote}) or{" "}
+            <b>{h.report.phone ? "Report flooding." : "Before you drive."}</b>{" "}
+            {h.report.phone && (
+              <>
+                Call{" "}
+                <a href={`tel:${h.report.phone}`} className={LINK}>
+                  {h.report.phone}
+                </a>{" "}
+                ({h.report.phoneNote}) or{" "}
+              </>
+            )}
+            {!h.report.phone && h.report.phoneNote ? `${h.report.phoneNote} ` : ""}
             <a href={h.report.page} target="_blank" rel="noopener noreferrer" className={LINK}>
               {h.report.onlineLabel}
             </a>
@@ -483,7 +490,7 @@ export function HelpSheet({
           </li>
           <li>
             <b>Sandbags.</b>{" "}
-            {city.layers.sandbagPins ? (
+            {city.id === "sf" ? (
               <>
                 {best ? (
                   <>

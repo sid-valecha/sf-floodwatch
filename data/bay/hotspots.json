@@ -1,0 +1,236 @@
+[
+ {
+  "name": "Broadmoor, 88th and 89th Streets (Daly City)",
+  "lng": -122.47459,
+  "lat": 37.69253,
+  "why": "Poor drainage makes this neighborhood flood-prone; streets and garages flooded on Christmas 2025.",
+  "source": "https://www.ktvu.com/news/poor-drainage-blamed-san-mateo-county-flooding-nightmare-is-solution-sight",
+  "sourceTitle": "KTVU, Dec 26, 2025",
+  "region": "peninsula"
+ },
+ {
+  "name": "San Francisquito Creek at Pope-Chaucer Bridge",
+  "lng": -122.15292,
+  "lat": 37.45614,
+  "why": "Creek is historically flood-prone; water has overtopped its banks near the Pope-Chaucer Bridge.",
+  "source": "https://www.paloaltoonline.com/weather/2026/12/26/heavy-rain-downs-trees-floods-roadways-across-peninsula/",
+  "sourceTitle": "Palo Alto Online, Dec 26, 2026",
+  "region": "peninsula"
+ },
+ {
+  "name": "Colma Creek (South San Francisco)",
+  "lng": -122.41472,
+  "lat": 37.65079,
+  "why": "A county flood control zone exists because South San Francisco floods along Colma Creek.",
+  "source": "https://www.smcgov.org/publicworks/flood-control-districts",
+  "sourceTitle": "San Mateo County Public Works, Flood Control Districts",
+  "region": "peninsula"
+ },
+ {
+  "name": "Pescadero town center",
+  "lng": -122.37425,
+  "lat": 37.24991,
+  "why": "Town floods from hill runoff and creek; a 2012 flood forced evacuating the whole town.",
+  "source": "https://www.cbsnews.com/sanfrancisco/news/in-the-atmospheric-rivers-bullseye-coastal-pescadero-faces-serious-flooding/",
+  "sourceTitle": "CBS San Francisco (KPIX), Pescadero flooding",
+  "region": "peninsula"
+ },
+ {
+  "name": "US-101 ramps at Millbrae Avenue",
+  "lng": -122.38768,
+  "lat": 37.59844,
+  "why": "Both US-101 ramps at Millbrae Avenue flooded during the Dec 26, 2026 storm.",
+  "source": "https://www.paloaltoonline.com/weather/2026/12/26/heavy-rain-downs-trees-floods-roadways-across-peninsula/",
+  "sourceTitle": "Palo Alto Online, Dec 26, 2026",
+  "region": "peninsula"
+ },
+ {
+  "name": "Coyote Creek at Watson Park and Rock Springs (San Jose)",
+  "lng": -121.87564,
+  "lat": 37.35712,
+  "why": "Coyote Creek is flood-prone here; NWS lists Watson Park inundation and possible Rock Springs levee overtopping.",
+  "source": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=CYEC1",
+  "sourceTitle": "NWS CNRFC, Coyote Creek flood impacts",
+  "region": "south-bay"
+ },
+ {
+  "name": "Guadalupe River near Alma Avenue (San Jose)",
+  "lng": -121.87549,
+  "lat": 37.31536,
+  "why": "Valley Water named this reach one of three San Jose flood hotspots in January 2023.",
+  "source": "https://patch.com/california/campbell/flood-risk-grows-san-jose-expects-more-rain",
+  "sourceTitle": "San Jose Spotlight via Patch, Jan 3, 2023",
+  "region": "south-bay"
+ },
+ {
+  "name": "Ross Creek near Cherry Drive (San Jose)",
+  "lng": -121.92793,
+  "lat": 37.24613,
+  "why": "Valley Water named Ross Creek near Cherry Drive a San Jose flood hotspot in January 2023.",
+  "source": "https://patch.com/california/campbell/flood-risk-grows-san-jose-expects-more-rain",
+  "sourceTitle": "San Jose Spotlight via Patch, Jan 3, 2023",
+  "region": "south-bay"
+ },
+ {
+  "name": "Penitencia Creek County Park, Mabury and King roads (San Jose)",
+  "lng": -121.86207,
+  "lat": 37.37274,
+  "why": "Neighborhoods here sit on a Valley Water flood hotspot list; flood alerts were issued in January 2023.",
+  "source": "https://patch.com/california/campbell/flood-risk-grows-san-jose-expects-more-rain",
+  "sourceTitle": "San Jose Spotlight via Patch, Jan 3, 2023",
+  "region": "south-bay"
+ },
+ {
+  "name": "Uvas Creek (Gilroy)",
+  "lng": -121.68444,
+  "lat": 37.06324,
+  "why": "Uvas Creek area flooded in January 2023 and was flagged as at risk of flooding again.",
+  "source": "https://patch.com/california/campbell/flood-risk-grows-san-jose-expects-more-rain",
+  "sourceTitle": "San Jose Spotlight via Patch, Jan 3, 2023",
+  "region": "south-bay"
+ },
+ {
+  "name": "Llagas Creek, downtown Morgan Hill",
+  "lng": -121.63727,
+  "lat": 37.10571,
+  "why": "Area flooded repeatedly since 1937; downtown businesses and homes flooded in 2009.",
+  "source": "https://www.valleywater.org/project-updates/e6-upper-llagas-creek-flood-protection-0",
+  "sourceTitle": "Valley Water, Upper Llagas Creek Flood Protection",
+  "region": "south-bay"
+ },
+ {
+  "name": "Highway 85 exit to Moffett Boulevard (Mountain View)",
+  "lng": -122.06632,
+  "lat": 37.40757,
+  "why": "A foot of water was reported at this exit during the Dec 26, 2026 storm.",
+  "source": "https://www.paloaltoonline.com/weather/2026/12/26/heavy-rain-downs-trees-floods-roadways-across-peninsula/",
+  "sourceTitle": "Palo Alto Online, Dec 26, 2026",
+  "region": "south-bay"
+ },
+ {
+  "name": "Jackson Street off-ramp from I-980 (Oakland)",
+  "lng": -122.2659,
+  "lat": 37.80096,
+  "why": "Off-ramp floods a foot or more in rain; Caltrans filed a fix for recurring flooding.",
+  "source": "https://www.ktvu.com/news/oakland-drivers-fed-up-over-off-ramp-floods-every-time-rains",
+  "sourceTitle": "KTVU, Oakland drivers fed up over off-ramp that floods",
+  "region": "east-bay"
+ },
+ {
+  "name": "Walnut and Grayson creeks, Pacheco and Vine Hill",
+  "lng": -122.06975,
+  "lat": 37.99019,
+  "why": "Silt-reduced channels raise flood risk; county desilting targets flood-prone Concord, Pleasant Hill, Pacheco and Vine Hill.",
+  "source": "https://ceqanet.lci.ca.gov/2021100347",
+  "sourceTitle": "Contra Costa County Flood Control District, Walnut and Grayson Creeks Desilting Project",
+  "region": "east-bay"
+ },
+ {
+  "name": "Downtown Walnut Creek",
+  "lng": -122.06187,
+  "lat": 37.90207,
+  "why": "City says the creek through downtown is its main flood hazard; flooding damaged homes in 2002 and 2005.",
+  "source": "https://www.walnutcreekca.gov/government/public-works/engineering-services/flood-protection",
+  "sourceTitle": "City of Walnut Creek, Flood Protection",
+  "region": "east-bay"
+ },
+ {
+  "name": "7th Street and Frontage Road underpass (West Oakland)",
+  "lng": -122.29769,
+  "lat": 37.81593,
+  "why": "Freeway entrance underpass flooded in Feb 2019; police blocked it.",
+  "source": "https://www.ktvu.com/news/flooding-at-freeway-entrance-in-west-oakland",
+  "sourceTitle": "KTVU, Feb 14, 2019",
+  "region": "east-bay"
+ },
+ {
+  "name": "Harbor Bay Parkway (Alameda)",
+  "lng": -122.23894,
+  "lat": 37.72546,
+  "why": "Flood waters closed Harbor Bay Parkway during the October 2021 atmospheric river.",
+  "source": "https://www.cbsnews.com/sacramento/news/atmospheric-river-i-880-shutdown-flooded-roadways-damaged-homes-massive-rockslides/",
+  "sourceTitle": "CBS San Francisco, Oct 25, 2021",
+  "region": "east-bay"
+ },
+ {
+  "name": "Manzanita Park and Ride and US-101/SR-1 ramp (Mill Valley)",
+  "lng": -122.51528,
+  "lat": 37.87982,
+  "why": "Floods repeatedly in king tides; Caltrans closes the ramp and the lower park-and-ride stays closed.",
+  "source": "https://dot.ca.gov/caltrans-near-me/district-4/d4-news/2026-12-17-us101-sr1-connector-ramp-king-tides",
+  "sourceTitle": "Caltrans District 4, Dec 17, 2026",
+  "region": "north-bay"
+ },
+ {
+  "name": "Corte Madera Creek at Ross",
+  "lng": -122.55631,
+  "lat": 37.96269,
+  "why": "Even less severe storms make Corte Madera and Ross creeks rise and cause local flooding.",
+  "source": "https://www.townofrossca.gov/emergencyservices/page/flood-information",
+  "sourceTitle": "Town of Ross, Flood Information",
+  "region": "north-bay"
+ },
+ {
+  "name": "Downtown San Anselmo (creek bridge)",
+  "lng": -122.56121,
+  "lat": 37.97108,
+  "why": "A downtown bridge has contributed to creek flooding for decades; downtown San Anselmo floods in big storms.",
+  "source": "https://localnewsmatters.org/2026/10/29/san-anselmo-flooding-el-nino-winter/",
+  "sourceTitle": "Local News Matters, Oct 29, 2026",
+  "region": "north-bay"
+ },
+ {
+  "name": "Golden Hind Passage (Corte Madera)",
+  "lng": -122.50217,
+  "lat": 37.92348,
+  "why": "Street floods during king tides, including Nov 24, 2026.",
+  "source": "https://localnewsmatters.org/2026/12/10/marin-county-offering-free-prefilled-sandbags-ahead-of-christmas-king-tides-winter-storms/",
+  "sourceTitle": "Local News Matters / Bay City News, Dec 10, 2026",
+  "region": "north-bay"
+ },
+ {
+  "name": "Highway 37 at Novato Creek (Novato)",
+  "lng": -122.51121,
+  "lat": 38.10513,
+  "why": "Flood-prone stretch of Highway 37 between US-101 and Atherton Avenue; closes when Novato Creek overtops.",
+  "source": "https://mtc.ca.gov/planning/resilience/state-route-37",
+  "sourceTitle": "Metropolitan Transportation Commission, State Route 37",
+  "region": "north-bay"
+ },
+ {
+  "name": "Lower Mill Street (Guerneville)",
+  "lng": -123.00122,
+  "lat": 38.50531,
+  "why": "Lower Mill Street floods at Russian River flood stage of 32 feet, per NWS impacts.",
+  "source": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=GUEC1",
+  "sourceTitle": "NWS CNRFC, Russian River at Guerneville",
+  "region": "north-bay"
+ },
+ {
+  "name": "Downtown Petaluma (Petaluma River)",
+  "lng": -122.63647,
+  "lat": 38.23258,
+  "why": "Downtown area next to the river has flooded many times in the past.",
+  "source": "https://petalumawetlands.org/flooding/",
+  "sourceTitle": "Petaluma Wetlands Alliance, Flooding",
+  "region": "north-bay"
+ },
+ {
+  "name": "Soscol Avenue corridor (Napa)",
+  "lng": -122.28246,
+  "lat": 38.2987,
+  "why": "At 29 feet on the Napa River the Soscol corridor floods; major flooding near Lincoln Avenue at 28.",
+  "source": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=APCC1",
+  "sourceTitle": "NWS CNRFC, Napa River at Napa",
+  "region": "north-bay"
+ },
+ {
+  "name": "Alamo Creek neighborhoods (Vacaville)",
+  "lng": -121.98161,
+  "lat": 38.33905,
+  "why": "Alamo Creek flooded into nearby neighborhoods in January 2023.",
+  "source": "https://www.cbsnews.com/amp/sacramento/news/vacaville-braces-for-more-rain-following-floodwaters-from-creek",
+  "sourceTitle": "CBS Sacramento, Jan 9, 2023",
+  "region": "north-bay"
+ }
+]

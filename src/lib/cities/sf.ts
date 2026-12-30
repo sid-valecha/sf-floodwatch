@@ -20,7 +20,7 @@ export const SF: CityConfig = {
   shortName: "SF",
   title: "SF Flood Watch",
   description: "Live map of San Francisco flood reports and flood risk during the storm.",
-  path: "/",
+  path: "/sf",
   dataDir: "/data",
   map: {
     center: [-122.437, 37.765],

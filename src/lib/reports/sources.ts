@@ -18,6 +18,8 @@ export interface ReportsCity {
   /** All points to check when one is not enough (a large city). Defaults to [nwsPoint]. */
   nwsPoints?: string[];
   neighborhoods: string[];
+  /** The same names grouped by area, for the prompt. */
+  areas?: Record<string, string[]>;
 }
 
 export interface XReadOptions {

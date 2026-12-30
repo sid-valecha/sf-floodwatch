@@ -1,5 +1,7 @@
 // Shared types. Every item on the map belongs to exactly one information kind,
 // and the UI keeps the three visually distinct.
+import type { PlaceRegion } from "./cities/regions";
+
 export type InfoKind = "observed" | "official" | "modeled";
 
 export type Severity = "low" | "med" | "high";
@@ -18,6 +20,8 @@ export interface Report {
   summary: string;
   severity: Severity;
   neighborhood: string;
+  /** Bay Area region. Set on seeded news items; X reports get it from their neighborhood. */
+  region?: PlaceRegion;
   crossStreet: string | null;
   locationEvidence: LocationEvidence;
   /** Grok's own words about how it located the post, e.g. "image: street sign" */

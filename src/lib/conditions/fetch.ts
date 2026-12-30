@@ -79,7 +79,7 @@ interface Period {
 }
 
 async function fetchHourly(city: ServerCity): Promise<HourlyPoint[]> {
-  const pt = await getJSON<{ properties: { forecastHourly: string } }>(`https://api.weather.gov/points/${city.nwsPoints[0]}`);
+  const pt = await getJSON<{ properties: { forecastHourly: string } }>(`https://api.weather.gov/points/${city.forecastPoint ?? city.nwsPoints[0]}`);
   const fc = await getJSON<{ properties: { periods: Period[] } }>(pt.properties.forecastHourly);
   const now = Date.now();
   return fc.properties.periods

@@ -38,7 +38,7 @@ async function toReport(
   let point: [number, number] | null = null;
   let approximate = false;
   let locationEvidence = evidence(x.location_evidence);
-  if (x.cross_street && allowGeocode) point = await geocode(x.cross_street, signal, cityId);
+  if (x.cross_street && allowGeocode) point = await geocode(x.cross_street, signal, cityId, neighborhood);
   if (!point) {
     point = centroidPoint(neighborhood, post.id, cityId);
     approximate = true;
@@ -78,7 +78,7 @@ export async function placeItems(city: ReportsCity, posts: RawPost[], items: Ext
     const post = byId.get(x.post_id);
     if (!post) continue;
     let allow = !signal?.aborted;
-    if (allow && x.cross_street && !isGeocodeCached(x.cross_street, city.id)) {
+    if (allow && x.cross_street && !isGeocodeCached(x.cross_street, city.id, x.neighborhood ?? undefined)) {
       allow = lookups < MAX_GEOCODES;
       if (allow) lookups++;
     }

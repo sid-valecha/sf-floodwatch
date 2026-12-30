@@ -1,3 +1,5 @@
+import type { PlaceRegion } from "../cities/regions";
+
 export interface NwsAlert {
   /** NWS alert id; used to de-duplicate alerts seen from several points. */
   id?: string;
@@ -61,5 +63,7 @@ export interface RoadIncident {
   latestDetail?: string;
   /** Containing neighborhood (point-in-polygon, set server-side); null if outside all. */
   neighborhood: string | null;
+  /** Bay Area region (by county), set by /api/live. */
+  region?: PlaceRegion;
   url: string;
 }

@@ -31,3 +31,8 @@ body {
   to { transform: none; opacity: 1; }
 }
 .fw-sheet { animation: fw-slide 0.22s ease-out; }
+/* Keep map buttons and attribution above the region tab bar. */
+.maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-bottom-left {
+  bottom: calc(3.5rem + env(safe-area-inset-bottom)) !important;
+}

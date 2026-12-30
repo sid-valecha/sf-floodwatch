@@ -126,13 +126,15 @@ export function parseChpFlooding(
 
 // Neighborhood polygons, cached per file (one per city).
 const nhoodsCache = new Map<string, Promise<NhoodFeature[]>>();
-// Literal path segments (not a variable) so the bundler traces only these two files.
+// Literal path segments (not a variable) so the bundler traces only these files.
 const readNeighborhoods = (id: string) =>
   id === "la"
     ? readFile(path.join(process.cwd(), "public", "data", "la", "neighborhoods.geojson"), "utf8")
-    : readFile(path.join(process.cwd(), "public", "data", "neighborhoods.geojson"), "utf8");
+    : id === "sf"
+      ? readFile(path.join(process.cwd(), "public", "data", "neighborhoods.geojson"), "utf8")
+      : readFile(path.join(process.cwd(), "public", "data", "bay", "neighborhoods.geojson"), "utf8");
 function loadNeighborhoods(id: string): Promise<NhoodFeature[]> {
-  const file = id;
+  const file = id === "sf" || id === "la" ? id : "bay";
   let p = nhoodsCache.get(file);
   if (!p) {
     p = readNeighborhoods(id)
@@ -156,4 +158,13 @@ export async function fetchChpFlooding(city: ServerCity = getServerCity("sf")): 
   if (!res.ok) throw new Error(`CHP ${res.status}`);
   const [xml, nhoods] = await Promise.all([res.text(), loadNeighborhoods(city.id)]);
   return parseChpFlooding(xml, (lng, lat) => findNeighborhood(lng, lat, nhoods), city.chp);
+}
+
+/** CHP often opens several logs for one spot (a crash and the flooding behind it): keep the newest per location. Input is newest first. */
+export function newestPerPlace<T extends Pick<RoadIncident, "location" | "lng" | "lat">>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.filter((i) => {
+    const k = `${i.location.toLowerCase()}|${i.lng.toFixed(3)}|${i.lat.toFixed(3)}`;
+    return seen.has(k) ? false : (seen.add(k), true);
+  });
 }

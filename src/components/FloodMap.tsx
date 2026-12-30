@@ -5,17 +5,19 @@ import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef } from "react";
 import type { CityConfig } from "@/lib/cities";
+import { PLACE_REGIONS, getRegion, type RegionId } from "@/lib/cities/regions";
+import { gaugeRank, type RiverGauge } from "@/lib/conditions/gauges";
 import { freshnessOpacity } from "@/lib/freshness";
 import type { Report } from "@/lib/types";
 import type { RoadIncident } from "@/lib/conditions/types";
 
-export type LayerKey = "sfpuc" | "fema" | "hotspots" | "reports" | "radar" | "alerts" | "drains" | "sandbags" | "chp";
+export type LayerKey = "sfpuc" | "fema" | "hotspots" | "reports" | "radar" | "alerts" | "drains" | "sandbags" | "chp" | "gauges";
 export type LayerVisibility = Record<LayerKey, boolean>;
 
 // Map-layer ids grouped by toggle key.
 const LAYER_IDS: Record<LayerKey, string[]> = {
   sfpuc: ["sfpuc-fill", "sfpuc-line"],
-  fema: ["fema-fill", "fema-line"],
+  fema: PLACE_REGIONS.flatMap((r) => [`fema-fill-${r}`, `fema-line-${r}`]),
   hotspots: ["hotspots-halo", "hotspots-dot"],
   reports: ["reports-halo", "reports-dot"],
   radar: ["radar"],
@@ -23,6 +25,7 @@ const LAYER_IDS: Record<LayerKey, string[]> = {
   drains: ["drains-dot"],
   sandbags: ["sandbags-dot"],
   chp: ["chp-ring", "chp-dot"],
+  gauges: ["gauges-dot"],
 };
 
 // Visual language: MODELED = cyan/blue fills, OFFICIAL = amber, OBSERVED = hot pink pins.
@@ -50,6 +53,10 @@ interface Props {
   sandbagSites: { id: string; lng: number; lat: number }[];
   roadIncidents: RoadIncident[];
   onSelectChp: (id: string) => void;
+  gauges: RiverGauge[];
+  onSelectGauge: (id: string) => void;
+  /** Region the map frames; `key` changes when the tab is tapped again. */
+  frame: { region: RegionId; key: number };
   onSelectSandbag: (id: string) => void;
   onSelectReport: (r: Report) => void;
   onSelectNeighborhood: (name: string, lngLat: [number, number]) => void;
@@ -92,18 +99,22 @@ export default function FloodMap(props: Props) {
     const map = new maplibregl.Map({
       container: container.current,
       style: STYLE,
-      center: city.map.center,
-      zoom: city.map.zoom,
+      bounds: getRegion(latest.current.frame.region).bounds,
+      fitBoundsOptions: { padding: framePadding() },
       minZoom: city.map.minZoom,
       maxBounds: city.map.maxBounds,
       attributionControl: { compact: true },
     });
     mapRef.current = map;
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+    // Phones pinch to zoom; buttons only where there is a mouse.
+    if (window.matchMedia("(pointer: fine)").matches) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
     map.addControl(
       new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }),
       "bottom-right",
     );
+
+    // The credit starts expanded and would cover the disclaimer on a phone: start it as the (i) button.
+    map.once("load", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
 
     map.on("load", () => {
       // Insert data layers under the basemap labels so street names stay readable.
@@ -134,29 +145,43 @@ export default function FloodMap(props: Props) {
         paint: { "line-color": "#ffffff", "line-width": 2 },
       });
 
-      // MODELED: FEMA coastal (bay/ocean) hazard.
-      map.addSource("fema", { type: "geojson", data: `${city.dataDir}/fema-flood.geojson` });
-      map.addLayer(
-        {
-          id: "fema-fill",
-          type: "fill",
-          source: "fema",
-          paint: {
-            "fill-color": ["match", ["get", "risk"], "high", COLORS.modeledStrong, "#1e3a8a"],
-            "fill-opacity": ["match", ["get", "risk"], "high", 0.45, 0.25],
-          },
-        },
-        firstSymbol,
-      );
-      map.addLayer(
-        {
-          id: "fema-line",
-          type: "line",
-          source: "fema",
-          paint: { "line-color": COLORS.modeledStrong, "line-width": 0.6, "line-opacity": 0.6 },
-        },
-        firstSymbol,
-      );
+      // MODELED: FEMA flood zones. One file per region, loaded when its tab is chosen or it is in view zoomed in,
+      // so a phone on cellular never downloads all five.
+      const addFema = () => {
+        const v = map.getBounds();
+        const zoomedIn = map.getZoom() >= 10;
+        const chosen = latest.current.frame.region;
+        for (const r of PLACE_REGIONS) {
+          const src = `fema-${r}`;
+          const [[w, s], [e, n]] = getRegion(r).bounds;
+          if (map.getSource(src)) continue;
+          if (r !== chosen && (!zoomedIn || v.getWest() > e || v.getEast() < w || v.getSouth() > n || v.getNorth() < s)) continue;
+          map.addSource(src, { type: "geojson", data: `${city.dataDir}/fema-${r}.geojson` });
+          const below = map.getLayer("sfpuc-fill") ? "sfpuc-fill" : firstSymbol;
+          map.addLayer(
+            {
+              id: `fema-fill-${r}`,
+              type: "fill",
+              source: src,
+              paint: {
+                "fill-color": ["match", ["get", "risk"], "high", COLORS.modeledStrong, "#1e3a8a"],
+                "fill-opacity": ["match", ["get", "risk"], "high", 0.4, 0.25],
+              },
+            },
+            below,
+          );
+          map.addLayer(
+            {
+              id: `fema-line-${r}`,
+              type: "line",
+              source: src,
+              paint: { "line-color": COLORS.modeledStrong, "line-width": 0.6, "line-opacity": 0.6 },
+            },
+            below,
+          );
+          applyVisibility(map, latest.current.visibility);
+        }
+      };
 
       // MODELED: SFPUC 100-year storm runoff risk zone (San Francisco only).
       if (city.layers.sfpuc) {
@@ -187,13 +212,13 @@ export default function FloodMap(props: Props) {
         id: "alerts-fill",
         type: "fill",
         source: "alerts",
-        paint: { "fill-color": COLORS.official, "fill-opacity": 0.12 },
+        paint: { "fill-color": COLORS.official, "fill-opacity": 0.08 },
       });
       map.addLayer({
         id: "alerts-line",
         type: "line",
         source: "alerts",
-        paint: { "line-color": COLORS.official, "line-width": 2, "line-dasharray": [2, 2] },
+        paint: { "line-color": COLORS.official, "line-width": 1.2, "line-opacity": 0.8, "line-dasharray": [2, 2] },
       });
 
       // MODELED: hand-placed hotspots (coastal for SF; known flood spots with a source for LA).
@@ -211,12 +236,14 @@ export default function FloodMap(props: Props) {
       map.addLayer({
         id: "hotspots-halo",
         type: "circle",
+        minzoom: 9.5,
         source: "hotspots",
         paint: { "circle-radius": 14, "circle-color": COLORS.modeled, "circle-opacity": 0.15 },
       });
       map.addLayer({
         id: "hotspots-dot",
         type: "circle",
+        minzoom: 9.5,
         source: "hotspots",
         paint: {
           "circle-radius": 5,
@@ -259,6 +286,7 @@ export default function FloodMap(props: Props) {
         {
           id: "sandbags-dot",
           type: "circle",
+          minzoom: 9.5,
           source: "sandbags",
           paint: {
             "circle-radius": 8,
@@ -302,15 +330,34 @@ export default function FloodMap(props: Props) {
         "reports-halo",
       );
 
+      // OFFICIAL: river gauges near or above flood stage. Bigger and darker = higher category.
+      map.addSource("gauges", { type: "geojson", data: gaugesToGeoJSON(latest.current.gauges) });
+      map.addLayer(
+        {
+          id: "gauges-dot",
+          type: "circle",
+          source: "gauges",
+          paint: {
+            "circle-radius": ["match", ["get", "rank"], 4, 11, 3, 9.5, 2, 8, 6],
+            "circle-color": ["match", ["get", "rank"], 4, "#c2410c", 3, "#ea580c", 2, "#f59e0b", "#fde68a"],
+            "circle-stroke-color": "#e0f2fe",
+            "circle-stroke-width": 2,
+          },
+        },
+        "reports-halo",
+      );
+
       loaded.current = true;
       applyAll(map, latest.current);
+      addFema();
+      map.on("moveend", addFema);
 
       // MODELED: storm drains. Fetched lazily, only once the user zooms in close,
       // so phones don't download it at the city view.
       const addDrains = () => {
         if (!city.layers.drains) return;
         if (map.getSource("drains")) return;
-        map.addSource("drains", { type: "geojson", data: `${city.dataDir}/storm-drains.geojson` });
+        map.addSource("drains", { type: "geojson", data: "/data/storm-drains.geojson" });
         // Sit below hotspots and report pins.
         const beforeId = map.getLayer("hotspots-halo") ? "hotspots-halo" : map.getLayer("reports-halo") ? "reports-halo" : undefined;
         map.addLayer({
@@ -328,17 +375,15 @@ export default function FloodMap(props: Props) {
         }, beforeId);
         applyVisibility(map, latest.current.visibility);
       };
-      if (!city.layers.drains) {
-        // No storm-drain file for this city: nothing to load.
-      } else if (map.getZoom() >= 14.5) addDrains();
-      else {
-        const onZoom = () => {
-          if (map.getZoom() < 14.5) return;
-          map.off("zoom", onZoom);
-          addDrains();
-        };
-        map.on("zoom", onZoom);
-      }
+      // San Francisco is the only place with a storm-drain file (2.5 MB): load it only when zoomed in there.
+      const onDrainMove = () => {
+        const c = map.getCenter();
+        const [[w, s], [e, n]] = getRegion("sf").bounds;
+        if (map.getZoom() < 14.5 || c.lng < w || c.lng > e || c.lat < s || c.lat > n) return;
+        map.off("moveend", onDrainMove);
+        addDrains();
+      };
+      if (city.layers.drains) map.on("moveend", onDrainMove);
     });
 
     // Report pins win over neighborhoods; neighborhoods open the risk card.
@@ -348,7 +393,7 @@ export default function FloodMap(props: Props) {
           [e.point.x - 10, e.point.y - 10],
           [e.point.x + 10, e.point.y + 10],
         ],
-        { layers: ["reports-dot", "chp-ring", "chp-dot", "sandbags-dot", "hotspots-dot"].filter((id) => map.getLayer(id)) },
+        { layers: ["reports-dot", "chp-ring", "chp-dot", "gauges-dot", "sandbags-dot", "hotspots-dot"].filter((id) => map.getLayer(id)) },
       );
       const rep = hits.find((h) => h.layer.id === "reports-dot");
       if (rep) {
@@ -357,6 +402,8 @@ export default function FloodMap(props: Props) {
       }
       const chp = hits.find((h) => h.layer.id === "chp-ring" || h.layer.id === "chp-dot");
       if (chp) return latest.current.onSelectChp(String(chp.properties.id));
+      const ga = hits.find((h) => h.layer.id === "gauges-dot");
+      if (ga) return latest.current.onSelectGauge(String(ga.properties.id));
       const sb = hits.find((h) => h.layer.id === "sandbags-dot");
       if (sb) return latest.current.onSelectSandbag(String(sb.properties.id));
       const hs = hits.find((h) => h.layer.id === "hotspots-dot");
@@ -391,7 +438,7 @@ export default function FloodMap(props: Props) {
   }, []);
 
   // Separate effects so setData only runs when its own input changes.
-  const { reports, alertsGeoJSON, radarTileUrl, visibility, selectedNhood, sandbagSites, roadIncidents } = props;
+  const { reports, alertsGeoJSON, radarTileUrl, visibility, selectedNhood, sandbagSites, roadIncidents, gauges, frame } = props;
   useEffect(() => {
     const map = mapRef.current;
     if (map && loaded.current) applySelected(map, selectedNhood);
@@ -408,6 +455,17 @@ export default function FloodMap(props: Props) {
     const map = mapRef.current;
     if (map && loaded.current) applyChp(map, roadIncidents);
   }, [roadIncidents]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (map && loaded.current) applyGauges(map, gauges);
+  }, [gauges]);
+  // Tab change (or a second tap on the same tab): frame that region. The first frame comes from the constructor.
+  const framed = useRef(frame.key);
+  useEffect(() => {
+    if (framed.current === frame.key) return;
+    framed.current = frame.key;
+    mapRef.current?.fitBounds(getRegion(frame.region).bounds, { padding: framePadding(), duration: 900 });
+  }, [frame]);
   useEffect(() => {
     const map = mapRef.current;
     if (map && loaded.current) applyAlerts(map, alertsGeoJSON);
@@ -470,7 +528,28 @@ function applyChp(map: MLMap, items: RoadIncident[]) {
   (map.getSource("chp") as GeoJSONSource | undefined)?.setData(chpToGeoJSON(items));
 }
 
+function gaugesToGeoJSON(items: RiverGauge[]): GeoJSON.FeatureCollection {
+  return {
+    type: "FeatureCollection",
+    features: items.map((g) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [g.lng, g.lat] },
+      properties: { id: g.id, rank: gaugeRank(g.category) },
+    })),
+  };
+}
+
+function applyGauges(map: MLMap, items: RiverGauge[]) {
+  (map.getSource("gauges") as GeoJSONSource | undefined)?.setData(gaugesToGeoJSON(items));
+}
+
+/** Room for the header and the bottom bar, so a region is framed in the visible part of a phone screen. */
+function framePadding() {
+  return { top: 130, bottom: 150, left: 14, right: 14 };
+}
+
 function applyAll(map: MLMap, p: Props) {
+  applyGauges(map, p.gauges);
   applyChp(map, p.roadIncidents);
   applySandbags(map, p.sandbagSites);
   applySelected(map, p.selectedNhood);

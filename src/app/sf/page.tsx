@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
 import MapApp from "@/components/MapApp";
-import { getCity } from "@/lib/cities";
+import { getRegion } from "@/lib/cities/regions";
+import { pageMetadata } from "@/lib/metadata";
 
-const city = getCity("sf");
-export const metadata: Metadata = { title: city.title, description: city.description };
+export const metadata = pageMetadata(getRegion("sf"));
 
-export default function SfPage() {
-  return <MapApp key="sf" city={city} />;
+export default function RegionPage() {
+  return <MapApp initialRegion="sf" />;
 }

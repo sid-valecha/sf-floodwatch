@@ -26,7 +26,15 @@ const cache = new Map<string, Entry<Cached>>();
 const inflight = new Map<string, Promise<void>>();
 
 /** Cities with a transit source. */
-const HAS_TRANSIT: Record<ServerCityId, boolean> = { sf: true, la: false };
+const HAS_TRANSIT: Record<ServerCityId, boolean> = {
+  bay: true,
+  sf: true,
+  peninsula: true,
+  "south-bay": true,
+  "east-bay": true,
+  "north-bay": true,
+  la: false,
+};
 
 function refresh(id: string, deps: TransitDeps): Promise<void> {
   return once(inflight, id, () =>

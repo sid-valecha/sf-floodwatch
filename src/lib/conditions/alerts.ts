@@ -23,6 +23,8 @@ export interface MergedAlerts {
  * alerts that have a polygon touching the box; area-wide alerts still come from the points.
  */
 export function parseLookup(l: string): { query: string; box: Box | null } {
+  // Several county/forecast zones in one request; area-wide alerts and polygons are both kept.
+  if (/^zones:[A-Z]{3}\d{3}(,[A-Z]{3}\d{3})*$/.test(l)) return { query: `zone=${l.slice(6)}`, box: null };
   const m = /^zone:([A-Z]{3}\d{3})@(.+)$/.exec(l);
   if (!m) return { query: `point=${l}`, box: null };
   return { query: `zone=${m[1]}`, box: m[2].split(",").map(Number) as unknown as Box };

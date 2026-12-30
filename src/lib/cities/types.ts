@@ -3,7 +3,9 @@
 import type { Hotspot } from "../types";
 import type { SandbagSite } from "../resources";
 
-export type CityId = "sf" | "la";
+import type { RegionId } from "./regions";
+
+export type CityId = RegionId | "la";
 
 export interface HelpLink {
   label: string;

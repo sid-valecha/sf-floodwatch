@@ -1,0 +1,402 @@
+{
+ "peninsula": {
+  "alerts": {
+   "text": "San Mateo County sends storm and flood alerts by text, call and email through SMC Alert; Genasys Protect shows evacuation zones but is not an alert system.",
+   "actions": [
+    {
+     "label": "SMC Alert sign-up ↗",
+     "url": "https://www.smcgov.org/dem/smc-alert"
+    },
+    {
+     "label": "Genasys Protect zones ↗",
+     "url": "https://www.smcgov.org/dem/genasys-zonehaven"
+    }
+   ]
+  },
+  "report": {
+   "phone": "650-363-4100",
+   "phoneNote": "San Mateo County Public Works 24-hour line, for unincorporated areas only. In the 20 cities, call your city public works.",
+   "page": "https://www.smcgov.org/publicworks/storm-preparedness",
+   "onlineLabel": "County storm page ↗",
+   "buttonLabel": "Public Works ↗",
+   "emergency": "Call 911 if life or property is in danger."
+  },
+  "sandbags": {
+   "text": "Unincorporated San Mateo County: free pre-made sandbags (limit 15 per winter season, residents only) at the Princeton, Grant (reservation required), La Honda and Pescadero yards, plus 24/7 bulk sand and empty bags to fill yourself. Cities run their own sites.",
+   "links": [
+    {
+     "label": "County sandbag page ↗",
+     "url": "https://www.smcgov.org/publicworks/sandbags"
+    },
+    {
+     "label": "2026 sandbag locations ↗",
+     "url": "https://www.smcgov.org/media/161440/download?inline"
+    }
+   ]
+  },
+  "extras": [
+   {
+    "lead": "Flood agency.",
+    "text": "OneShoreline covers Colma, San Bruno and San Francisquito creeks and the coast.",
+    "link": {
+     "label": "OneShoreline ↗",
+     "url": "https://www.oneshoreline.org/"
+    }
+   },
+   {
+    "lead": "Winter prep.",
+    "text": "County storm checklist, flood insurance and SMC Alert info.",
+    "link": {
+     "label": "Winter weather prep ↗",
+     "url": "https://www.smcgov.org/dem/winter-weather-preparedness"
+    }
+   },
+   {
+    "lead": "River forecasts.",
+    "text": "NWS river guidance for nearby Bay Area creeks and rivers.",
+    "link": {
+     "label": "NWS CNRFC ↗",
+     "url": "https://www.cnrfc.noaa.gov/"
+    }
+   },
+   {
+    "lead": "Power.",
+    "text": "Report downed lines or outages to PG&E (800) 743-5000, or 911 if dangerous.",
+    "link": {
+     "label": "PG&E outage map ↗",
+     "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+    }
+   }
+  ],
+  "maps": [
+   {
+    "label": "Genasys Protect evacuation zones ↗",
+    "url": "https://www.smcgov.org/dem/genasys-zonehaven"
+   },
+   {
+    "label": "NWS Bay Area alerts ↗",
+    "url": "https://www.weather.gov/mtr/"
+   },
+   {
+    "label": "PG&E outage map ↗",
+    "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+   }
+  ]
+ },
+ "south-bay": {
+  "alerts": {
+   "text": "Santa Clara County sends emergency alerts through AlertSCC; Valley Water posts creek and flood monitoring updates on its alerts page.",
+   "actions": [
+    {
+     "label": "AlertSCC sign-up ↗",
+     "url": "https://oem.santaclaracounty.gov/sign-up-for-alerts"
+    },
+    {
+     "label": "Valley Water flood update ↗",
+     "url": "https://www.valleywater.org/alert/ValleyWaterismonitoringhightidesandrainduringChristmasweek"
+    }
+   ]
+  },
+  "report": {
+   "phone": "408-630-2378",
+   "phoneNote": "Valley Water hotline for creek blockages and debris. Street flooding and storm drains go to your city public works (San Jose, Palo Alto and others).",
+   "page": "https://www.valleywater.org/flooding-safety/flood-ready/report-creek-blockages-local-flooding",
+   "onlineLabel": "Report creek blockage ↗",
+   "buttonLabel": "Valley Water report ↗",
+   "emergency": "Call 911 if life or property is in danger."
+  },
+  "sandbags": {
+   "text": "Valley Water offers free filled sandbags Nov 1 to Apr 15 at Alviso, Morgan Hill, Palo Alto Air Terminal and two San Jose sites; during storms sites may only stock sand and empty bags, so bring a shovel. Some city sites ask for proof of residency.",
+   "links": [
+    {
+     "label": "Valley Water sandbag sites ↗",
+     "url": "https://www.valleywater.org/floodready/sandbags"
+    },
+    {
+     "label": "Get flood ready ↗",
+     "url": "https://www.valleywater.org/floodready"
+    }
+   ]
+  },
+  "extras": [
+   {
+    "lead": "Creek gauges.",
+    "text": "Valley Water ALERT rain and creek level sensors on a live map.",
+    "link": {
+     "label": "Surface water data portal ↗",
+     "url": "https://alert.valleywater.org/?p=map"
+    }
+   },
+   {
+    "lead": "Flood update.",
+    "text": "Valley Water's high tide and rain monitoring notice.",
+    "link": {
+     "label": "Flood monitoring update ↗",
+     "url": "https://www.valleywater.org/alert/ValleyWaterismonitoringhightidesandrainduringChristmasweek"
+    }
+   },
+   {
+    "lead": "River forecasts.",
+    "text": "NWS stage guidance for Coyote Creek and the Guadalupe River.",
+    "link": {
+     "label": "Coyote Creek forecast ↗",
+     "url": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=CYEC1"
+    }
+   },
+   {
+    "lead": "Power.",
+    "text": "Outages and restoration estimates.",
+    "link": {
+     "label": "PG&E outage map ↗",
+     "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+    }
+   }
+  ],
+  "maps": [
+   {
+    "label": "Valley Water gauge map ↗",
+    "url": "https://alert.valleywater.org/?p=map"
+   },
+   {
+    "label": "NWS Bay Area alerts ↗",
+    "url": "https://www.weather.gov/mtr/"
+   },
+   {
+    "label": "PG&E outage map ↗",
+    "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+   }
+  ]
+ },
+ "east-bay": {
+  "alerts": {
+   "text": "Alameda County sends emergency alerts through AC Alert and Contra Costa County through its Community Warning System (CWS).",
+   "actions": [
+    {
+     "label": "AC Alert sign-up ↗",
+     "url": "https://www.acalert.org"
+    },
+    {
+     "label": "Contra Costa CWS alerts ↗",
+     "url": "https://cwsalerts.com/"
+    }
+   ]
+  },
+  "report": {
+   "phone": "510-670-5500",
+   "phoneNote": "Alameda County Public Works, unincorporated areas only. Oakland: 311 or 510-615-5566. Other cities and Contra Costa: your city or county public works.",
+   "page": "https://www.acpwa.org/prepare-for-winter-storms/",
+   "onlineLabel": "Report storm hazards ↗",
+   "buttonLabel": "Alameda County storm page ↗",
+   "emergency": "Call 911 if life or property is in danger."
+  },
+  "sandbags": {
+   "text": "Alameda County: free sandbags, 5 per household, unincorporated residents only, 24/7 at Hayward, Dublin, Castro Valley and Sunol sites; bring a shovel. Contra Costa County: free sand and bags at county stations, bring a shovel. Cities run their own sites.",
+   "links": [
+    {
+     "label": "Alameda County sandbags ↗",
+     "url": "https://www.acpwa.org/prepare-for-winter-storms/"
+    },
+    {
+     "label": "Contra Costa sandbags ↗",
+     "url": "https://www.contracosta.ca.gov/sandbags"
+    },
+    {
+     "label": "Cal OES sandbag list ↗",
+     "url": "https://news.caloes.ca.gov/where-you-can-find-sandbags-in-your-county-2/"
+    }
+   ]
+  },
+  "extras": [
+   {
+    "lead": "Roads.",
+    "text": "Alameda County road closure status.",
+    "link": {
+     "label": "Road closures ↗",
+     "url": "https://www.acpwa.org/about-us/road-closures-status/"
+    }
+   },
+   {
+    "lead": "Creek gauges.",
+    "text": "Zone 7 StreamTracker covers Tri-Valley creeks.",
+    "link": {
+     "label": "Zone 7 StreamTracker ↗",
+     "url": "https://www.zone7waterca.gov/post/streamtracker-water-level-monitoring-center"
+    }
+   },
+   {
+    "lead": "Flood agency.",
+    "text": "Alameda County Flood Control District channels, pumps and watersheds.",
+    "link": {
+     "label": "ACFC District ↗",
+     "url": "https://acfloodcontrol.org/"
+    }
+   },
+   {
+    "lead": "Power.",
+    "text": "PG&E outage map; report outages at 1-800-743-5002.",
+    "link": {
+     "label": "PG&E outage map ↗",
+     "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+    }
+   }
+  ],
+  "maps": [
+   {
+    "label": "Alameda County road closures ↗",
+    "url": "https://www.acpwa.org/about-us/road-closures-status/"
+   },
+   {
+    "label": "NWS Bay Area alerts ↗",
+    "url": "https://www.weather.gov/mtr/"
+   },
+   {
+    "label": "PG&E outage map ↗",
+    "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+   }
+  ]
+ },
+ "north-bay": {
+  "alerts": {
+   "text": "Marin uses AlertMarin, Sonoma uses SoCo Alert, Solano uses Alert Solano, and Napa County posts alerts on its county site.",
+   "actions": [
+    {
+     "label": "AlertMarin sign-up ↗",
+     "url": "https://emergency.marincounty.gov/pages/alertmarin"
+    },
+    {
+     "label": "SoCo Alert sign-up ↗",
+     "url": "https://socoemergency.org/get-ready/sign-up/"
+    },
+    {
+     "label": "Alert Solano ↗",
+     "url": "https://www.solanocounty.gov/government/office-emergency-services/alert-solano"
+    },
+    {
+     "label": "Napa County ↗",
+     "url": "https://www.napacounty.gov/"
+    }
+   ]
+  },
+  "report": {
+   "phone": null,
+   "phoneNote": "No single number. Sonoma: 2-1-1 for questions. Elsewhere, your city or county public works.",
+   "page": "https://socoemergency.org/emergency/flooding/",
+   "onlineLabel": "Sonoma flood page ↗",
+   "buttonLabel": "Sonoma flood page ↗",
+   "emergency": "Call 911 if life or property is in danger."
+  },
+  "sandbags": {
+   "text": "Sonoma and Solano run self-fill sand and sandbag sites (bring a shovel; take only what you need). Marin's free prefilled sandbag events on Dec 12-13 are over; county self-service sand and bags remain, supplies vary. Napa sites are on the county site.",
+   "links": [
+    {
+     "label": "Sonoma sandbag sites ↗",
+     "url": "https://socoemergency.org/emergency/flooding/sandbags/"
+    },
+    {
+     "label": "Solano sandbag sites ↗",
+     "url": "https://www.solanocounty.gov/government/office-emergency-services/respond-during-emergency/sand-sandbag-information"
+    },
+    {
+     "label": "Marin sandbag sites ↗",
+     "url": "https://emergency.marincounty.gov/find-emergency-sandbags"
+    },
+    {
+     "label": "Cal OES sandbag list ↗",
+     "url": "https://news.caloes.ca.gov/where-you-can-find-sandbags-in-your-county-2/"
+    }
+   ]
+  },
+  "extras": [
+   {
+    "lead": "Flooding.",
+    "text": "Sonoma County flood alerts and river updates.",
+    "link": {
+     "label": "Sonoma flooding page ↗",
+     "url": "https://socoemergency.org/emergency/flooding/"
+    }
+   },
+   {
+    "lead": "Evacuations.",
+    "text": "Sonoma evacuation and storm conditions map with stream gauges, road closures and evacuations.",
+    "link": {
+     "label": "Storm conditions map ↗",
+     "url": "https://experience.arcgis.com/experience/af007c75b9f544f9b8e1c770e9cb4abb"
+    }
+   },
+   {
+    "lead": "Know your zone.",
+    "text": "Look up your Sonoma evacuation zone by address.",
+    "link": {
+     "label": "Zone lookup ↗",
+     "url": "https://socoemergency.org/get-ready/evacuation-map/"
+    }
+   },
+   {
+    "lead": "Roads.",
+    "text": "Sonoma County road closures and delays.",
+    "link": {
+     "label": "Road closures ↗",
+     "url": "https://roadclosures-sonomacounty.hub.arcgis.com/"
+    }
+   },
+   {
+    "lead": "Creek gauges.",
+    "text": "Ross Valley creek levels and cameras (Marin).",
+    "link": {
+     "label": "Ross Valley creek levels ↗",
+     "url": "https://www.rossvalleyfire.gov/creek-levels-floods"
+    }
+   },
+   {
+    "lead": "Creek gauges.",
+    "text": "Solano County Water Agency live rain, stream and lake gauges.",
+    "link": {
+     "label": "SCWA flood map ↗",
+     "url": "https://www.scwamonitoring.com/floodmap/index.htm"
+    }
+   },
+   {
+    "lead": "River forecasts.",
+    "text": "NWS stage guidance for the Russian River at Guerneville and the Napa River.",
+    "link": {
+     "label": "Russian River forecast ↗",
+     "url": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=GUEC1"
+    }
+   },
+   {
+    "lead": "Shelter.",
+    "text": "Solano warming centers list.",
+    "link": {
+     "label": "Solano warming centers ↗",
+     "url": "https://www.solanocounty.gov/government/office-emergency-services/respond-during-emergency/coolingwarming-centers"
+    }
+   },
+   {
+    "lead": "Power.",
+    "text": "PG&E outage map.",
+    "link": {
+     "label": "PG&E outage map ↗",
+     "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+    }
+   }
+  ],
+  "maps": [
+   {
+    "label": "Sonoma storm conditions map ↗",
+    "url": "https://experience.arcgis.com/experience/af007c75b9f544f9b8e1c770e9cb4abb"
+   },
+   {
+    "label": "Napa River forecast ↗",
+    "url": "https://www.cnrfc.noaa.gov/graphicalRVF.php?id=APCC1"
+   },
+   {
+    "label": "NWS Bay Area alerts ↗",
+    "url": "https://www.weather.gov/mtr/"
+   },
+   {
+    "label": "PG&E outage map ↗",
+    "url": "https://pgealerts.alerts.pge.com/outage-tools/outage-map/"
+   }
+  ]
+ }
+}

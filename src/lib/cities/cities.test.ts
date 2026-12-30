@@ -17,14 +17,14 @@ const LA = getCity("la");
 const SF = getCity("sf");
 const read = (f: string) => readFileSync(new URL(`../../../data/la/${f}`, import.meta.url), "utf8");
 
-test("parseCity: default sf, case-insensitive, anything else is unknown", () => {
-  assert.equal(parseCity(null), "sf");
+test("parseCity: default bay, case-insensitive, anything else is unknown", () => {
+  assert.equal(parseCity(null), "bay");
   assert.equal(parseCity("la"), null, "LA is switched off");
   assert.equal(parseCity("SF"), "sf");
   assert.equal(parseCity("sf"), "sf");
   assert.equal(parseCity("nyc"), null);
   assert.equal(parseCity(""), null);
-  assert.deepEqual(CITY_IDS, ["sf", "la"]);
+  assert.ok(CITY_IDS.includes("sf") && CITY_IDS.includes("la"));
 });
 
 test("LA client config contains no San Francisco string, phone, link or alert service", () => {
@@ -64,11 +64,11 @@ test("LA has no SFPUC, drains, transit or sandbag pins; SF keeps all of them", (
   assert.ok(LA.hotspots.length >= 6 && LA.hotspots.every((h) => /^https:\/\//.test(h.source ?? "")), "every LA hotspot has a source link");
   assert.equal(SF.title, "SF Flood Watch");
   assert.equal(LA.title, "LA Flood Watch");
-  assert.equal(SF.path, "/");
+  assert.equal(SF.path, "/sf");
 });
 
-test("LA reports are not paid by default; SF is", () => {
-  assert.deepEqual(paidCities({}).map((c: { id: string }) => c.id), ["sf"]);
+test("LA reports are not paid by default", () => {
+  assert.deepEqual(paidCities({}).map((c: { id: string }) => c.id), ["bay"]);
   assert.deepEqual(paidCities({ PAID_CITIES: "sf" }).map((c: { id: string }) => c.id), ["sf"]);
   assert.deepEqual(paidCities({ PAID_CITIES: "la" }).map((c: { id: string }) => c.id), ["la"]);
   assert.equal(CITIES.la.nwsPoints!.length, 5);

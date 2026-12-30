@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { getCity } from "@/lib/cities";
+import { getRegion } from "@/lib/cities/regions";
+import { pageMetadata } from "@/lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,10 +14,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Default (and `/`): San Francisco. /la sets its own title and description.
+// Default (and `/`): the whole Bay. Each region page sets its own title and share card.
 export const metadata: Metadata = {
-  title: getCity("sf").title,
-  description: getCity("sf").description,
+  metadataBase: new URL("https://sf-floodwatch.vercel.app"),
+  ...pageMetadata(getRegion("bay")),
 };
 
 export const viewport: Viewport = {

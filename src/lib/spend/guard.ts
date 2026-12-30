@@ -14,7 +14,7 @@ export interface Guard {
 
 export function makeGuard(store: SpendStore, cityId: string, now: () => number, level: () => Level | null): Guard {
   const limits = (kind: Kind) => {
-    const c = dailyCaps(store.shared);
+    const c = dailyCaps(store.shared, cityId);
     const [city, global] = kind === "x" ? [c.xCity, c.xGlobal] : [c.grokCity, c.grokGlobal];
     return { city, global: globalLimitFor(level(), global) };
   };

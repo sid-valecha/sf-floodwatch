@@ -18,6 +18,7 @@ export function RiskCard({
   city,
   name,
   risk,
+  unavailable = false,
   reports,
   now,
   onSelectReport,
@@ -26,6 +27,8 @@ export function RiskCard({
   city: CityConfig;
   name: string;
   risk: RiskResult | null;
+  /** Official data is missing (not just loading), so no rating is shown. */
+  unavailable?: boolean;
   reports: Report[];
   now: number;
   onSelectReport: (r: Report) => void;
@@ -41,7 +44,13 @@ export function RiskCard({
             ✕
           </button>
         </div>
-        {!risk && <p className="mt-2 text-sm text-slate-300">Risk data unavailable, retrying</p>}
+        {!risk && (
+          <p className="mt-2 text-sm text-slate-300">
+            {unavailable
+              ? "No rating right now: official alerts or the forecast are unavailable. That does not mean low risk. Retrying."
+              : "Checking alerts and forecast…"}
+          </p>
+        )}
         {risk && (
           <p className={`mt-2 inline-block rounded-full px-3 py-1 text-sm font-bold ring-1 ${PILL[risk.level]}`}>
             {risk.level} risk
@@ -72,7 +81,7 @@ export function RiskCard({
         <div className="mt-3">
           <p className="mb-1 text-[10px] uppercase tracking-wide text-rose-300">Observed reports here</p>
           {reports.length === 0 ? (
-            <p className="text-xs text-slate-400">No recent reports for this neighborhood.</p>
+            <p className="text-xs text-slate-400">No recent reports here.</p>
           ) : (
             <ul className="space-y-1">
               {reports.map((r) => (

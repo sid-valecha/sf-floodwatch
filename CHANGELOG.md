@@ -3,6 +3,21 @@
 Newest first. Times are PT. Each entry is something that shipped to https://sf-floodwatch.vercel.app.
 The **Tweet angle** line is a one-liner for posting about the update.
 
+## 2026-12-30
+
+### 11:47am: The whole Bay Area
+- SF Flood Watch is now **Bay Area Flood Watch**. One map, with tabs at the bottom for **All Bay, SF, Peninsula, South Bay, East Bay and North Bay**. Each tab shows how many live updates that region has.
+- Every region has its own link to share: /sf, /peninsula, /south-bay, /east-bay, /north-bay. Links show a preview card on X.
+- **New: rivers and creeks near or above flood stage**, from official NOAA gauges, with the NWS forecast where there is one.
+- **CHP road flooding** now covers all nine counties, not just SF.
+- One "updates" list per region puts X posts, news, road flooding and rivers together. Tap one to jump to it on the map.
+- News incidents from the Dec 29-30 storm are pinned, each with a link to its article.
+- Risk cards for 284 cities and neighborhoods. A card shows no rating while official alerts or the forecast are missing, instead of a misleading "Low".
+- X reports now look for the whole Bay. Before, posts from San Jose or San Mateo were thrown away because they weren't in SF.
+- Fixed: NWS changed how it words its tide forecast, so the storm surge number had gone missing.
+- The Los Angeles map is switched off for now.
+- **Tweet angle:** "The whole Bay is flooding, so SF Flood Watch now covers all of it. Pick SF, Peninsula, South, East or North Bay and see flood reports, flooded roads, creeks near flood stage and official alerts on one map."
+
 ## 2026-12-27
 
 ### 3:41pm: Los Angeles is live

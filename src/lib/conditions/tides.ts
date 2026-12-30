@@ -157,7 +157,8 @@ function addIsoDays(ymd: string, n: number): string {
 const dowOf = (ymd: string) => new Date(`${ymd}T12:00:00Z`).getUTCDay();
 
 const ENTRY_RE =
-  /(\d+(?:\.\d+)?)\s*ft\s+above\s+normal\s*\(\s*(-?\d+(?:\.\d+)?)\s*ft\s+MLLW\s*\)\s*at\s+(\d{1,2}):(\d{2})\s*([AP])\.?M\.?\s+(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)/gi;
+  /(\d+(?:\.\d+)?)\s*ft\s+above\s+normal\s*\(\s*(-?\d+(?:\.\d+)?)\s*ft\s+MLLW\s*\)\s*at\s+(\d{1,2}):(\d{2})\s*([AP])\.?M\.?\s+(?:(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)|on\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?)/gi;
+const MONTH_NAMES = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
 /**
  * Parse the "At the San Francisco tidal gauge, high tide is expected to be X ft above normal (Y ft MLLW)
@@ -170,7 +171,7 @@ export function parseNwsTideForecast(description: string, sentIso: string, gauge
   const sentDate = ptDate(sentIso);
   if (!sentDate || typeof description !== "string") return [];
   const text = description.replace(/\s+/g, " ");
-  const gauge = new RegExp(`${gaugeName.replace(/[.*+?^${}()|[\]\\]/g, "\\const gauge = /San Francisco[^.]{0,40}?gauge/i.exec(text);")}[^.]{0,40}?gauge`, "i").exec(text);
+  const gauge = new RegExp(`${gaugeName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^.]{0,40}?gauge`, "i").exec(text);
   if (!gauge) return [];
   let section = text.slice(gauge.index + gauge[0].length);
   const other = /\bAt the [^.]*?gauge/i.exec(section);
@@ -186,8 +187,18 @@ export function parseNwsTideForecast(description: string, sentIso: string, gauge
     if (!Number.isFinite(surgeFt) || surgeFt < -5 || surgeFt > 30) continue;
     if (hour12 < 1 || hour12 > 12 || minute > 59) continue;
     const time = `${String((hour12 % 12) + (m[5].toUpperCase() === "P" ? 12 : 0)).padStart(2, "0")}:${m[4]}`;
-    const wd = WEEKDAYS.indexOf(m[6].toLowerCase());
-    const date = addIsoDays(prevDate, (wd - dowOf(prevDate) + 7) % 7);
+    let date: string;
+    if (m[6]) {
+      const wd = WEEKDAYS.indexOf(m[6].toLowerCase());
+      date = addIsoDays(prevDate, (wd - dowOf(prevDate) + 7) % 7);
+    } else {
+      // "at 5:35 AM on December 31st" (wording first seen 2026-12-30). A date before `sent` is next year's (Dec -> Jan);
+      // anything more than 10 days out is not a forecast we trust.
+      const md = `${String(MONTH_NAMES.indexOf(m[7].toLowerCase()) + 1).padStart(2, "0")}-${m[8].padStart(2, "0")}`;
+      const year = Number(sentDate.slice(0, 4));
+      date = `${year}-${md}` < sentDate ? `${year + 1}-${md}` : `${year}-${md}`;
+      if (date > addIsoDays(sentDate, 10) || date < prevDate) continue;
+    }
     // Same weekday as the previous entry but not later in the day: could be a week on. Do not guess.
     if (prevTime !== null && date === prevDate && time <= prevTime) continue;
     out.push({ date, time, ft: surgeFt });

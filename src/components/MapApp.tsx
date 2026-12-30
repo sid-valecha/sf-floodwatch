@@ -6,14 +6,18 @@ import type { LayerKey, LayerVisibility } from "./FloodMap";
 import { ReportSheet } from "./ReportSheet";
 import { ConditionsBanner } from "./ConditionsBanner";
 import { RiskCard } from "./RiskCard";
-import { ReportFeed } from "./ReportFeed";
+import { GaugeSheet } from "./GaugeSheet";
+import { LiveFeed, type FeedItem } from "./LiveFeed";
+import { RegionBar } from "./RegionBar";
 import { ChpSheet, HelpSheet, SandbagSheet, TideSheet, TransitSheet } from "./HelpSheet";
 import { sandbagStatus, type SandbagView } from "@/lib/resources";
-import type { CityConfig } from "@/lib/cities";
+import { getCity, type CityConfig } from "@/lib/cities";
+import { REGIONS, getRegion, regionFromPath, type PlaceRegion, type RegionId } from "@/lib/cities/regions";
 import { scoreNeighborhood, type NeighborhoodStats, type RiskConditions } from "@/lib/risk";
 import type { ConditionsPayload } from "@/lib/conditions/types";
-import { useConditions, useRadarTileUrl } from "@/lib/conditions/client";
+import { useConditions, useLive, useRadarTileUrl } from "@/lib/conditions/client";
 import { useTransit } from "@/lib/transit/client";
+import { gaugeRank } from "@/lib/conditions/gauges";
 import { ageMs, maxAgeMs } from "@/lib/freshness";
 import type { Report, ReportsPayload } from "@/lib/types";
 
@@ -30,6 +34,7 @@ function togglesFor(city: CityConfig): Toggle[] {
     { key: "alerts", label: "NWS alerts", kind: "official", show: true },
     { key: "sandbags", label: "Sandbag pickup", kind: "official", show: city.layers.sandbagPins },
     { key: "chp", label: "Road flooding (CHP)", kind: "official", show: true },
+    { key: "gauges", label: "Rivers near/above flood stage", kind: "official", show: true },
     { key: "radar", label: "Rain radar", kind: "official", show: true },
     { key: "sfpuc", label: "Storm flood risk (SFPUC)", kind: "modeled", show: city.layers.sfpuc },
     { key: "fema", label: city.labels.fema, kind: "modeled", show: true },
@@ -40,13 +45,6 @@ function togglesFor(city: CityConfig): Toggle[] {
 }
 
 const PT = "America/Los_Angeles";
-function fmtAge(ms: number): string {
-  const m = Math.max(0, Math.round(ms / 60_000));
-  if (m < 60) return `${m}m`;
-  const h = Math.floor(m / 60);
-  return h < 48 ? `${h}h` : `${Math.floor(h / 24)}d`;
-}
-
 function hourLabel(iso: string) {
   return new Date(iso)
     .toLocaleTimeString("en-US", { hour: "numeric", timeZone: PT })
@@ -78,6 +76,7 @@ type Sheet =
   | { type: "transit" }
   | { type: "sandbag"; id: string }
   | { type: "chp"; id: string }
+  | { type: "gauge"; id: string }
   | null;
 type FlyTo = { lng: number; lat: number; zoom?: number; padBottom?: number; key: number };
 
@@ -96,9 +95,16 @@ const WINDOWS: { key: WindowKey; label: string; ms: number }[] = [
   { key: "all", label: "All", ms: Infinity },
 ];
 
-export default function MapApp({ city }: { city: CityConfig }) {
-  const cityId = city.id;
-  const toggles = useMemo(() => togglesFor(city), [city]);
+// The map, its layers and its data always cover the whole Bay. The region tab decides what is framed, listed and counted.
+const MAP = getCity("bay");
+const toggles = togglesFor(MAP);
+type PlaceStats = NeighborhoodStats & { region: PlaceRegion };
+
+export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
+  const [frame, setFrame] = useState<{ region: RegionId; key: number }>({ region: initialRegion, key: 0 });
+  const regionId = frame.region;
+  const region = getRegion(regionId);
+  const city = getCity(regionId);
   const [visibility, setVisibility] = useState<LayerVisibility>({
     reports: true,
     alerts: true,
@@ -109,6 +115,7 @@ export default function MapApp({ city }: { city: CityConfig }) {
     drains: true,
     sandbags: true,
     chp: true,
+    gauges: true,
   });
   const [layersOpen, setLayersOpen] = useState(false);
   const [payload, setPayload] = useState<ReportsPayload | null>(null);
@@ -116,7 +123,7 @@ export default function MapApp({ city }: { city: CityConfig }) {
   const [sheet, setSheet] = useState<Sheet>(null);
   const [feedOpen, setFeedOpen] = useState(false);
   const [now, setNow] = useState(0);
-  const [stats, setStats] = useState<Record<string, NeighborhoodStats> | null>(null);
+  const [stats, setStats] = useState<Record<string, PlaceStats> | null>(null);
   const [flyTo, setFlyTo] = useState<FlyTo | null>(null);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -153,7 +160,7 @@ export default function MapApp({ city }: { city: CityConfig }) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const delays = [5_000, 15_000, 30_000];
     const load = (attempt: number) => {
-      fetch(`${city.dataDir}/neighborhood-stats.json`)
+      fetch(`${MAP.dataDir}/neighborhood-stats.json`)
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("stats " + r.status))))
         .then((j) => {
           if (!cancelled) setStats(j);
@@ -167,14 +174,14 @@ export default function MapApp({ city }: { city: CityConfig }) {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [city.dataDir]);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
     let repoll: ReturnType<typeof setTimeout> | undefined;
     let retry: ReturnType<typeof setTimeout> | undefined;
     const load = (): Promise<void> =>
-      fetch(`/api/reports?city=${cityId}`)
+      fetch("/api/reports")
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("reports " + r.status))))
         .then((p: ReportsPayload | null) => {
           if (cancelled) return;
@@ -199,10 +206,22 @@ export default function MapApp({ city }: { city: CityConfig }) {
       clearTimeout(retry);
       clearInterval(t);
     };
-  }, [cityId]);
+  }, []);
 
-  const { data: conditions, failed: conditionsFailed } = useConditions(cityId);
-  const { data: transit, failed: transitFailed } = useTransit(cityId, city.layers.transit);
+  // A back/forward press lands on another region's path without a reload.
+  useEffect(() => {
+    const onPop = () => setFrame((f) => ({ region: regionFromPath(window.location.pathname), key: f.key + 1 }));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+  useEffect(() => {
+    document.title = region.title;
+  }, [region.title]);
+
+  const { data: bayConditions } = useConditions("bay"); // alert areas on the map
+  const { data: conditions, failed: conditionsFailed } = useConditions(regionId); // banner
+  const { data: live, failed: liveFailed } = useLive();
+  const { data: transit, failed: transitFailed } = useTransit("bay");
   const radarTileUrl = useRadarTileUrl();
   // All recent reports (per-source max age). Risk scoring always uses this unfiltered list.
   const allReports = useMemo(
@@ -222,15 +241,29 @@ export default function MapApp({ city }: { city: CityConfig }) {
   const sandbags = useMemo<SandbagView[]>(
     () =>
       now > 0
-        ? city.sandbags.sites.map((s) => ({ ...s, status: sandbagStatus(s, now) })).filter((s) => s.status.upcoming)
+        ? MAP.sandbags.sites.map((s) => ({ ...s, status: sandbagStatus(s, now) })).filter((s) => s.status.upcoming)
         : [],
-    [now, city.sandbags.sites],
+    [now],
   );
-  // CHP incidents: hidden after 12h like X posts. Risk uses the unfiltered feed (it applies its own 2h rule).
+  // CHP incidents: hidden after 12h like X posts, and by the time window. Risk uses the unfiltered feed (its own 2h rule).
   const roadIncidents = useMemo(
-    () => (now > 0 ? (conditions?.roadIncidents ?? []).filter((i) => ageMs(i.createdAt, now) < maxAgeMs("x")) : []),
-    [conditions, now],
+    () => (now > 0 ? (live?.roadIncidents ?? []).filter((i) => ageMs(i.createdAt, now) < Math.min(maxAgeMs("x"), windowDef.ms)) : []),
+    [live, now, windowDef],
   );
+  const gauges = useMemo(() => live?.gauges ?? [], [live]);
+  const regionOfReport = useCallback((r: Report) => r.region ?? stats?.[r.neighborhood]?.region ?? null, [stats]);
+  // Everything live, per region: gauges first when a river is flooding now, then newest first.
+  const feeds = useMemo(() => {
+    const all: { region: PlaceRegion | null; item: FeedItem }[] = [
+      ...reports.map((r) => ({ region: regionOfReport(r), item: { kind: "report" as const, at: r.createdAt, r } })),
+      ...roadIncidents.map((i) => ({ region: i.region ?? null, item: { kind: "road" as const, at: i.createdAt, i } })),
+      ...gauges.map((g) => ({ region: g.region, item: { kind: "gauge" as const, at: g.observedAt, g } })),
+    ];
+    const lead = (f: FeedItem) => (f.kind === "gauge" && gaugeRank(f.g.category) >= 2 ? gaugeRank(f.g.category) : f.kind === "gauge" ? -1 : 0);
+    all.sort((a, b) => lead(b.item) - lead(a.item) || Date.parse(b.item.at) - Date.parse(a.item.at));
+    return Object.fromEntries(REGIONS.map((x) => [x.id, all.filter((e) => x.id === "bay" || e.region === x.id).map((e) => e.item)])) as Record<RegionId, FeedItem[]>;
+  }, [reports, roadIncidents, gauges, regionOfReport]);
+  const counts = useMemo(() => Object.fromEntries(REGIONS.map((x) => [x.id, feeds[x.id].length])) as Record<RegionId, number>, [feeds]);
   const sandbagPins = useMemo(() => sandbags.map(({ id, lng, lat }) => ({ id, lng, lat })), [sandbags]);
   const names = useMemo(() => (stats ? Object.keys(stats).sort() : []), [stats]);
 
@@ -257,10 +290,10 @@ export default function MapApp({ city }: { city: CityConfig }) {
       closeOverlays();
       setNow(Date.now());
       setSheet({ type: "sandbag", id });
-      const s = city.sandbags.sites.find((x) => x.id === id);
+      const s = MAP.sandbags.sites.find((x) => x.id === id);
       if (s) fly(s.lng, s.lat, 14.5);
     },
-    [fly, closeOverlays, city.sandbags.sites],
+    [fly, closeOverlays],
   );
   const openChp = useCallback(
     (id: string) => {
@@ -270,11 +303,36 @@ export default function MapApp({ city }: { city: CityConfig }) {
     },
     [closeOverlays],
   );
+  const openGauge = useCallback(
+    (id: string) => {
+      closeOverlays();
+      setNow(Date.now());
+      setSheet({ type: "gauge", id });
+    },
+    [closeOverlays],
+  );
+  const openFeedItem = (it: FeedItem) => {
+    if (it.kind === "report") return openReport(it.r);
+    if (it.kind === "road") {
+      openChp(it.i.id);
+      fly(it.i.lng, it.i.lat, 13.5);
+    } else {
+      openGauge(it.g.id);
+      fly(it.g.lng, it.g.lat, 12.5);
+    }
+  };
+  const chooseRegion = (id: RegionId) => {
+    const path = getRegion(id).path;
+    if (window.location.pathname !== path) window.history.pushState(null, "", path);
+    setSheet(null);
+    closeOverlays();
+    setFrame((f) => ({ region: id, key: f.key + 1 }));
+  };
   const showSandbags = useCallback(() => {
     setSheet(null);
     setVisibility((v) => ({ ...v, sandbags: true }));
-    fly(...city.sandbags.flyTo);
-  }, [fly, city.sandbags.flyTo]);
+    fly(...MAP.sandbags.flyTo);
+  }, [fly]);
   const openHelp = () => {
     closeOverlays();
     setNow(Date.now());
@@ -325,15 +383,22 @@ export default function MapApp({ city }: { city: CityConfig }) {
   };
 
   const nhoodName = sheet?.type === "nhood" ? sheet.name : null;
+  // Score a place with its own region's alerts and forecast, whichever tab is open.
+  const nhoodRegion = nhoodName ? (stats?.[nhoodName]?.region ?? null) : null;
+  const placeCity = getCity(nhoodRegion ?? regionId);
+  const { data: placeConditions, failed: placeFailed } = useConditions(nhoodRegion);
+  // Never show a rating built on missing official data: without alerts or a forecast it would read as falsely low.
+  const riskReady = !!placeConditions && !!live && placeConditions.rain !== null && !placeConditions.failed.includes("nws-alerts");
+  const riskUnavailable = placeFailed || (!!placeConditions && !riskReady) || (liveFailed && !live);
   const risk = useMemo(() => {
-    if (!nhoodName || !stats?.[nhoodName] || !now) return null;
-    return scoreNeighborhood(nhoodName, stats[nhoodName], toRiskConditions(conditions), allReports, now, conditions?.roadIncidents ?? [], {
-      sfpuc: city.risk.sfpuc,
-      coastalOnlyCoastal: city.risk.coastalOnlyCoastal,
-      femaLabel: city.risk.femaLabel,
-      femaDetail: city.risk.femaDetail,
+    if (!nhoodName || !stats?.[nhoodName] || !now || !riskReady) return null;
+    return scoreNeighborhood(nhoodName, stats[nhoodName], toRiskConditions(placeConditions), allReports, now, live?.roadIncidents ?? [], {
+      sfpuc: placeCity.risk.sfpuc,
+      coastalOnlyCoastal: placeCity.risk.coastalOnlyCoastal,
+      femaLabel: placeCity.risk.femaLabel,
+      femaDetail: placeCity.risk.femaDetail,
     });
-  }, [nhoodName, stats, conditions, allReports, now, city.risk]);
+  }, [nhoodName, stats, placeConditions, riskReady, allReports, now, live, placeCity.risk]);
   const nhoodReports = useMemo(
     () => (nhoodName ? allReports.filter((r) => r.neighborhood === nhoodName) : []),
     [nhoodName, allReports],
@@ -342,11 +407,14 @@ export default function MapApp({ city }: { city: CityConfig }) {
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#0b0f17] text-slate-100">
       <FloodMap
-        city={city}
+        city={MAP}
+        frame={frame}
+        gauges={gauges}
+        onSelectGauge={openGauge}
         visibility={visibility}
         reports={reports}
         radarTileUrl={radarTileUrl}
-        alertsGeoJSON={conditions?.alertsGeoJSON ?? null}
+        alertsGeoJSON={bayConditions?.alertsGeoJSON ?? null}
         selectedNhood={nhoodName}
         roadIncidents={roadIncidents}
         onSelectChp={openChp}
@@ -365,20 +433,15 @@ export default function MapApp({ city }: { city: CityConfig }) {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500" />
             </span>
-            <h1 className="truncate text-sm font-semibold tracking-tight">{city.title}</h1>
-            {city.layers.snapshotBadge && payload?.mode === "snapshot" && (
-              <span className="shrink-0 rounded bg-slate-700 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-slate-300">
-                snapshot
-                {now > 0 && Date.parse(payload.fetchedAt) ? (
-                  <span className="hidden min-[480px]:inline"> · {fmtAge(now - Date.parse(payload.fetchedAt))}</span>
-                ) : null}
-              </span>
-            )}
+            <h1 className="min-w-0 leading-none">
+              <span className="block truncate text-sm font-semibold leading-tight tracking-tight">{region.name}</span>
+              <span className="block truncate text-[10px] font-medium leading-tight text-slate-400">Flood Watch · live</span>
+            </h1>
           </div>
           <div className="flex-1" />
           <button
             onClick={() => setSearchOpen((o) => !o)}
-            aria-label="Search neighborhood"
+            aria-label="Search city or neighborhood"
             aria-expanded={searchOpen}
             className="pointer-events-auto h-10 w-10 shrink-0 rounded-xl bg-slate-950/80 text-base shadow-lg ring-1 ring-white/10 backdrop-blur"
           >
@@ -440,8 +503,8 @@ export default function MapApp({ city }: { city: CityConfig }) {
               list="nhood-names"
               value={query}
               onChange={onSearchChange}
-              placeholder="Search neighborhood…"
-              aria-label="Search neighborhood"
+              placeholder="City or neighborhood…"
+              aria-label="Search city or neighborhood"
               enterKeyHint="go"
               autoFocus
               className="block h-10 w-full min-w-0 rounded-xl bg-slate-950/90 px-3 text-sm text-slate-100 shadow-lg ring-1 ring-white/10 backdrop-blur placeholder:text-slate-500"
@@ -478,18 +541,35 @@ export default function MapApp({ city }: { city: CityConfig }) {
             ))}
           </div>
           </div>
-          {now > 0 && windowKey !== "all" && payload && reports.length === 0 && (
+          {now > 0 && windowKey !== "all" && payload && live && counts[regionId] === 0 && (
             <p className="pointer-events-auto max-w-full rounded-lg bg-slate-950/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10 backdrop-blur">
-              No reports in the last {windowDef.label}. That doesn&apos;t mean no flooding.
+              No updates in the last {windowDef.label}. That doesn&apos;t mean no flooding.
             </p>
           )}
         </div>
       </header>
 
       {/* Legend + disclaimer */}
-      <footer className={`pointer-events-none absolute bottom-3 left-3 right-16 min-w-0 pb-[env(safe-area-inset-bottom)] ${sheet ? "hidden" : ""}`}>
-        {now > 0 && <ReportFeed note={city.id === "sf" ? undefined : payload?.note} reports={reports} failed={reportsFailed && !payload} now={now} open={feedOpen} onToggle={() => setFeedOpen((o) => !o)} onSelect={openReport} />}
-        <div className="pointer-events-auto mb-2 inline-flex max-w-full flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
+      <footer className={`pointer-events-none absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)] left-3 right-14 min-w-0 ${sheet ? "hidden" : ""}`}>
+        {now > 0 && (
+          <LiveFeed
+            regionName={region.name}
+            items={feeds[regionId]}
+            note={payload?.note || undefined}
+            loading={(!payload && !reportsFailed) || (!live && !liveFailed)}
+            unavailable={[
+              ...(reportsFailed && !payload ? ["X and news reports"] : []),
+              ...(liveFailed && !live ? ["CHP road flooding", "river gauges"] : []),
+              ...(live?.failed.includes("chp") ? ["CHP road flooding"] : []),
+              ...(live?.failed.includes("gauges") ? ["river gauges"] : []),
+            ]}
+            now={now}
+            open={feedOpen}
+            onToggle={() => setFeedOpen((o) => !o)}
+            onSelect={openFeedItem}
+          />
+        )}
+        <div className="pointer-events-auto mb-1 inline-flex max-w-full flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
           <Legend dot="bg-rose-500" label="Observed" sub="X / news" />
           <Legend dot="bg-amber-400" label="Official" sub="NWS / NOAA" />
           <Legend dot="bg-sky-400" label="Modeled" sub="risk zones" />
@@ -499,11 +579,18 @@ export default function MapApp({ city }: { city: CityConfig }) {
         </p>
       </footer>
 
-      {sheet?.type === "report" && <ReportSheet city={city} report={sheet.report} onClose={() => setSheet(null)} />}
+      <RegionBar current={regionId} counts={counts} onSelect={chooseRegion} />
+
+      {sheet?.type === "report" && <ReportSheet city={getCity(regionOfReport(sheet.report) ?? regionId)} report={sheet.report} onClose={() => setSheet(null)} />}
       {sheet?.type === "chp" &&
         (() => {
-          const inc = (conditions?.roadIncidents ?? []).find((x) => x.id === sheet.id);
+          const inc = (live?.roadIncidents ?? []).find((x) => x.id === sheet.id);
           return inc ? <ChpSheet incident={inc} now={now} onClose={() => setSheet(null)} /> : null;
+        })()}
+      {sheet?.type === "gauge" &&
+        (() => {
+          const g = gauges.find((x) => x.id === sheet.id);
+          return g ? <GaugeSheet gauge={g} now={now} onClose={() => setSheet(null)} /> : null;
         })()}
       {sheet?.type === "help" && <HelpSheet city={city} sandbags={sandbags} onShowSandbags={showSandbags} onClose={() => setSheet(null)} />}
       {sheet?.type === "tides" && <TideSheet city={city} onClose={() => setSheet(null)} />}
@@ -513,16 +600,17 @@ export default function MapApp({ city }: { city: CityConfig }) {
           // Keep an open sheet alive after its event ends (no blank sheet): show "Event ended".
           let s: SandbagView | undefined = sandbags.find((x) => x.id === sheet.id);
           if (!s) {
-            const site = city.sandbags.sites.find((x) => x.id === sheet.id);
+            const site = MAP.sandbags.sites.find((x) => x.id === sheet.id);
             if (site) s = { ...site, status: { label: "Event ended", open: false, upcoming: false } };
           }
-          return s ? <SandbagSheet city={city} site={s} onClose={() => setSheet(null)} /> : null;
+          return s ? <SandbagSheet city={getCity("sf")} site={s} onClose={() => setSheet(null)} /> : null;
         })()}
       {sheet?.type === "nhood" && (
         <RiskCard
-          city={city}
+          city={placeCity}
           name={sheet.name}
           risk={risk}
+          unavailable={riskUnavailable}
           reports={nhoodReports}
           now={now}
           onSelectReport={openReport}

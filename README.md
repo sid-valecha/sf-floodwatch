@@ -38,6 +38,7 @@ It combines what people are reporting on X, official NWS/NOAA data, and modeled 
 - **Conditions:** api.weather.gov alerts and hourly forecast, NOAA CO-OPS tides, RainViewer radar, CHP public incident feed (roadway flooding, matched to neighborhoods server-side).
 - **Risk score:** simple and explainable, with points for SFPUC/FEMA zone coverage, forecast rain, the tide (coastal only), active NWS flood alerts, river gauges in or near the place, and recency-weighted reports. A fresh high-severity report, or a nearby river at flood stage, raises an area to at least Moderate.
 - **Regions:** `src/lib/cities/regions.ts` lists the tabs; `src/lib/cities/bay.ts` holds each region's local help. Data sources are in `data/bay/SOURCES.md`. A Los Angeles version is built but switched off (`src/lib/cities/la.ts`).
+- **Shared store:** in production, X reports and the daily X/Grok spending counts live in Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Without it each server keeps its own, on a third of the limits.
 - **Outages:** high tide predictions are stored in `data/bay/tide-highs.json` (through June 2027; rebuild with `scripts/bay/tide-table.sh`). Alerts and live data older than 15 minutes on the page count as unavailable.
 - **Live official data:** `/api/live` serves CHP road flooding and river gauges for the nine counties.
 - **Stack:** Next.js (App Router) + TypeScript + Tailwind + MapLibre GL, deployed on Vercel. No database (yet).

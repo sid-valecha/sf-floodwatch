@@ -18,7 +18,7 @@ export function RegionBar({ current, counts, onSelect }: { current: RegionId; co
               <a
                 href={r.path}
                 aria-current={on ? "page" : undefined}
-                aria-label={`${r.name}${n ? `, ${n} live updates` : ""}`}
+                aria-label={`${r.name}${n ? `, ${n} update${n === 1 ? "" : "s"}` : ""}`}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
                   e.preventDefault();

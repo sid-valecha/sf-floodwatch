@@ -21,7 +21,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
       <div className="max-h-[70dvh] overflow-y-auto rounded-2xl bg-slate-950/95 shadow-2xl ring-1 ring-white/10 backdrop-blur">
         {r.imageUrl && !imgBad && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={r.imageUrl} alt="" className="max-h-64 w-full rounded-t-2xl object-cover" referrerPolicy="no-referrer" onError={() => setImgBad(true)} />
+          <img src={r.imageUrl} alt="" className="max-h-40 w-full rounded-t-2xl object-cover" referrerPolicy="no-referrer" onError={() => setImgBad(true)} />
         )}
         <div className="space-y-2 p-4">
           <div className="flex items-center justify-between text-[11px] uppercase tracking-wide">
@@ -45,7 +45,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
               {isNews && r.locationEvidence === "text" ? "Located from article text" : LOCATED_BY[r.locationEvidence]}
               {r.approximate ? " (approx.)" : ""}
             </dd>
-            {r.locationDetail && (
+            {r.locationDetail && !(r.locationDetail in LOCATED_BY) && (
               <>
                 <dt>How</dt>
                 <dd className="text-slate-200">{r.locationDetail}</dd>

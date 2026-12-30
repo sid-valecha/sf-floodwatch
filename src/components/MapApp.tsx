@@ -34,12 +34,12 @@ function togglesFor(city: CityConfig): Toggle[] {
     { key: "alerts", label: "NWS alerts", kind: "official", show: true },
     { key: "sandbags", label: "Sandbag pickup", kind: "official", show: city.layers.sandbagPins },
     { key: "chp", label: "Road flooding (CHP)", kind: "official", show: true },
-    { key: "gauges", label: "Rivers near/above flood stage", kind: "official", show: true },
+    { key: "gauges", label: "Rivers near flood stage", kind: "official", show: true },
     { key: "radar", label: "Rain radar", kind: "official", show: true },
-    { key: "sfpuc", label: "Storm flood risk (SFPUC)", kind: "modeled", show: city.layers.sfpuc },
+    { key: "sfpuc", label: "Storm flood risk (SF only)", kind: "modeled", show: city.layers.sfpuc },
     { key: "fema", label: city.labels.fema, kind: "modeled", show: true },
     { key: "hotspots", label: city.labels.hotspots, kind: "modeled", show: true },
-    { key: "drains", label: "Storm drains (zoom in)", kind: "modeled", show: city.layers.drains },
+    { key: "drains", label: "Storm drains (SF, zoom in)", kind: "modeled", show: city.layers.drains },
   ];
   return all.filter((t) => t.show);
 }
@@ -127,24 +127,9 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   const [flyTo, setFlyTo] = useState<FlyTo | null>(null);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  // Not remembered between visits: a filter left on would make a later visit look falsely quiet.
   const [windowKey, setWindowKey] = useState<WindowKey>("all");
-
-  // Restore the viewer's saved window after mount (never during render; Safari private mode can throw).
-  useEffect(() => {
-    const t = setTimeout(() => {
-      try {
-        const v = localStorage.getItem("fw-window");
-        if (v && WINDOWS.some((w) => w.key === v)) setWindowKey(v as WindowKey);
-      } catch {}
-    }, 0);
-    return () => clearTimeout(t);
-  }, []);
-  const chooseWindow = (k: WindowKey) => {
-    setWindowKey(k);
-    try {
-      localStorage.setItem("fw-window", k);
-    } catch {}
-  };
+  const [noMatch, setNoMatch] = useState("");
 
   useEffect(() => {
     const t0 = setTimeout(() => setNow(Date.now()), 0);
@@ -216,7 +201,10 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
 
   // A back/forward press lands on another region's path without a reload.
   useEffect(() => {
-    const onPop = () => setFrame((f) => ({ region: regionFromPath(window.location.pathname), key: f.key + 1 }));
+    const onPop = () => {
+      setSheet(null);
+      setFrame((f) => ({ region: regionFromPath(window.location.pathname), key: f.key + 1 }));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -366,6 +354,12 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
     [fly, stats],
   );
   const finishSearch = (name: string) => {
+    // Searching from one region's tab for a place in another: move the tab, list and link along with the map.
+    const to = stats?.[name]?.region;
+    if (to && regionId !== "bay" && to !== regionId) {
+      window.history.pushState(null, "", getRegion(to).path);
+      setFrame((f) => ({ ...f, region: to }));
+    }
     openNhood(name, { fly: true });
     setQuery("");
     setSearchOpen(false);
@@ -373,6 +367,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   const onSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setQuery(v);
+    setNoMatch("");
     // Only a datalist pick (replacement text) or a programmatic change opens directly.
     const type = (e.nativeEvent as InputEvent).inputType;
     if (type === undefined || type === "insertReplacementText") {
@@ -386,6 +381,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
     if (!q) return;
     const hit = names.find((n) => n.toLowerCase().startsWith(q)) ?? names.find((n) => n.toLowerCase().includes(q));
     if (hit) finishSearch(hit);
+    else setNoMatch(query.trim());
   };
 
   const nhoodName = sheet?.type === "nhood" ? sheet.name : null;
@@ -515,6 +511,11 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
               autoFocus
               className="block h-10 w-full min-w-0 rounded-xl bg-slate-950/90 px-3 text-sm text-slate-100 shadow-lg ring-1 ring-white/10 backdrop-blur placeholder:text-slate-500"
             />
+            {noMatch && (
+              <p role="status" className="mt-1 rounded-lg bg-slate-950/90 px-3 py-2 text-xs text-slate-200 ring-1 ring-white/10">
+                {names.length ? <>No match for “{noMatch}”. Check the spelling, or try a nearby city.</> : "Places are still loading. Try again in a moment."}
+              </p>
+            )}
           </form>
         )}
         <datalist id="nhood-names">
@@ -536,9 +537,9 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             {WINDOWS.map((w) => (
               <button
                 key={w.key}
-                onClick={() => chooseWindow(w.key)}
+                onClick={() => setWindowKey(w.key)}
                 aria-pressed={windowKey === w.key}
-                className={`min-h-9 min-w-9 rounded-lg px-2 font-medium ${
+                className={`min-h-10 min-w-10 rounded-lg px-2 font-medium ${
                   windowKey === w.key ? "bg-sky-500/30 text-sky-100 ring-1 ring-sky-400/50" : "text-slate-300"
                 }`}
               >
@@ -619,6 +620,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           unavailable={riskUnavailable}
           missing={(live?.failed ?? []).map((f) => (f === "chp" ? "CHP road reports" : "river gauges"))}
           reports={nhoodReports}
+          reportsUnavailable={reportsFailed && !payload}
           now={now}
           onSelectReport={openReport}
           onClose={() => setSheet(null)}

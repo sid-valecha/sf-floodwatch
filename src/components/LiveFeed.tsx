@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { RiverGauge } from "@/lib/conditions/gauges";
 import type { RoadIncident } from "@/lib/conditions/types";
-import { formatAge, freshnessOpacity } from "@/lib/freshness";
+import { ageMs, formatAge, freshnessOpacity } from "@/lib/freshness";
 import type { Report } from "@/lib/types";
 import { gaugeStatus } from "./GaugeSheet";
 
@@ -32,7 +32,7 @@ function row(it: FeedItem, now: number) {
   if (it.kind === "report")
     return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${formatAge(it.at, now)}`, chip: it.r.source === "news" ? "news" : "X", tone: it.r.source };
   if (it.kind === "road")
-    return { id: it.i.id, title: `Road flooding: ${it.i.location}`, sub: `${it.i.neighborhood ?? it.i.area} · ${formatAge(it.at, now)}`, chip: "CHP", tone: "official" as const };
+    return { id: it.i.id, title: `Road flooding: ${it.i.location}`, sub: `${it.i.neighborhood ?? `CHP ${it.i.area} area`} · ${formatAge(it.at, now)}`, chip: "CHP", tone: "official" as const };
   return { id: it.g.id, title: it.g.name, sub: `${gaugeStatus(it.g)} · ${it.g.stageFt.toFixed(1)} ft · ${formatAge(it.at, now)}`, chip: "river", tone: "official" as const };
 }
 
@@ -60,6 +60,8 @@ export function LiveFeed({
   onSelect: (it: FeedItem) => void;
 }) {
   const n = items.length;
+  const old = (it: FeedItem) => it.kind !== "gauge" && ageMs(it.at, now) > 6 * 3600_000;
+  const firstOld = items.findIndex(old);
   const label = n ? `${n} update${n === 1 ? "" : "s"} · ${regionName}` : loading ? "Loading updates…" : unavailable.length ? "Some updates unavailable" : `No updates · ${regionName}`;
   return (
     <div className="pointer-events-auto mb-2 w-[min(24rem,100%)]">
@@ -72,11 +74,14 @@ export function LiveFeed({
               {loading ? "Loading…" : `Nothing reported for ${regionName} in this time window. That doesn't mean streets are dry.`}
             </p>
           ) : (
-            items.map((it) => {
+            items.map((it, i) => {
               const x = row(it, now);
               return (
+                <Fragment key={`${it.kind}-${x.id}`}>
+                {i === firstOld && (
+                  <p className="border-t border-white/10 px-2 pb-1 pt-3 text-[11px] font-semibold text-slate-400">Earlier: over 6 hours ago, may have changed</p>
+                )}
                 <button
-                  key={`${it.kind}-${x.id}`}
                   onClick={() => onSelect(it)}
                   style={{ opacity: it.kind === "gauge" ? 1 : Math.max(0.6, freshnessOpacity(it.at, now)) }}
                   className="flex min-h-14 w-full items-center gap-2 rounded-lg p-1.5 text-left hover:bg-white/5"
@@ -88,6 +93,7 @@ export function LiveFeed({
                   </span>
                   <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${CHIP[x.tone]}`}>{x.chip}</span>
                 </button>
+                </Fragment>
               );
             })
           )}
@@ -100,6 +106,7 @@ export function LiveFeed({
       >
         <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${n ? "bg-rose-500" : "ring-2 ring-rose-500"}`} />
         <span className="truncate">{label}</span>
+        {n > 0 && unavailable.length > 0 && <span className="shrink-0 text-xs font-medium text-amber-300">some missing</span>}
         <span className="text-slate-400">{open ? "▾" : "▴"}</span>
       </button>
     </div>

@@ -1,11 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ConditionsPayload } from "@/lib/conditions/types";
+import type { ConditionsPayload, ConditionsSource } from "@/lib/conditions/types";
 import type { CityConfig } from "@/lib/cities";
 import { tideBannerLine, type TideOutlook } from "@/lib/conditions/tides";
 
 const PT = "America/Los_Angeles";
+const SOURCE_NAME: Record<ConditionsSource, string> = {
+  "nws-alerts": "NWS alerts",
+  "nws-alerts-partial": "some NWS alerts",
+  "nws-forecast": "rain forecast",
+  "noaa-water-level": "current tide level",
+  "noaa-predictions": "high tide times",
+};
 
 function hour(iso: string, withMinutes = false): string {
   return new Date(iso).toLocaleTimeString("en-US", {
@@ -175,7 +182,7 @@ export function ConditionsBanner({
             </button>
           )}
 
-          {failed.length > 0 && <p className="text-slate-500">Unavailable right now: {failed.join(", ")}</p>}
+          {failed.length > 0 && <p className="text-slate-500">Unavailable right now: {failed.map((f) => SOURCE_NAME[f]).join(", ")}</p>}
         </div>
       )}
     </div>

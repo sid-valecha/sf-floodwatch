@@ -5,6 +5,14 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 12:04pm: Easier to use from a shared link
+- **Search tells you when there's no match**, instead of doing nothing. Searching for a place in another region now switches the tab, list and link too.
+- **Older updates are marked.** In the updates list, anything over 6 hours old sits under "Earlier: over 6 hours ago, may have changed".
+- The time filter resets on each visit. Before, picking 30m once made later visits look falsely quiet.
+- If road or river data is missing, the updates button says "some missing". A place's card says when reports can't be loaded, instead of "No recent reports".
+- Bigger map and time buttons, plainer names for missing sources, and labels showing which layers only cover San Francisco.
+- **Tweet angle:** "Search your city on Bay Area Flood Watch to see its risk rating and why: rain, tides, creeks, flood zones and recent reports."
+
 ### 11:59am: Better ratings when official sources go down
 - **Rivers and creeks now count in the risk rating.** A gauge at flood stage in or near a place raises it to at least Moderate. Gilroy now rates High, partly because Uvas Creek is at minor flood stage there.
 - **San Francisco now checks alerts for the whole city**, not one point downtown, so a warning covering only part of SF isn't missed.

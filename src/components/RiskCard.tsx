@@ -21,6 +21,7 @@ export function RiskCard({
   unavailable = false,
   missing = [],
   reports,
+  reportsUnavailable = false,
   now,
   onSelectReport,
   onClose,
@@ -33,6 +34,7 @@ export function RiskCard({
   /** Live sources that failed: the rating stands, but it may read low. */
   missing?: string[];
   reports: Report[];
+  reportsUnavailable?: boolean;
   now: number;
   onSelectReport: (r: Report) => void;
   onClose: () => void;
@@ -50,7 +52,7 @@ export function RiskCard({
         {!risk && (
           <p className="mt-2 text-sm text-slate-300">
             {unavailable
-              ? "No rating right now: official alerts or the forecast are unavailable. That does not mean low risk. Retrying."
+              ? "No rating right now: some official data is unavailable. That does not mean low risk. Retrying."
               : "Checking alerts and forecast…"}
           </p>
         )}
@@ -88,7 +90,7 @@ export function RiskCard({
         <div className="mt-3">
           <p className="mb-1 text-[10px] uppercase tracking-wide text-rose-300">Observed reports here</p>
           {reports.length === 0 ? (
-            <p className="text-xs text-slate-400">No recent reports here.</p>
+            <p className="text-xs text-slate-400">{reportsUnavailable ? "Reports can't be loaded right now. Retrying." : "No recent reports here."}</p>
           ) : (
             <ul className="space-y-1">
               {reports.map((r) => (

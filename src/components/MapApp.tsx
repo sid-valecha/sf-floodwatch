@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LayerKey, LayerVisibility } from "./FloodMap";
 import { ReportSheet } from "./ReportSheet";
@@ -478,7 +477,6 @@ export default function MapApp({ city }: { city: CityConfig }) {
               </button>
             ))}
           </div>
-          <CitySwitcher current={cityId} />
           </div>
           {now > 0 && windowKey !== "all" && payload && reports.length === 0 && (
             <p className="pointer-events-auto max-w-full rounded-lg bg-slate-950/80 px-2.5 py-1 text-[11px] text-slate-200 ring-1 ring-white/10 backdrop-blur">
@@ -532,33 +530,6 @@ export default function MapApp({ city }: { city: CityConfig }) {
         />
       )}
     </main>
-  );
-}
-
-function CitySwitcher({ current }: { current: string }) {
-  const items = [
-    { id: "sf", label: "SF", href: "/" },
-    { id: "la", label: "LA", href: "/la" },
-  ];
-  return (
-    <nav
-      aria-label="City"
-      className="pointer-events-auto flex shrink-0 items-center gap-0.5 rounded-xl bg-slate-950/80 p-0.5 text-xs shadow-lg ring-1 ring-white/10 backdrop-blur"
-    >
-      {items.map((c) => (
-        <Link
-          key={c.id}
-          href={c.href}
-          prefetch={false}
-          aria-current={current === c.id ? "page" : undefined}
-          className={`flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2 font-semibold ${
-            current === c.id ? "bg-sky-500/30 text-sky-100 ring-1 ring-sky-400/50" : "text-slate-300"
-          }`}
-        >
-          {c.label}
-        </Link>
-      ))}
-    </nav>
   );
 }
 

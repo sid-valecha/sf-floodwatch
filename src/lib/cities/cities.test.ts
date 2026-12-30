@@ -19,8 +19,8 @@ const read = (f: string) => readFileSync(new URL(`../../../data/la/${f}`, import
 
 test("parseCity: default sf, case-insensitive, anything else is unknown", () => {
   assert.equal(parseCity(null), "sf");
-  assert.equal(parseCity("la"), "la");
-  assert.equal(parseCity("LA"), "la");
+  assert.equal(parseCity("la"), null, "LA is switched off");
+  assert.equal(parseCity("SF"), "sf");
   assert.equal(parseCity("sf"), "sf");
   assert.equal(parseCity("nyc"), null);
   assert.equal(parseCity(""), null);

@@ -5,6 +5,15 @@ The **Tweet angle** line is a one-liner for posting about the update.
 
 ## 2026-12-30
 
+### 12:35pm: Far more live X reports
+- **The map now reads local agencies on X**: 511 SF Bay, Caltrans, CHP offices, and city and fire accounts. They post flooded roads with the exact spot, often without a photo, so the old photo-only search missed them. X pins went from 4 to 15 right away.
+- **Freeway closures land on the real crossing.** "SR-87 at US-101" is now pinned there, using a table of highway crossings from OpenStreetMap. If a post names a highway that doesn't run near the place, it isn't pinned.
+- **Posts that look back at earlier flooding say so**, and count for less in the risk rating.
+- After a quiet spell the map catches up on what it missed, instead of reading only the newest 25 posts. X posts stay on the map for 12 hours.
+- Repeat posts about one closure become one pin. The updates list shows when X was last checked.
+- The daily limits haven't changed.
+- **Tweet angle:** "Bay Area Flood Watch now pulls flooded-road posts from CHP, Caltrans and 511 on X and pins them at the exact freeway crossing."
+
 ### 12:20pm: Ready for more traffic
 - All servers now share one store (Upstash Redis, free plan). Everyone sees the same X reports, and pins survive a new release.
 - The daily limits on X and Grok use are now one shared count. Before, each server kept its own.

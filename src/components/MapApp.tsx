@@ -18,7 +18,7 @@ import type { ConditionsPayload } from "@/lib/conditions/types";
 import { useConditions, useLive, useRadarTileUrl } from "@/lib/conditions/client";
 import { useTransit } from "@/lib/transit/client";
 import { gaugeRank } from "@/lib/conditions/gauges";
-import { ageMs, maxAgeMs } from "@/lib/freshness";
+import { ageMs, formatAge, maxAgeMs } from "@/lib/freshness";
 import type { Report, ReportsPayload } from "@/lib/types";
 
 const FloodMap = dynamic(() => import("./FloodMap"), {
@@ -190,7 +190,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           retry = setTimeout(() => void load(), 25_000);
         });
     void load();
-    const t = setInterval(() => void load(), 5 * 60_000);
+    const t = setInterval(() => void load(), 2 * 60_000); // the shared CDN copy answers most of these
     return () => {
       cancelled = true;
       clearTimeout(repoll);
@@ -562,7 +562,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           <LiveFeed
             regionName={region.name}
             items={feeds[regionId]}
-            note={payload?.note || undefined}
+            note={payload?.note || (payload?.mode === "live" ? `X posts last checked ${formatAge(payload.fetchedAt, now)}.` : undefined)}
             loading={(!payload && !reportsFailed) || (!live && !liveFailed)}
             unavailable={[
               ...(reportsFailed && !payload ? ["X and news reports"] : []),

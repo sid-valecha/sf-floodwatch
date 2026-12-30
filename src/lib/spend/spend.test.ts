@@ -211,7 +211,7 @@ test("a rejected post is never re-sent to Grok", async () => {
   w.now += 11 * 60_000;
   w.xPosts = [p, post(w.now - 5000, 2)]; // X hands the same post back, plus one new one
   w.xCalls.length = 0;
-  await store.set(key("sf", "since"), "", 10); // lose since_id: X re-serves the old post via the 6 h window
+  await store.set(key("sf", "since"), "", 10); // lose since_id: X re-serves the old post via the 12 h window
   const r = await refreshCity(SF, deps(w, store));
   assert.equal(r.cachedSkips, 1);
   const sent = w.xaiCalls.flatMap((c) => c.posts);
@@ -219,20 +219,34 @@ test("a rejected post is never re-sent to Grok", async () => {
   assert.equal(sent.length, 2);
 });
 
-test("only the 15 newest unseen posts are analysed per refresh; the rest wait", async () => {
-  const posts = Array.from({ length: 20 }, (_, i) => post(T0 - (i + 1) * 60_000, i));
+test("only the 25 newest unseen posts are analysed per refresh; the rest wait", async () => {
+  const posts = Array.from({ length: 30 }, (_, i) => post(T0 - (i + 1) * 60_000, i));
   const w = world({ xPosts: posts });
   const store = shared(w);
   const r = await refreshCity(SF, deps(w, store));
-  assert.equal(r.grokAnalysed, 15);
+  assert.equal(r.grokAnalysed, 25);
   const sent = new Set(w.xaiCalls.flatMap((c) => c.posts));
-  assert.equal(sent.size, 15);
-  assert.ok(sent.has(posts[0].id) && !sent.has(posts[19].id));
+  assert.ok(sent.has(posts[0].id) && !sent.has(posts[29].id));
   w.now += 11 * 60_000;
   w.xPosts = [];
   const r2 = await refreshCity(SF, deps(w, store));
   assert.equal(r2.grokAnalysed, 5); // the leftover 5, picked up next refresh
-  assert.equal(new Set(w.xaiCalls.flatMap((c) => c.posts)).size, 20);
+  assert.equal(new Set(w.xaiCalls.flatMap((c) => c.posts)).size, 30);
+});
+
+test("extra searches each keep their own place, and read more after a gap", async () => {
+  const two = { ...SF, extraQueries: ["agencies"], catchUpPosts: 75 };
+  const w = world({ xPosts: [post(T0 - 60_000)] });
+  const store = shared(w);
+  await refreshCity(two, deps(w, store));
+  assert.deepEqual(w.xCalls.map((u) => u.searchParams.get("query") === "agencies"), [false, true]);
+  assert.deepEqual(w.xCalls.map((u) => u.searchParams.get("max_results")), ["75", "75"], "first run has a gap to fill");
+  assert.ok((await store.get(key("sf", "since"))) && (await store.get(key("sf", "since1"))));
+  w.now += 11 * 60_000;
+  await refreshCity(two, deps(w, store));
+  assert.deepEqual(w.xCalls.slice(2).map((u) => u.searchParams.get("max_results")), ["25", "25"]);
+  assert.ok(w.xCalls.slice(2).every((u) => u.searchParams.get("since_id")));
+  assert.equal(await xUsed(store, w), 2, "unused reservations are refunded");
 });
 
 test("quiet makes zero paid calls", async () => {
@@ -296,7 +310,7 @@ test("earlier reports survive an incremental refresh", async () => {
   await refreshCity(SF, deps(w, store));
   const ids = (await payloadOf(store)).reports.map((r) => r.id).sort();
   assert.deepEqual(ids, [`x-${a.id}`, `x-${b.id}`].sort());
-  // the second X call used since_id, not the 6 h window
+  // the second X call used since_id, not the 12 h window
   assert.equal(w.xCalls[1].searchParams.get("since_id"), a.id);
   assert.equal(w.xCalls[1].searchParams.get("start_time"), null);
   assert.equal(w.xCalls[0].searchParams.get("since_id"), null);
@@ -304,12 +318,12 @@ test("earlier reports survive an incremental refresh", async () => {
   assert.equal(w.xCalls[0].searchParams.get("max_results"), "25");
 });
 
-test("reports older than 6 h drop out of the live set", async () => {
+test("reports older than 12 h drop out of the live set", async () => {
   const a = post(T0 - 60_000, 1);
   const w = world({ xPosts: [a] });
   const store = shared(w);
   await refreshCity(SF, deps(w, store));
-  w.now += 7 * 3600_000;
+  w.now += 13 * 3600_000;
   w.events = ["Flood Warning"];
   await store.set(key("sf", "level"), "active", 60);
   w.xPosts = [];
@@ -346,9 +360,9 @@ test("since_id is not advanced when the store fails, and the fresh posts are not
   assert.equal(await inner.get(key("sf", "since")), p.id);
 });
 
-test("since_id older than 6 h falls back to start_time", () => {
+test("since_id older than 12 h falls back to start_time", () => {
   assert.equal(usableSinceId(mkId(T0 - 3600_000), T0), mkId(T0 - 3600_000));
-  assert.equal(usableSinceId(mkId(T0 - 7 * 3600_000), T0), undefined);
+  assert.equal(usableSinceId(mkId(T0 - 13 * 3600_000), T0), undefined);
   assert.equal(usableSinceId(null, T0), undefined);
   assert.equal(usableSinceId("abc", T0), undefined);
 });

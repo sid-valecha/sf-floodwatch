@@ -5,6 +5,7 @@ export const MAX_RELATED = 3;
 
 /** Higher is better: firsthand, then has image, then confidence, then newest. */
 function better(a: Report, b: Report): boolean {
+  if (!!a.recap !== !!b.recap) return !a.recap;
   if (a.isFirsthand !== b.isFirsthand) return a.isFirsthand;
   if (!!a.imageUrl !== !!b.imageUrl) return !!a.imageUrl;
   if (a.confidence !== b.confidence) return a.confidence > b.confidence;
@@ -19,8 +20,13 @@ const norm = (k: string | null | undefined) => (k ?? "").trim().toLowerCase();
  */
 export function mergeIncidents(items: { report: Report; incidentKey?: string | null }[]): Report[] {
   const groups = new Map<string, { report: Report }[]>();
+  const byStreet = new Map<string, string>();
   items.forEach((it, i) => {
-    const k = norm(it.incidentKey);
+    // Agencies repeat the same closure for hours, and each batch may name it differently: same street and place = same incident.
+    const street = norm(it.report.crossStreet).replace(/[^a-z0-9]+/g, " ").trim();
+    const known = street ? byStreet.get(`${it.report.neighborhood}\u0000${street}`) : undefined;
+    const k = known ?? norm(it.incidentKey);
+    if (street && k) byStreet.set(`${it.report.neighborhood}\u0000${street}`, k);
     const gk = k ? `${it.report.neighborhood}\u0000${k}` : `\u0001solo-${i}`;
     const g = groups.get(gk);
     if (g) g.push(it);

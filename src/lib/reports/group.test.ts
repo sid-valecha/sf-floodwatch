@@ -82,3 +82,20 @@ test("merged pin borrows newest image when winner has none; keeps own image; sol
   out = mergeIncidents([{ report: mk("1"), incidentKey: "k" }]);
   assert.equal(out[0].imageUrl, undefined);
 });
+
+test("the same street and place is one incident even when the keys differ", () => {
+  const out = mergeIncidents([
+    { report: mk("1", { crossStreet: "US-101 & Alum Rock Ave" }), incidentKey: "us-101-alum-rock" },
+    { report: mk("2", { crossStreet: "US 101 & Alum Rock Ave" }), incidentKey: "alum-rock-freeway-flood" },
+    { report: mk("3", { crossStreet: "SR-87 & US-101" }), incidentKey: "sr-87" },
+  ]);
+  assert.equal(out.length, 2);
+});
+
+test("a post about flooding happening now is kept over a look back at it", () => {
+  const out = mergeIncidents([
+    { report: mk("1", { recap: true, isFirsthand: true }), incidentKey: "k" },
+    { report: mk("2", {}), incidentKey: "k" },
+  ]);
+  assert.equal(out[0].recap, undefined);
+});

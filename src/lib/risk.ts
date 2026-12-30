@@ -168,12 +168,12 @@ export function scoreNeighborhood(
     const age = Math.max(0, rawAge);
     const rec = recency(age);
     if (rec === 0) continue;
-    sum += (SEVERITY_WEIGHT[r.severity] ?? 1) * rec;
+    sum += (SEVERITY_WEIGHT[r.severity] ?? 1) * rec * (r.recap ? 0.5 : 1); // a look back at earlier flooding counts half
     ids.push(r.id);
     recent12h++;
     if (age < 2 * HOUR) {
       recent2h++;
-      if (r.severity === "high") freshHigh = true;
+      if (r.severity === "high" && !r.recap) freshHigh = true;
     }
   }
   const repPts = roundHalf(Math.min(4, sum));

@@ -16,7 +16,13 @@ export const CITIES: Record<string, ReportsCity> = {
     id: "bay",
     name: "the San Francisco Bay Area",
     query:
-      '(flood OR flooding OR flooded OR "under water") ("Bay Area" OR "San Francisco" OR "San Jose" OR "San Mateo" OR "Redwood City" OR "Palo Alto" OR "Santa Clara" OR Sunnyvale OR Pacifica OR "Daly City" OR Oakland OR Berkeley OR Hayward OR "San Leandro" OR Fremont OR "Contra Costa" OR "Walnut Creek" OR "Marin County" OR "San Rafael" OR "San Anselmo" OR "Santa Rosa" OR Petaluma OR Napa OR "I-880" OR "Highway 101") has:media -is:retweet lang:en',
+      '(flood OR flooding OR flooded OR "under water") ("Bay Area" OR "San Francisco" OR "San Jose" OR "San Mateo" OR "Redwood City" OR "Palo Alto" OR "Santa Clara" OR Sunnyvale OR Pacifica OR "Daly City" OR Oakland OR Berkeley OR Hayward OR "San Leandro" OR Fremont OR "Contra Costa" OR "Walnut Creek" OR "Marin County" OR "San Rafael" OR "San Anselmo" OR "Santa Rosa" OR Petaluma OR Napa OR "I-880" OR "Highway 101") has:media -is:retweet -is:reply lang:en',
+    // Local agencies that post road flooding with an exact spot. No photo needed. (Handles checked for activity 2026-12-30;
+    // NWS is left out because its alerts are already on the map.)
+    extraQueries: [
+      '(flood OR flooded OR flooding OR "high water" OR "water rescue") (from:511SFBay OR from:CaltransD4 OR from:CHPSanJose OR from:CHPDublin OR from:CHPOakland OR from:CHPMarin OR from:CHPSantaRosa OR from:SanRafaelPolice OR from:CALFIRECZU OR from:SanMateoPD OR from:SMCSheriff OR from:RedwoodCityPD OR from:FremontPD OR from:SF_emergency OR from:SanJosePD OR from:SCCgov OR from:CityofSanJose OR from:SantaRosaCA OR from:valleywater OR from:sfpublicworks) -is:retweet -is:reply',
+    ],
+    catchUpPosts: 75,
     nwsPoint: getServerCity("bay").nwsPoints[0],
     nwsPoints: getServerCity("bay").nwsPoints,
     neighborhoods: Object.keys(bayCentroids),

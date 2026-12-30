@@ -18,6 +18,8 @@ export interface Extraction {
   summary: string;
   is_firsthand: boolean;
   is_flooding: boolean;
+  /** false: the post looks back at earlier flooding. Missing in old data. */
+  is_current?: boolean;
   confidence: number;
   incident_key: string;
 }
@@ -41,6 +43,7 @@ const schemaFor = (neighborhoods: string[]) => ({
           "summary",
           "is_firsthand",
           "is_flooding",
+          "is_current",
           "confidence",
           "incident_key",
         ],
@@ -53,6 +56,7 @@ const schemaFor = (neighborhoods: string[]) => ({
           summary: { type: "string" },
           is_firsthand: { type: "boolean" },
           is_flooding: { type: "boolean" },
+          is_current: { type: "boolean" },
           confidence: { type: "number" },
           incident_key: { type: "string" },
         },
@@ -64,13 +68,14 @@ const schemaFor = (neighborhoods: string[]) => ({
 const instructionsFor = (city: ReportsCity) => `You analyze X posts about possible street flooding in ${city.name} during a storm.
 For EACH post below, return one item with:
 - post_id: the post's id exactly as given.
-- neighborhood: one value copied exactly from this list, or null if you cannot tell: ${JSON.stringify(city.areas ?? city.neighborhoods)}${city.areas ? "\n  The list is grouped by area; return only the place name. For a freeway or creek, choose the place it runs through at that spot. If the post names only a whole county or 'the Bay Area', return null." : ""}
-- cross_street: the intersection or street address (e.g. "Folsom St & 17th St"), or null.
+- neighborhood: one value copied exactly from this list, or null if you cannot tell: ${JSON.stringify(city.areas ?? city.neighborhoods)}${city.areas ? "\n  The list is grouped by area; return only the place name. For a freeway or creek, choose the place it runs through at that spot. For the SFO airport use Millbrae. If a post names a city that is in the list, that is enough: use it. If it names only a whole county or 'the Bay Area', return null." : ""}
+- cross_street: the intersection or street address (e.g. "Folsom St & 17th St"; for a freeway, the freeway and the crossing road, e.g. "US-101 & Alum Rock Ave"), or null.
 - location_evidence: how you located it: "text", "image: street sign", "image: landmark", "image: business", or "both" (text and photo agree).
 - severity: low (ponding/puddles), med (lane or sidewalk flooded, cars slowed), high (deep water, stalled cars, water entering buildings).
 - summary: at most 15 words describing what is seen.
 - is_firsthand: true if the poster appears to be on scene (own photo, present tense).
-- is_flooding: true only if the post shows or reports actual flooding/ponding in ${city.name} now. False for jokes, forecasts, other cities, old events, ads, unrelated "flood" usage.
+- is_flooding: true if the post shows or reports real flooding in ${city.name} from the current storm (the last 24 hours before created_at): flooded streets, freeways, homes, lots or runways, roads closed by flooding, water rescues, creeks over their banks. False for general safety advice, forecasts, warnings with no flooding reported, a road that has reopened or cleared, landslides without water, jokes, other regions, flooding from earlier storms or years, ads, and unrelated "flood" usage.
+- is_current: true if the flooding or closure was happening when the post was made (present tense, a live closure, "ongoing", "remains closed"). False if the post looks back ("last night", "Tuesday", a news recap or compilation).
 - confidence: 0-1, your confidence in the flooding AND the location.
 - incident_key: a short lowercase hyphenated slug naming the ONE physical event shown or described (e.g. "waymo-stalled-oak-st", "moscone-ceiling-leak"). Reposts, quote-posts, replies or commentary about the same event MUST share the exact same key, even from different accounts or with different photos. Use a distinct key for each distinct event.
 Look carefully at the photos: read street signs, business names and storefronts, transit stops, and landmarks to locate the scene.

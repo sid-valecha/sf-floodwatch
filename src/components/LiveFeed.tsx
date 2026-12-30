@@ -30,7 +30,7 @@ const CHIP = {
 
 function row(it: FeedItem, now: number) {
   if (it.kind === "report")
-    return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${formatAge(it.at, now)}`, chip: it.r.source === "news" ? "news" : "X", tone: it.r.source };
+    return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${it.r.recap ? "earlier flooding, posted " : ""}${formatAge(it.at, now)}`, chip: it.r.source === "news" ? "news" : "X", tone: it.r.source };
   if (it.kind === "road")
     return { id: it.i.id, title: `Road flooding: ${it.i.location}`, sub: `${it.i.neighborhood ?? `CHP ${it.i.area} area`} · ${formatAge(it.at, now)}`, chip: "CHP", tone: "official" as const };
   return { id: it.g.id, title: it.g.name, sub: `${gaugeStatus(it.g)} · ${it.g.stageFt.toFixed(1)} ft · ${formatAge(it.at, now)}`, chip: "river", tone: "official" as const };

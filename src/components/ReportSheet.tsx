@@ -33,12 +33,13 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
             </button>
           </div>
           <p className="text-[15px] font-medium leading-snug">{r.summary}</p>
+          {r.recap && <p className="text-xs text-amber-200">Looks back at earlier flooding. It may have cleared since.</p>}
           <p className="text-sm text-slate-300">
             {r.crossStreet ? `${r.crossStreet}, ` : ""}
             {r.neighborhood}
           </p>
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-400">
-            <dt>Age</dt>
+            <dt>Posted</dt>
             <dd className="text-slate-200">{formatAge(r.createdAt)}</dd>
             <dt>Location</dt>
             <dd className="text-slate-200">

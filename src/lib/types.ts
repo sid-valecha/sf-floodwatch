@@ -28,6 +28,8 @@ export interface Report {
   locationDetail?: string;
   confidence: number; // 0-1
   isFirsthand: boolean;
+  /** The post looks back at earlier flooding, so its age is not the age of the flooding. */
+  recap?: boolean;
   imageUrl?: string;
   lng: number;
   lat: number;

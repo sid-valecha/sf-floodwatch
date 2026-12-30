@@ -46,10 +46,11 @@ export interface RefreshResult {
 }
 
 export const key = (cityId: string, suffix: string) => `rep:${cityId}:${suffix}`;
-const SIX_H_SEC = POLICY.liveWindowMs / 1000;
+const WINDOW_SEC = POLICY.liveWindowMs / 1000;
 const MAX_LIVE = 100;
 
-type PostRecord = { state: "done"; placed: PlacedItem | null } | { state: "failed"; n: number };
+/** `why`: the reason a post was not pinned, for checking the pipeline. */
+type PostRecord = { state: "done"; placed: PlacedItem | null; why?: string } | { state: "failed"; n: number };
 
 function parse<T>(raw: string | null | undefined): T | null {
   if (!raw) return null;
@@ -67,7 +68,7 @@ export function snowflakeMs(id: string): number {
   return Number((BigInt(id) >> BigInt(22)) + BigInt("1288834974657"));
 }
 
-/** since_id is usable only while it is inside the 6 h window; older, malformed or missing falls back to start_time. */
+/** since_id is usable only while it is inside the 12 h window; older, malformed or missing falls back to start_time. */
 export function usableSinceId(raw: string | null, nowMs: number): string | undefined {
   if (!raw || !/^\d{10,}$/.test(raw)) return undefined;
   return nowMs - snowflakeMs(raw) > POLICY.liveWindowMs ? undefined : raw;
@@ -95,29 +96,44 @@ export async function getLevel(city: ReportsCity, deps: RefreshDeps): Promise<Le
   return level;
 }
 
-async function readPosts(city: ReportsCity, deps: RefreshDeps, guard: Guard, level: Level, sinceRaw: string | null, signal: AbortSignal) {
+/** Store key of a search's newest-read post id. The first search keeps the original key. */
+const sinceKey = (i: number) => (i ? `since${i}` : "since");
+
+async function readPosts(city: ReportsCity, deps: RefreshDeps, guard: Guard, level: Level, sinceRaws: (string | null)[], signal: AbortSignal) {
   const t = deps.now();
-  const out = { posts: [] as RawPost[], viaX: false, budgetHit: false };
+  const out = { posts: [] as RawPost[], newest: [] as { i: number; id: string }[], budgetHit: false };
   let xFailed = false;
+  let okReads = 0;
   if (deps.xToken) {
-    if (await guard.reserve("x", POLICY.xPostsPerRefresh)) {
+    for (const [i, query] of [city.query, ...(city.extraQueries ?? [])].entries()) {
+      const sinceId = usableSinceId(sinceRaws[i] ?? null, t);
+      const gap = !sinceId || t - snowflakeMs(sinceId) > POLICY.catchUpAfterMs;
+      const max = gap && city.catchUpPosts ? city.catchUpPosts : POLICY.xPostsPerRefresh;
+      if (!(await guard.reserve("x", max))) {
+        out.budgetHit = true; // over budget: never fall back to a different paid source
+        break;
+      }
+      let posts: RawPost[];
       try {
-        out.posts = await new XApiSource(deps.xToken, city, deps.fetchImpl).fetchPosts({
-          sinceId: usableSinceId(sinceRaw, t),
+        posts = await new XApiSource(deps.xToken, { ...city, query }, deps.fetchImpl).fetchPosts({
+          sinceId,
           startTime: new Date(t - POLICY.liveWindowMs).toISOString().replace(/\.\d{3}Z$/, "Z"),
-          max: POLICY.xPostsPerRefresh,
+          max,
           signal,
         });
-        out.viaX = true;
       } catch (e) {
         xFailed = true; // keep the reservation: we may have been billed
         console.warn(`[reports] X API failed: ${(e as Error).message.slice(0, 160)}`);
+        continue;
       }
+      okReads++;
       // Refund only after a successful response. A failed refund just overcounts, so it never fails the refresh.
-      if (out.viaX) await guard.refund("x", POLICY.xPostsPerRefresh - out.posts.length).catch(() => {});
-    } else {
-      out.budgetHit = true; // over budget: never fall back to a different paid source
+      await guard.refund("x", max - posts.length).catch(() => {});
+      const id = maxId([sinceRaws[i], ...posts.map((p) => p.id)]);
+      if (posts.length && id) out.newest.push({ i, id });
+      out.posts.push(...posts);
     }
+    if (okReads) xFailed = false; // one search working is enough: no paid fallback
   }
   // Grok x_search has no readable post cap: active only, once an hour per city, flat reservation.
   const fallbackOk = (!deps.xToken || xFailed) && !out.budgetHit && !signal.aborted && level === "active" && !!deps.xaiKey;
@@ -135,11 +151,12 @@ async function doRefresh(city: ReportsCity, deps: RefreshDeps, guard: Guard, lev
   const { store, now } = deps;
   const k = (s: string) => key(city.id, s);
   const signal = AbortSignal.timeout(deps.deadlineMs ?? 50_000);
-  const [sinceRaw, pendingRaw, liveRaw] = await store.mget([k("since"), k("pending"), k("live")]);
+  const searches = 1 + (city.extraQueries?.length ?? 0);
+  const [pendingRaw, liveRaw, ...sinceRaws] = await store.mget([k("pending"), k("live"), ...Array.from({ length: searches }, (_, i) => k(sinceKey(i)))]);
   const cutoff = now() - POLICY.liveWindowMs;
   const fresh = (p: { createdAt: string }) => Date.parse(p.createdAt) >= cutoff;
 
-  const read = await readPosts(city, deps, guard, level, sinceRaw, signal);
+  const read = await readPosts(city, deps, guard, level, sinceRaws, signal);
   res.xRead = read.posts.length;
   res.budgetHit = read.budgetHit;
 
@@ -147,11 +164,8 @@ async function doRefresh(city: ReportsCity, deps: RefreshDeps, guard: Guard, lev
   const merged = new Map<string, RawPost>();
   for (const p of [...(parse<RawPost[]>(pendingRaw) ?? []), ...read.posts]) if (fresh(p)) merged.set(p.id, p);
   let pending = [...merged.values()];
-  if (read.posts.length) await store.set(k("pending"), JSON.stringify(pending), SIX_H_SEC + 600);
-  if (read.viaX && read.posts.length) {
-    const newest = maxId([sinceRaw, ...read.posts.map((p) => p.id)]);
-    if (newest) await store.set(k("since"), newest, POLICY.postCacheTtlSec);
-  }
+  if (read.posts.length) await store.set(k("pending"), JSON.stringify(pending), WINDOW_SEC + 600);
+  for (const n of read.newest) await store.set(k(sinceKey(n.i)), n.id, POLICY.postCacheTtlSec);
 
   // Which pending posts still need Grok? Anything with a cached result (accepted OR rejected) never goes again.
   const recs = (await store.mget(pending.map((p) => k(`post:${p.id}`)))).map((r) => parse<PostRecord>(r));
@@ -190,7 +204,7 @@ async function doRefresh(city: ReportsCity, deps: RefreshDeps, guard: Guard, lev
       const hit = placedBy.get(`x-${it.post_id}`) ?? null;
       if (hit) added.push(hit);
       drop.add(it.post_id);
-      writes.push(store.set(k(`post:${it.post_id}`), JSON.stringify({ state: "done", placed: hit } as PostRecord), POLICY.postCacheTtlSec));
+      writes.push(store.set(k(`post:${it.post_id}`), JSON.stringify({ state: "done", placed: hit, ...(hit ? {} : { why: !it.is_flooding ? "not flooding" : it.neighborhood ? "not placed" : "no location" }) } as PostRecord), POLICY.postCacheTtlSec));
     }
     for (const id of r.failedIds) {
       const n = (attempts.get(id) ?? 0) + 1;
@@ -201,10 +215,10 @@ async function doRefresh(city: ReportsCity, deps: RefreshDeps, guard: Guard, lev
     allFailed = r.attemptedIds.length > 0 && r.items.length === 0;
   }
   pending = pending.filter((p) => !drop.has(p.id));
-  await store.set(k("pending"), JSON.stringify(pending), SIX_H_SEC + 600);
+  await store.set(k("pending"), JSON.stringify(pending), WINDOW_SEC + 600);
   if (allFailed) throw new Error("all Grok extraction batches failed");
 
-  // Live set: accepted results from the last 6 h, merged. Earlier reports are kept, never rebuilt from scratch.
+  // Live set: accepted results from the last 12 h, merged. Earlier reports are kept, never rebuilt from scratch.
   const liveMap = new Map<string, PlacedItem>();
   for (const it of [...(parse<PlacedItem[]>(liveRaw) ?? []), ...added]) if (fresh(it.report)) liveMap.set(it.report.id, it);
   const live = [...liveMap.values()].sort((a, b) => Date.parse(b.report.createdAt) - Date.parse(a.report.createdAt)).slice(0, MAX_LIVE);

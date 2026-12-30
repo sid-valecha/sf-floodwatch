@@ -14,6 +14,10 @@ export interface ReportsCity {
   id: string;
   name: string; // used in prompts, e.g. "San Francisco"
   query: string; // X recent-search query
+  /** More searches run on every refresh, each with its own place marker and reservation. */
+  extraQueries?: string[];
+  /** Posts to read per search after a long gap (or on the first run), so the busiest hours are not skipped. */
+  catchUpPosts?: number;
   nwsPoint: string; // "lat,lon" for the NWS alert lookup
   /** All points to check when one is not enough (a large city). Defaults to [nwsPoint]. */
   nwsPoints?: string[];

@@ -60,6 +60,7 @@ async function toReport(
     locationDetail: x.location_evidence,
     confidence: Math.max(0, Math.min(1, x.confidence)),
     isFirsthand: x.is_firsthand,
+    ...(x.is_current === false ? { recap: true } : {}),
     imageUrl: post.imageUrls[0],
     lng: point[0],
     lat: point[1],

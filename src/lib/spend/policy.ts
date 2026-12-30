@@ -8,7 +8,9 @@ export const POLICY = {
   grokPostsPerDayCity: 300,
   // Per refresh.
   xPostsPerRefresh: 25,
-  grokPostsPerRefresh: 15,
+  grokPostsPerRefresh: 25,
+  // A search whose last post read is older than this has a gap to fill (see ReportsCity.catchUpPosts).
+  catchUpAfterMs: 45 * 60_000,
   // Refresh interval by storm level. Quiet = no paid calls at all.
   activeIntervalMs: 10 * 60_000,
   watchIntervalMs: 30 * 60_000,
@@ -26,7 +28,7 @@ export const POLICY = {
   grokSearchReserve: 20,
   grokSearchMinIntervalMs: 3600_000,
   // Windows and TTLs.
-  liveWindowMs: 6 * 3600_000,
+  liveWindowMs: 12 * 3600_000, // same as the map: X posts disappear after 12 h
   postCacheTtlSec: 24 * 3600,
   dayKeyTtlSec: 48 * 3600,
   lockTtlSec: 70,

@@ -114,7 +114,7 @@ export function ChpSheet({ incident, now, onClose }: { incident: RoadIncident; n
           )}
         </dl>
         <a href={incident.url} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${LINK}`}>
-          Source: {incident.agency === "caltrans" ? "Caltrans road conditions" : "CHP incident feed"} ↗
+          Source: {incident.agency === "caltrans" ? "Caltrans QuickMap" : "CHP incident feed"} ↗
         </a>
       </div>
     </div>

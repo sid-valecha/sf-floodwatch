@@ -4,7 +4,8 @@
 import type { RoadIncident } from "./types";
 
 export const CALTRANS_URL = "https://cwwp2.dot.ca.gov/data/d4/lcs/lcsStatusD04.json";
-const roadPage = (route: string) => `https://roads.dot.ca.gov/?roadnumber=${route.replace(/\D/g, "")}`;
+/** Caltrans' own map. Its text page (roads.dot.ca.gov) can miss closures that this feed has. */
+const MAP_URL = "https://quickmap.dot.ca.gov/";
 const UA = "flood-map/1.0";
 
 export interface RawClosure {
@@ -67,7 +68,7 @@ export function parseClosures(raw: RawClosure[], nowMs: number, placeOf: (lng: n
       lng,
       lat,
       neighborhood: placeOf(lng, lat),
-      url: roadPage(b.beginRoute),
+      url: MAP_URL,
       directions: new Set([dir]),
     });
   }

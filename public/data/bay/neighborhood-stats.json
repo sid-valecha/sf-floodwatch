@@ -834,7 +834,7 @@
  },
  "Montalvin Manor": {
   "sfpucPct": 0,
-  "femaHighPct": 7.7,
+  "femaHighPct": 7.5,
   "femaModPct": 0,
   "centroid": [
    -122.33001,
@@ -851,7 +851,7 @@
  },
  "Tomales": {
   "sfpucPct": 0,
-  "femaHighPct": 2.6,
+  "femaHighPct": 3,
   "femaModPct": 0,
   "centroid": [
    -122.90538,
@@ -1055,7 +1055,7 @@
  },
  "East Richmond Heights": {
   "sfpucPct": 0,
-  "femaHighPct": 2,
+  "femaHighPct": 2.1,
   "femaModPct": 0,
   "centroid": [
    -122.31397,
@@ -1123,7 +1123,7 @@
  },
  "Contra Costa Centre": {
   "sfpucPct": 0,
-  "femaHighPct": 2.2,
+  "femaHighPct": 2.1,
   "femaModPct": 0,
   "centroid": [
    -122.05393,
@@ -1157,7 +1157,7 @@
  },
  "Tara Hills": {
   "sfpucPct": 0,
-  "femaHighPct": 2.1,
+  "femaHighPct": 2,
   "femaModPct": 0,
   "centroid": [
    -122.31881,
@@ -1174,7 +1174,7 @@
  },
  "North Gate": {
   "sfpucPct": 0,
-  "femaHighPct": 14.7,
+  "femaHighPct": 14.8,
   "femaModPct": 0,
   "centroid": [
    -121.99778,
@@ -1429,7 +1429,7 @@
  },
  "Cherryland": {
   "sfpucPct": 0,
-  "femaHighPct": 7.7,
+  "femaHighPct": 7.6,
   "femaModPct": 0,
   "centroid": [
    -122.10379,
@@ -1769,7 +1769,7 @@
  },
  "Downtown (Oakland)": {
   "sfpucPct": 0,
-  "femaHighPct": 16.4,
+  "femaHighPct": 25.6,
   "femaModPct": 0,
   "centroid": [
    -122.26737,
@@ -1956,7 +1956,7 @@
  },
  "Fulton": {
   "sfpucPct": 0,
-  "femaHighPct": 0.9,
+  "femaHighPct": 0.8,
   "femaModPct": 0,
   "centroid": [
    -122.77339,
@@ -1973,7 +1973,7 @@
  },
  "Monte Rio": {
   "sfpucPct": 0,
-  "femaHighPct": 25.9,
+  "femaHighPct": 25.8,
   "femaModPct": 0,
   "centroid": [
    -123.01474,
@@ -2041,7 +2041,7 @@
  },
  "Moss Beach": {
   "sfpucPct": 0,
-  "femaHighPct": 7.6,
+  "femaHighPct": 7.7,
   "femaModPct": 0,
   "centroid": [
    -122.5036,
@@ -2092,7 +2092,7 @@
  },
  "East Palo Alto": {
   "sfpucPct": 0,
-  "femaHighPct": 11.9,
+  "femaHighPct": 45.8,
   "femaModPct": 0,
   "centroid": [
    -122.13522,
@@ -2126,7 +2126,7 @@
  },
  "San Pablo": {
   "sfpucPct": 0,
-  "femaHighPct": 10.6,
+  "femaHighPct": 9.5,
   "femaModPct": 0,
   "centroid": [
    -122.34253,
@@ -2313,7 +2313,7 @@
  },
  "San Lorenzo": {
   "sfpucPct": 0,
-  "femaHighPct": 8.6,
+  "femaHighPct": 7.4,
   "femaModPct": 0,
   "centroid": [
    -122.1332,
@@ -2364,7 +2364,7 @@
  },
  "Brisbane": {
   "sfpucPct": 0,
-  "femaHighPct": 14,
+  "femaHighPct": 11.9,
   "femaModPct": 0,
   "centroid": [
    -122.40214,
@@ -2432,7 +2432,7 @@
  },
  "Cloverdale": {
   "sfpucPct": 0,
-  "femaHighPct": 16.5,
+  "femaHighPct": 16.4,
   "femaModPct": 0,
   "centroid": [
    -123.01488,
@@ -2483,7 +2483,7 @@
  },
  "Glenview/Redwood Heights (Oakland)": {
   "sfpucPct": 0,
-  "femaHighPct": 0.3,
+  "femaHighPct": 0.5,
   "femaModPct": 0,
   "centroid": [
    -122.20798,
@@ -2534,7 +2534,7 @@
  },
  "Clayton": {
   "sfpucPct": 0,
-  "femaHighPct": 4.9,
+  "femaHighPct": 5.3,
   "femaModPct": 0,
   "centroid": [
    -121.9301,
@@ -2653,7 +2653,7 @@
  },
  "Foster City": {
   "sfpucPct": 0,
-  "femaHighPct": 17.6,
+  "femaHighPct": 17.5,
   "femaModPct": 0,
   "centroid": [
    -122.26619,
@@ -2721,7 +2721,7 @@
  },
  "Burlingame": {
   "sfpucPct": 0,
-  "femaHighPct": 18.2,
+  "femaHighPct": 18.3,
   "femaModPct": 0,
   "centroid": [
    -122.36671,
@@ -2755,7 +2755,7 @@
  },
  "Belmont": {
   "sfpucPct": 0,
-  "femaHighPct": 3.1,
+  "femaHighPct": 3.2,
   "femaModPct": 0,
   "centroid": [
    -122.29526,
@@ -2789,7 +2789,7 @@
  },
  "Tamalpais-Homestead Valley": {
   "sfpucPct": 0,
-  "femaHighPct": 5.5,
+  "femaHighPct": 5.6,
   "femaModPct": 0,
   "centroid": [
    -122.53817,
@@ -3095,7 +3095,7 @@
  },
  "Bethel Island": {
   "sfpucPct": 0,
-  "femaHighPct": 97.3,
+  "femaHighPct": 97.2,
   "femaModPct": 0,
   "centroid": [
    -121.64036,
@@ -3129,7 +3129,7 @@
  },
  "Eastlake/Fruitvale (Oakland)": {
   "sfpucPct": 0,
-  "femaHighPct": 1.4,
+  "femaHighPct": 5.4,
   "femaModPct": 0,
   "centroid": [
    -122.23047,
@@ -3299,7 +3299,7 @@
  },
  "Inverness": {
   "sfpucPct": 0,
-  "femaHighPct": 14,
+  "femaHighPct": 14.1,
   "femaModPct": 0,
   "centroid": [
    -122.8471,
@@ -3350,7 +3350,7 @@
  },
  "Rio Vista": {
   "sfpucPct": 0,
-  "femaHighPct": 21.6,
+  "femaHighPct": 21.7,
   "femaModPct": 0,
   "centroid": [
    -121.70247,
@@ -3401,7 +3401,7 @@
  },
  "Rohnert Park": {
   "sfpucPct": 0,
-  "femaHighPct": 2.1,
+  "femaHighPct": 2.2,
   "femaModPct": 0,
   "centroid": [
    -122.69645,
@@ -3435,7 +3435,7 @@
  },
  "Windsor": {
   "sfpucPct": 0,
-  "femaHighPct": 9.4,
+  "femaHighPct": 10,
   "femaModPct": 0,
   "centroid": [
    -122.80545,
@@ -3503,7 +3503,7 @@
  },
  "Coliseum/Airport (Oakland)": {
   "sfpucPct": 0,
-  "femaHighPct": 36,
+  "femaHighPct": 35.8,
   "femaModPct": 0,
   "centroid": [
    -122.21466,
@@ -3605,7 +3605,7 @@
  },
  "West Oakland (Oakland)": {
   "sfpucPct": 0,
-  "femaHighPct": 12.1,
+  "femaHighPct": 14.3,
   "femaModPct": 0,
   "centroid": [
    -122.30748,
@@ -3707,7 +3707,7 @@
  },
  "Bodega Bay": {
   "sfpucPct": 0,
-  "femaHighPct": 17.9,
+  "femaHighPct": 18,
   "femaModPct": 0,
   "centroid": [
    -123.03085,
@@ -3758,7 +3758,7 @@
  },
  "Menlo Park": {
   "sfpucPct": 0,
-  "femaHighPct": 44.4,
+  "femaHighPct": 46.9,
   "femaModPct": 0,
   "centroid": [
    -122.16764,
@@ -3928,7 +3928,7 @@
  },
  "Alameda": {
   "sfpucPct": 0,
-  "femaHighPct": 17.9,
+  "femaHighPct": 30.1,
   "femaModPct": 0,
   "centroid": [
    -122.26632,
@@ -4115,7 +4115,7 @@
  },
  "Benicia": {
   "sfpucPct": 0,
-  "femaHighPct": 10.1,
+  "femaHighPct": 14.1,
   "femaModPct": 0,
   "centroid": [
    -122.15256,
@@ -4149,7 +4149,7 @@
  },
  "Brentwood": {
   "sfpucPct": 0,
-  "femaHighPct": 1.6,
+  "femaHighPct": 1.5,
   "femaModPct": 0,
   "centroid": [
    -121.71898,
@@ -4200,7 +4200,7 @@
  },
  "Lafayette": {
   "sfpucPct": 0,
-  "femaHighPct": 2.7,
+  "femaHighPct": 2.8,
   "femaModPct": 0,
   "centroid": [
    -122.11886,
@@ -4217,7 +4217,7 @@
  },
  "Oakley": {
   "sfpucPct": 0,
-  "femaHighPct": 36.2,
+  "femaHighPct": 35.9,
   "femaModPct": 0,
   "centroid": [
    -121.69515,
@@ -4336,7 +4336,7 @@
  },
  "Danville": {
   "sfpucPct": 0,
-  "femaHighPct": 1.9,
+  "femaHighPct": 2,
   "femaModPct": 0,
   "centroid": [
    -121.96983,
@@ -4404,7 +4404,7 @@
  },
  "Walnut Creek": {
   "sfpucPct": 0,
-  "femaHighPct": 1.3,
+  "femaHighPct": 1.4,
   "femaModPct": 0,
   "centroid": [
    -122.03959,
@@ -4421,7 +4421,7 @@
  },
  "Pittsburg": {
   "sfpucPct": 0,
-  "femaHighPct": 14.4,
+  "femaHighPct": 23.6,
   "femaModPct": 0,
   "centroid": [
    -121.89652,
@@ -4455,7 +4455,7 @@
  },
  "Redwood City": {
   "sfpucPct": 0,
-  "femaHighPct": 51.4,
+  "femaHighPct": 50.5,
   "femaModPct": 0,
   "centroid": [
    -122.22533,
@@ -4540,7 +4540,7 @@
  },
  "Pleasanton": {
   "sfpucPct": 0,
-  "femaHighPct": 4.4,
+  "femaHighPct": 3,
   "femaModPct": 0,
   "centroid": [
    -121.88048,
@@ -4574,7 +4574,7 @@
  },
  "Livermore": {
   "sfpucPct": 0,
-  "femaHighPct": 5.1,
+  "femaHighPct": 4.2,
   "femaModPct": 0,
   "centroid": [
    -121.76114,
@@ -4625,7 +4625,7 @@
  },
  "Sunol": {
   "sfpucPct": 0,
-  "femaHighPct": 3.7,
+  "femaHighPct": 3.6,
   "femaModPct": 0,
   "centroid": [
    -121.88469,
@@ -4642,7 +4642,7 @@
  },
  "Antioch": {
   "sfpucPct": 0,
-  "femaHighPct": 2.8,
+  "femaHighPct": 6.1,
   "femaModPct": 0,
   "centroid": [
    -121.79632,
@@ -4659,7 +4659,7 @@
  },
  "Vacaville": {
   "sfpucPct": 0,
-  "femaHighPct": 5.6,
+  "femaHighPct": 5.5,
   "femaModPct": 0,
   "centroid": [
    -121.96792,
@@ -4693,7 +4693,7 @@
  },
  "Richmond": {
   "sfpucPct": 0,
-  "femaHighPct": 12.1,
+  "femaHighPct": 12,
   "femaModPct": 0,
   "centroid": [
    -122.33897,
@@ -4727,7 +4727,7 @@
  },
  "Vallejo": {
   "sfpucPct": 0,
-  "femaHighPct": 13.6,
+  "femaHighPct": 17,
   "femaModPct": 0,
   "centroid": [
    -122.23395,
@@ -4761,7 +4761,7 @@
  },
  "Fairfield": {
   "sfpucPct": 0,
-  "femaHighPct": 4.6,
+  "femaHighPct": 5.6,
   "femaModPct": 0,
   "centroid": [
    -122.03349,
@@ -4812,7 +4812,7 @@
  },
  "Fremont": {
   "sfpucPct": 0,
-  "femaHighPct": 30.3,
+  "femaHighPct": 30.2,
   "femaModPct": 0,
   "centroid": [
    -121.99101,

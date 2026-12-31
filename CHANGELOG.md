@@ -4,6 +4,11 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 4:50pm: Missing flood zones added
+- **Some real FEMA flood zones were missing from the map**, most of all in East Palo Alto, Alameda, downtown Oakland and Pittsburg. The files are rebuilt straight from FEMA. The share of East Palo Alto in a high-risk zone goes from 12% to 46%, and its risk rating now counts that.
+- The new files were checked against FEMA at 120 random points in five places.
+- The code is easier to contribute to: clearer docs and data licenses, stricter automatic checks, and unused files removed.
+
 ### 3:59pm: San Francisco 311 flooding calls
 - **Street flooding that people report to SF 311 is now on the map**, usually within minutes. The SF tab went from 1 update to 17.
 - Each pin says "311 call, not verified" and links to the city's public record. It disappears when the city closes the case, or after 12 hours.

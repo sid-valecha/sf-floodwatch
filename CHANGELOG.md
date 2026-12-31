@@ -4,6 +4,11 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 8:19pm: Clearer pins
+- **Every pin now shows what it is**: X post, news, 311 call, flooded road or river gauge. The key at the bottom, the updates list and the cards use the same symbols.
+- **Tapping a crowded spot opens a list** of everything there, instead of numbered circles that only zoomed in.
+- The location button now says "Near me".
+
 ### 7:39pm: Stricter checks on X posts
 - Removed a "flood in San Francisco" video that looks fake and had no readable location, and two posts promoting an app.
 - Grok is now told to reject product promotion, images that look AI-generated, and locations it can't read in the photo.

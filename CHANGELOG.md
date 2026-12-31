@@ -4,6 +4,10 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 7:39pm: Stricter checks on X posts
+- Removed a "flood in San Francisco" video that looks fake and had no readable location, and two posts promoting an app.
+- Grok is now told to reject product promotion, images that look AI-generated, and locations it can't read in the photo.
+
 ### 6:54pm: Live Caltrans flood closures
 - **Highways closed by flooding now come straight from Caltrans**, and leave the map when Caltrans reopens them. No more waiting for someone to add or remove them.
 - **US-101 in San José is closed both ways** between Story Road and Santa Clara Street / Alum Rock Avenue.

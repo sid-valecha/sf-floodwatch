@@ -4,6 +4,10 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 5:22pm: More accurate X summaries
+- Summaries and severity now describe the water only, not downed trees or power lines.
+- Posts sharing footage recorded earlier are marked as looking back. Two pins, in Santa Rosa and San Anselmo, are corrected.
+
 ### 4:50pm: Missing flood zones added
 - **Some real FEMA flood zones were missing from the map**, most of all in East Palo Alto, Alameda, downtown Oakland and Pittsburg. The files are rebuilt straight from FEMA. The share of East Palo Alto in a high-risk zone goes from 12% to 46%, and its risk rating now counts that.
 - The new files were checked against FEMA at 120 random points in five places.

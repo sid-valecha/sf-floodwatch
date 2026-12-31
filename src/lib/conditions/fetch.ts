@@ -1,8 +1,5 @@
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { fetchMergedAlerts } from "./alerts.ts";
-// @ts-expect-error TS5097
 import { nextHighFromTable } from "./tide-table.ts";
-// @ts-expect-error TS5097
 import { getServerCity, type ServerCity } from "../cities/server.ts";
 import type {
   ConditionsPayload,

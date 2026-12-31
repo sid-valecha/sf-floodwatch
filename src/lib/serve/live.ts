@@ -3,7 +3,6 @@
 import type { RoadIncident } from "../conditions/types";
 import type { RiverGauge } from "../conditions/gauges";
 import type { Report } from "../types";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { isFresh, once, type Entry } from "./keyed.ts";
 
 const TTL_MS = 2 * 60_000;

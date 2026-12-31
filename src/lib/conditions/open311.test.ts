@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { blockOf, fetch311, parse311, type Raw311 } from "./open311.ts";
-// @ts-expect-error TS5097
 import { getServerCity } from "../cities/server.ts";
 
 const cfg = getServerCity("sf").open311!;

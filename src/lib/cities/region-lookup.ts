@@ -1,6 +1,5 @@
 // Point -> Bay Area region, by county outline. Server-side (the outlines are not shipped to the browser).
 import counties from "../../../data/bay/counties.json" with { type: "json" };
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { pointInGeometry } from "../geo.ts";
 import type { PlaceRegion } from "./regions";
 

@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { sortAlerts } from "./fetch.ts";
 
 // Event names from the live SF alerts response on 2026-12-27, in the order NWS returned them.

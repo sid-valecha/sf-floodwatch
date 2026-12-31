@@ -1,12 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { POLICY, dailyCaps, levelFromEvents, mayCitySpend, ptDay, refreshIntervalMs } from "./policy.ts";
-// @ts-expect-error TS5097
 import { MemoryStore, RedisStore, storeFromEnv, type SpendStore } from "./store.ts";
-// @ts-expect-error TS5097
 import { makeGuard } from "./guard.ts";
-// @ts-expect-error TS5097
 import { key, refreshCity, usableSinceId, type PlacedItem, type RefreshDeps } from "./refresh.ts";
 import type { Report, ReportsPayload } from "../types";
 import type { ReportsCity } from "../reports/sources";

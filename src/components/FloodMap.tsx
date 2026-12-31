@@ -3,7 +3,7 @@
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { CityConfig } from "@/lib/cities";
 import { PLACE_REGIONS, getRegion, type RegionId } from "@/lib/cities/regions";
 import { gaugeRank, type RiverGauge } from "@/lib/conditions/gauges";
@@ -89,7 +89,10 @@ export default function FloodMap(props: Props) {
   const mapRef = useRef<MLMap | null>(null);
   const loaded = useRef(false);
   const latest = useRef(props);
-  latest.current = props;
+  // Before every other effect, so map handlers and effects below always see the current props.
+  useLayoutEffect(() => {
+    latest.current = props;
+  });
 
   useEffect(() => {
     if (!container.current) return;

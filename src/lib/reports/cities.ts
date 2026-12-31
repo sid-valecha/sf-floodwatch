@@ -6,7 +6,6 @@ import laCentroids from "../../../data/la/centroids.json" with { type: "json" };
 import bayCentroids from "../../../data/bay/centroids.json" with { type: "json" };
 import bayAreas from "../../../data/bay/areas.json" with { type: "json" };
 import laCity from "../../../data/la/city.json" with { type: "json" };
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { getServerCity } from "../cities/server.ts";
 import type { ReportsCity } from "./sources";
 

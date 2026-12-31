@@ -8,9 +8,7 @@
 //    Shoreline test: a place boundary vertex has a point 400 m outward AND 1,200 m outward that is not Census land (wide open water, so
 //    rivers and creeks do not count). Tidal AE = zone AE with static_bfe between 8.5 and 15 ft (Bay still-water elevations, NAVD88).
 import { readFileSync, writeFileSync } from "node:fs";
-// @ts-expect-error TS5097
 import { type Feature, type Poly, inPrepared, polysOf, prepare, signedArea } from "../la/geo-utils.ts";
-// @ts-expect-error TS5097
 import { readShp } from "./shp.ts";
 
 const raw = process.argv[2];
@@ -57,7 +55,7 @@ for (const r of ["peninsula", "south-bay", "east-bay", "north-bay"]) allFema.pus
 const femaHigh = prepare(allFema.flatMap(polysOf));
 const femaCoast = prepare(allFema.filter((f) => f.properties.fld_zone === "V" || f.properties.fld_zone === "VE").flatMap(polysOf));
 const femaTidalAE = prepare(allFema.filter((f) => f.properties.fld_zone === "AE" && Number(f.properties.static_bfe) >= 8.5 && Number(f.properties.static_bfe) <= 15).flatMap(polysOf));
-const landPrep = prepare((readShp(`${raw}/cb/county/cb_2023_us_county_500k`) as any[]).filter((f) => f.properties.STATEFP === "06").flatMap((f) => f.polys));
+const landPrep = prepare(readShp(`${raw}/cb/county/cb_2023_us_county_500k`).filter((f) => f.properties.STATEFP === "06").flatMap((f) => f.polys));
 const isLand = (x: number, y: number) => inPrepared(x, y, landPrep);
 
 function touchesOpenWater(ring: number[][], midLat: number): boolean {
@@ -114,5 +112,5 @@ for (const f of hoods) {
 }
 writeFileSync("public/data/bay/neighborhood-stats.json", JSON.stringify(stats, null, 1) + "\n");
 writeFileSync("data/bay/centroids.json", JSON.stringify(cents, null, 1) + "\n");
-console.table((log as any[]).filter((r) => r.coastal));
-console.log(Object.keys(stats).length, "stats rows;", (log as any[]).filter((r) => r.coastal).length, "coastal non-SF");
+console.table(log.filter((r) => r.coastal));
+console.log(Object.keys(stats).length, "stats rows;", log.filter((r) => r.coastal).length, "coastal non-SF");

@@ -58,7 +58,7 @@ const SF: ServerCity = {
   },
 };
 
-// Four points: one point cannot see the whole city. Coordinates are the brief's, not from city.json.
+// Four points: one point cannot see the whole city. Downtown, Santa Monica, Long Beach and the San Fernando Valley.
 const LA_POINTS = ["34.0522,-118.2437", "34.0195,-118.4912", "33.7701,-118.1937", "34.1866,-118.4487"];
 const [[minLng, minLat], [maxLng, maxLat]] = laCity.map.maxBounds as [[number, number], [number, number]];
 

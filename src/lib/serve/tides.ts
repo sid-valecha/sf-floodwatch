@@ -1,9 +1,6 @@
 // Per-city serving logic for /api/tides.
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { getServerCity, type ServerCityId } from "../cities/server.ts";
-// @ts-expect-error TS5097
 import { fetchTideOutlook, type TideOutlook } from "../conditions/tides.ts";
-// @ts-expect-error TS5097
 import { isFresh, once, type Entry } from "./keyed.ts";
 
 const TTL_MS = 30 * 60_000;

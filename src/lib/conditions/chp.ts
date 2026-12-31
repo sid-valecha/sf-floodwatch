@@ -2,9 +2,7 @@
 // from its dispatch centers (SF: Golden Gate, GGCC; LA: LACC). No dependency: simple regex/string parsing.
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { findNeighborhood, type NhoodFeature } from "../geo.ts";
-// @ts-expect-error TS5097
 import { getServerCity, type ServerCity } from "../cities/server.ts";
 import type { RoadIncident } from "./types";
 

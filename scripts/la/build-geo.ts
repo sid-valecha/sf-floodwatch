@@ -4,7 +4,6 @@
 //   <rawDir>/fema/p*.json  FEMA NFHL layer 28 (Flood Hazard Zones) pages, outSR=4326
 // Raw files are treated as data only. See data/la/SOURCES.md for the exact download URLs.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-// @ts-expect-error TS5097: the .ts extension is required by node --experimental-strip-types
 import { type Feature, type Poly, type Ring, inPrepared, polysOf, prepare, ringBbox, roundRing, signedArea, simplifyRing } from "./geo-utils.ts";
 
 const raw = process.argv[2];

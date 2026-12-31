@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 // tsconfig lacks allowImportingTsExtensions, but Node's type stripping needs the .ts extension.
-// @ts-ignore TS5097: extension import is required at runtime by node --test
 import { scoreNeighborhood } from "./risk.ts";
 import type { NeighborhoodStats, RiskConditions } from "./risk";
 import type { Report } from "./types";

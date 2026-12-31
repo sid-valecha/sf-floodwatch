@@ -1,5 +1,4 @@
 // Reserve-before-spend guard over a SpendStore. Reservations hit the city and global counters atomically.
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { counterKeys, dailyCaps, globalLimitFor, type Kind, type Level } from "./policy.ts";
 import type { SpendStore } from "./store";
 

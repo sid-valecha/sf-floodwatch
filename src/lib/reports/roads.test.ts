@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { findCrossing, highwayFits, isHighwayOnly, km, routeNumber, streetKey } from "./roads.ts";
 
 test("highway numbers and street names are read however they are written", () => {

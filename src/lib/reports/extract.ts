@@ -1,5 +1,4 @@
 // Grok vision extraction: one batched xAI Responses call over post texts + photos.
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { outputText } from "./sources.ts";
 import type { RawPost, ReportsCity } from "./sources";
 

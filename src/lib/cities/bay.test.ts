@@ -1,19 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { getCity, LIVE_CITY_IDS, parseCity } from "./index.ts";
-// @ts-expect-error TS5097
 import { getRegion, PLACE_REGIONS, regionFromPath, REGIONS } from "./regions.ts";
-// @ts-expect-error TS5097
 import { regionAt } from "./region-lookup.ts";
-// @ts-expect-error TS5097
 import { getServerCity } from "./server.ts";
-// @ts-expect-error TS5097
 import { CITIES, paidCities } from "../reports/cities.ts";
-// @ts-expect-error TS5097
 import { centroidPoint, centroidsFor, geocodeUrl } from "../reports/place.ts";
-// @ts-expect-error TS5097
 import { dailyCaps, POLICY } from "../spend/policy.ts";
 
 const json = (p: string) => JSON.parse(readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8"));

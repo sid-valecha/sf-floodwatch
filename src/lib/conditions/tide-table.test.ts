@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { nextHighFromTable, tablePredictions } from "./tide-table.ts";
 
 test("stored tides: next high, in Pacific time, only for the covered station and dates", () => {

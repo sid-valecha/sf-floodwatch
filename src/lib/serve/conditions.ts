@@ -1,9 +1,7 @@
 // Per-city serving logic for /api/conditions (cache, in-flight, CHP stale-while-revalidate).
 // No next/* imports so node --test can load it; the route injects `schedule` (next/server `after`).
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { getServerCity, type ServerCity, type ServerCityId } from "../cities/server.ts";
 import type { ConditionsPayload, RoadIncident } from "../conditions/types";
-// @ts-expect-error TS5097
 import { isFresh, once, type Entry } from "./keyed.ts";
 
 const TTL_MS = 5 * 60_000;

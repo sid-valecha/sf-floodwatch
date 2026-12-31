@@ -1,4 +1,3 @@
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { HOTSPOTS } from "../hotspots.ts";
 import {
   ADOPT_A_DRAIN,
@@ -10,7 +9,6 @@ import {
   SANDBAG_SOURCE,
   SANDBAG_RULES,
   SFPUC_FLOOD_MAP,
-// @ts-expect-error TS5097
 } from "../resources.ts";
 import type { CityConfig } from "./types";
 

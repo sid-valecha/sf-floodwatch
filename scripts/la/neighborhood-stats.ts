@@ -4,7 +4,6 @@
 // LA has no SFPUC-style modeled layer, so sfpucPct is always 0; the FEMA file holds only SFHA zones
 // (all "high"), so femaModPct is always 0.
 import { readFileSync, writeFileSync } from "node:fs";
-// @ts-expect-error TS5097: the .ts extension is required by node --experimental-strip-types
 import { type Feature, inPrepared, polysOf, prepare } from "./geo-utils.ts";
 
 const load = (p: string) => JSON.parse(readFileSync(p, "utf8")).features as Feature[];

@@ -1,8 +1,5 @@
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { BAY, EAST_BAY, NORTH_BAY, PENINSULA, SOUTH_BAY } from "./bay.ts";
-// @ts-expect-error TS5097
 import { LA } from "./la.ts";
-// @ts-expect-error TS5097
 import { SF } from "./sf.ts";
 import type { CityConfig, CityId } from "./types";
 

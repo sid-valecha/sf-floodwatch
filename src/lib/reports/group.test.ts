@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-ignore TS5097: extension import is required at runtime by node --test
 import { mergeIncidents } from "./group.ts";
 import type { Report } from "../types";
 

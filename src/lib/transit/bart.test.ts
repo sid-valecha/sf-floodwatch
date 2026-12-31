@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { parseBart, parseBartTime } from "./bart.ts";
 
 const live = {

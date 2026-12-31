@@ -1,15 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { CITY_IDS, getCity, parseCity } from "./index.ts";
-// @ts-expect-error TS5097
 import { getServerCity } from "./server.ts";
-// @ts-expect-error TS5097
 import { CITIES, paidCities } from "../reports/cities.ts";
-// @ts-expect-error TS5097
 import { cacheKey, centroidPoint, centroidsFor, geocodeCache, geocodeUrl, isGeocodeCached } from "../reports/place.ts";
-// @ts-expect-error TS5097
 import { scoreNeighborhood } from "../risk.ts";
 import type { NeighborhoodStats } from "../risk";
 

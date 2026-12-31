@@ -1,6 +1,5 @@
 // Spend/state store. RedisStore (Upstash REST over plain fetch) is shared across instances;
 // MemoryStore has the same semantics for one instance only. `shared` tells callers which one they have.
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { POLICY } from "./policy.ts";
 
 export interface ReserveArgs {

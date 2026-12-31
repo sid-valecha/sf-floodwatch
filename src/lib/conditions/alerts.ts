@@ -1,7 +1,6 @@
 // Active NWS alerts for one or more points, merged and de-duplicated by alert id.
 // No next/* imports so node --test can load it. `fetchFn` is injected in tests.
 
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { geometryTouchesBox, type Box } from "../geo.ts";
 
 export interface AlertFeature {

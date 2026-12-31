@@ -1,10 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { fetchMergedAlerts } from "./alerts.ts";
-// @ts-expect-error TS5097
 import { getServerCity } from "../cities/server.ts";
-// @ts-expect-error TS5097
 import { scoreNeighborhood } from "../risk.ts";
 
 const sq = (x: number, y: number, r: number) => ({ type: "Polygon", coordinates: [[[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r], [x - r, y - r]]] });

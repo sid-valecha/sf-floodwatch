@@ -1,12 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { getServerCity } from "../cities/server.ts";
-// @ts-expect-error TS5097
 import { applyNws, buildOutlook, fetchTideOutlook, parseCoastalAlerts, parseNwsTideForecast } from "./tides.ts";
-// @ts-expect-error TS5097
 import { parseChpFlooding } from "./chp.ts";
-// @ts-expect-error TS5097
 import { getConditions } from "./fetch.ts";
 
 const LA = getServerCity("la");

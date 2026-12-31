@@ -1,6 +1,5 @@
 // Sanity checks for the Bay data pack. Usage: node --experimental-strip-types --no-warnings scripts/bay/verify.ts
 import { readFileSync, statSync } from "node:fs";
-// @ts-expect-error TS5097
 import { type Feature, inPrepared, polysOf, prepare } from "../la/geo-utils.ts";
 const J = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const hoods: Feature[] = J("public/data/bay/neighborhoods.geojson").features;

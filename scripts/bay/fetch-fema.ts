@@ -14,23 +14,23 @@ const ENVELOPES: Record<string, string> = {
 const [raw, region] = process.argv.slice(2);
 const env = ENVELOPES[region];
 if (!raw || !env) throw new Error("usage: fetch-fema.ts <rawDir> <region>");
-// FEMA's own NFHL MapServer (https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query) resets connections under load;
-// FEMA_SOURCE=mirror uses the ArcGIS Living Atlas "USA Flood Hazard Reduced Set" (same FLD_ZONE/STATIC_BFE fields).
-const BASE = process.env.FEMA_SOURCE === "mirror"
-  ? "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0/query"
-  : "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query";
+// FEMA's own service, so the output is public-domain federal data. It answers GET but not POST.
+const BASE = "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query";
 const WHERE = "FLD_ZONE IN ('A','AE','AO','AH','V','VE')";
 const dir = `${raw}/fema-${region}`;
 mkdirSync(dir, { recursive: true });
 
-async function post(params: Record<string, string>, tries = 15): Promise<any> {
-  const args = ["-s", "-m", "240", "-A", "flood-map/1.0"];
+/** The parts of an ArcGIS query reply used here. */
+interface EsriReply { objectIds?: number[]; features?: unknown[]; error?: unknown }
+
+async function query(params: Record<string, string>, tries = 15): Promise<EsriReply> {
+  const args = ["-s", "-G", "-m", "240", "-A", "flood-map/1.0"];
   for (const [k, v] of Object.entries({ f: "json", ...params })) args.push("--data-urlencode", `${k}=${v}`);
   args.push(BASE);
   for (let i = 0; i < tries; i++) {
     try {
       const { stdout } = await exec("curl", args, { maxBuffer: 512 * 1024 * 1024 });
-      const j = JSON.parse(stdout);
+      const j = JSON.parse(stdout) as EsriReply;
       if (j.error) throw new Error(JSON.stringify(j.error));
       return j;
     } catch (e) {
@@ -41,7 +41,7 @@ async function post(params: Record<string, string>, tries = 15): Promise<any> {
   throw new Error("failed " + region);
 }
 
-const ids: number[] = (await post({ where: WHERE, geometry: env, geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects", returnIdsOnly: "true" })).objectIds ?? [];
+const ids: number[] = (await query({ where: WHERE, geometry: env, geometryType: "esriGeometryEnvelope", inSR: "4326", spatialRel: "esriSpatialRelIntersects", returnIdsOnly: "true" })).objectIds ?? [];
 console.log(region, "ids", ids.length);
 const PAGE = 100;
 const pages: number[] = [];
@@ -52,7 +52,7 @@ async function worker() {
     const i = pages[next++];
     const file = `${dir}/p${String(i).padStart(6, "0")}.json`;
     if (existsSync(file)) continue;
-    const j = await post({
+    const j = await query({
       objectIds: ids.slice(i, i + PAGE).join(","),
       outFields: "OBJECTID,FLD_AR_ID,FLD_ZONE,STATIC_BFE",
       outSR: "4326",
@@ -62,7 +62,8 @@ async function worker() {
     });
     writeFileSync(file, JSON.stringify(j));
     console.log(region, i, "/", ids.length);
+    await new Promise((r) => setTimeout(r, 500));
   }
 }
-await Promise.all([worker(), worker()]);
+await worker();
 console.log(region, "done");

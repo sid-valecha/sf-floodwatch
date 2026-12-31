@@ -2,7 +2,6 @@
 // Area-weighted centroid of each neighborhood's largest polygon (same method as scripts/centroids.ts).
 // Run: node --experimental-strip-types --no-warnings scripts/la/centroids.ts
 import { readFileSync, writeFileSync } from "node:fs";
-// @ts-expect-error TS5097: the .ts extension is required by node --experimental-strip-types
 import { type Feature, type Ring, polysOf } from "./geo-utils.ts";
 
 const gj = JSON.parse(readFileSync("public/data/la/neighborhoods.geojson", "utf8"));

@@ -1,9 +1,7 @@
 // Bay Area: one config per region tab, plus the "All Bay" view. SF keeps its own config (sf.ts).
 import hotspotsJson from "../../../data/bay/hotspots.json" with { type: "json" };
 import resourcesJson from "../../../data/bay/resources.json" with { type: "json" };
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { getRegion, type PlaceRegion, type RegionId } from "./regions.ts";
-// @ts-expect-error TS5097
 import { SF } from "./sf.ts";
 import type { CityConfig, HelpLink } from "./types";
 

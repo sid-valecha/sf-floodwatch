@@ -13,7 +13,6 @@ import {
   parseNwsTideForecast,
   stndToMllw,
   tideBannerLine,
-  // @ts-expect-error TS5097: extension import is required at runtime by node --test
 } from "./tides.ts";
 
 // Trimmed from the live api.weather.gov/alerts/active?point=37.7749,-122.4194 response on 2026-12-27

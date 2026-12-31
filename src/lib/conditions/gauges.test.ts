@@ -1,12 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { parseGauges } from "./gauges.ts";
-// @ts-expect-error TS5097
 import { parseLookup } from "./alerts.ts";
-// @ts-expect-error TS5097
 import { parseNwsTideForecast } from "./tides.ts";
-// @ts-expect-error TS5097
 import { _resetLive, serveLive } from "../serve/live.ts";
 
 const NOW = Date.parse("2026-12-30T19:30:00Z");

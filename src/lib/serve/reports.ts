@@ -1,8 +1,6 @@
 // Per-city pieces of /api/reports that do not need next/*.
 import type { ReportsPayload } from "../types";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { createKicker } from "./keyed.ts";
-// @ts-expect-error TS5097
 import { POLICY, type Level } from "../spend/policy.ts";
 
 export const KICK_EVERY_MS = 60_000; // per city, per instance: at most one refresh check per minute; the real pacing is shared in the store

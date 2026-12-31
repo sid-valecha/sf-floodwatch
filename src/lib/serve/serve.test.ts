@@ -1,20 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { _resetConditions, serveConditions } from "./conditions.ts";
-// @ts-expect-error TS5097
 import { _resetTides, serveTides } from "./tides.ts";
-// @ts-expect-error TS5097
 import { _resetTransit, serveTransit } from "./transit.ts";
-// @ts-expect-error TS5097
 import { createKicker, once } from "./keyed.ts";
-// @ts-expect-error TS5097
 import { emptyReportsPayload, refreshMayBeDue } from "./reports.ts";
-// @ts-expect-error TS5097
 import { fetchMergedAlerts, mergeAlertFeatures } from "../conditions/alerts.ts";
-// @ts-expect-error TS5097
 import { getLevel } from "../spend/refresh.ts";
-// @ts-expect-error TS5097
 import { MemoryStore } from "../spend/store.ts";
 import type { ConditionsPayload, RoadIncident } from "../conditions/types";
 import type { TideOutlook } from "../conditions/tides";

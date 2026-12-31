@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { findNeighborhood, pointInGeometry } from "./geo.ts";
 
 const square = [[[0, 0], [10, 0], [10, 10], [0, 10], [0, 0]]];

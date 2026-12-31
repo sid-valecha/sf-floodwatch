@@ -1,6 +1,5 @@
 // Pure, explainable neighborhood risk scoring. No fetches, no Date.now (caller passes `now`).
 // Wording: "risk" only; never "safe". A zero score is still "Low risk".
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { geometryTouchesBox } from "./geo.ts";
 import type { Report } from "./types";
 import type { RoadIncident } from "./conditions/types";

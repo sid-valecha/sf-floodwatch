@@ -2,11 +2,8 @@
 // forecasts (which include surge), against the NWS minor coastal flood level.
 // Pure helpers are unit-tested; fetchTideOutlook never throws.
 // SF is the default city; other cities pass their ServerCity.
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { fetchMergedAlerts } from "./alerts.ts";
-// @ts-expect-error TS5097
 import { tablePredictions } from "./tide-table.ts";
-// @ts-expect-error TS5097
 import { getServerCity, type ServerCity } from "../cities/server.ts";
 
 export const TIDE_STATION = "9414290";

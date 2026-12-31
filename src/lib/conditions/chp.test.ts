@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { parseChpFlooding, parseChpTime } from "./chp.ts";
 
 const log = (id: string, time: string, type: string, loc: string, latlon: string, details: string[] = []) => `

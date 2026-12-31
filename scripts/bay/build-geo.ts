@@ -5,11 +5,8 @@
 //   <rawDir>/sj-planning.geojson                 City of San Jose Planning Areas (layer 544)
 //   <rawDir>/oak-plan.geojson                    City of Oakland Plan Areas
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-// @ts-expect-error TS5097
 import { type Feature, type Poly, type Ring, inPrepared, polysOf, prepare, roundRing, signedArea, simplifyRing } from "../la/geo-utils.ts";
-// @ts-expect-error TS5097
 import { readShp } from "./shp.ts";
-// @ts-expect-error TS5097
 import { COUNTIES } from "./regions.ts";
 
 const raw = process.argv[2];

@@ -2,7 +2,6 @@
 import type { ServerCityId } from "../cities/server.ts";
 import type { TransitAlert } from "../transit/bart";
 import type { TransitPayload } from "../transit/sources";
-// @ts-expect-error TS5097
 import { isFresh, once, type Entry } from "./keyed.ts";
 
 const TTL_MS = 2 * 60_000;

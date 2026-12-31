@@ -1,16 +1,10 @@
 // One paid refresh for one city, guarded: level -> interval -> lock -> reserve -> X read -> Grok analysis -> shared payload.
 // No next/* or JSON imports so node --test can load it; placement (geocoding) is injected.
-// @ts-expect-error TS5097: extension import is required at runtime by node --test
 import { POLICY, levelFromEvents, mayCitySpend, refreshIntervalMs, type Level } from "./policy.ts";
-// @ts-expect-error TS5097
 import { makeGuard, type Guard } from "./guard.ts";
-// @ts-expect-error TS5097
 import { extract, type Extraction } from "../reports/extract.ts";
-// @ts-expect-error TS5097
 import { GrokXSearchSource, XApiSource, type RawPost, type ReportsCity } from "../reports/sources.ts";
-// @ts-expect-error TS5097
 import { fetchMergedAlerts } from "../conditions/alerts.ts";
-// @ts-expect-error TS5097
 import { mergeIncidents } from "../reports/group.ts";
 import type { Report, ReportsPayload } from "../types";
 import type { SpendStore } from "./store";

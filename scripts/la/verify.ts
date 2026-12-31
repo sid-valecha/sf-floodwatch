@@ -1,6 +1,5 @@
 // Verifies the LA data pack. Run: node --experimental-strip-types --no-warnings scripts/la/verify.ts
 import { readFileSync, statSync } from "node:fs";
-// @ts-expect-error TS5097: the .ts extension is required by node --experimental-strip-types
 import { type Feature, inPrepared, polysOf, prepare, selfIntersects, signedArea } from "./geo-utils.ts";
 
 let failures = 0;

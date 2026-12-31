@@ -3,8 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { findNeighborhood, type NhoodFeature } from "../geo";
 import type { LocationEvidence, Report } from "../types";
-import { extract, type Extraction } from "./extract";
-import { mergeIncidents } from "./group";
+import type { Extraction } from "./extract";
 import { centroidPoint, centroidsFor, geocode, isGeocodeCached } from "./place";
 import { findCrossing, highwayFits, isHighwayOnly } from "./roads";
 import type { RawPost, ReportsCity } from "./sources";
@@ -128,21 +127,4 @@ export function refreshReports(city: ReportsCity) {
     deadlineMs: PIPELINE_DEADLINE_MS,
   };
   return refreshCity(city, deps);
-}
-
-/**
- * Manual, unguarded extraction over saved posts, for scripts/snapshot.ts only (one explicit run, no X read).
- * The app never calls this.
- */
-export async function runPipeline(city: ReportsCity, posts: RawPost[], deadlineMs = PIPELINE_DEADLINE_MS) {
-  const t0 = Date.now();
-  const signal = AbortSignal.timeout(deadlineMs);
-  const { items } = await extract(
-    { city, apiKey: process.env.XAI_API_KEY!, reserve: async () => true, signal },
-    posts.slice(0, 50),
-  );
-  const placed = await placeItems(city, posts, items, signal);
-  const reports = mergeIncidents(placed);
-  const stats = { fetched: posts.length, extracted: items.length, kept: reports.length, geocoded: reports.filter((r) => !r.approximate).length, ms: Date.now() - t0 };
-  return { reports, posts, source: "file", stats };
 }

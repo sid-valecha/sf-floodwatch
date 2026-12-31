@@ -1,11 +1,8 @@
 // Builds public/data/bay/fema-<region>.geojson (SFHA zones A/AE/AO/AH/V/VE) from <rawDir>/fema-<region>/p*.json (Esri JSON pages).
 // Usage: node --experimental-strip-types --no-warnings scripts/bay/build-fema.ts <rawDir>
-import { copyFileSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-// @ts-expect-error TS5097
+import { copyFileSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { type Feature, type Poly, type Ring, inPrepared, prepare, ringBbox, roundRing, signedArea, simplifyRing } from "../la/geo-utils.ts";
-// @ts-expect-error TS5097
 import { readShp } from "./shp.ts";
-// @ts-expect-error TS5097
 import { COUNTIES } from "./regions.ts";
 
 const raw = process.argv[2];
@@ -15,11 +12,14 @@ const ZONES = new Set(["A", "AE", "AO", "AH", "V", "VE"]);
 // Per-attempt [tolerance deg, min polygon area deg^2]; the first that fits MAX_BYTES wins.
 const LADDER: [number, number][] = [[0.00010, 2e-8], [0.00015, 4e-8], [0.0002, 8e-8], [0.0003, 1.5e-7], [0.0004, 3e-7], [0.0006, 6e-7]];
 
-const land = (readShp(`${raw}/cb/county/cb_2023_us_county_500k`) as any[]).filter((f) => f.properties.STATEFP === "06" && COUNTIES[f.properties.COUNTYFP]);
+const land = readShp(`${raw}/cb/county/cb_2023_us_county_500k`).filter((f) => f.properties.STATEFP === "06" && COUNTIES[f.properties.COUNTYFP]);
 
 function esriPolys(g: { rings: number[][][] }): Poly[] {
   const polys: Poly[] = [], holes: Ring[] = [];
-  for (const r of g.rings) (signedArea(r) < 0 ? polys.push([r]) : holes.push(r));
+  for (const r of g.rings) {
+    if (signedArea(r) < 0) polys.push([r]);
+    else holes.push(r);
+  }
   for (const h of holes) {
     const host = polys.find((p) => inRingPt(h[0][0], h[0][1], p[0])) ?? polys[0];
     if (host) host.push(h);

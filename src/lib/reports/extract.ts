@@ -74,10 +74,10 @@ For EACH post below, return one item with:
 - summary: at most 15 words describing the flooding, not other storm damage.
 - is_firsthand: true if the poster appears to be on scene (own photo, present tense).
 - is_flooding: true if the post shows or reports real flooding in ${city.name} from the current storm (the last 24 hours before created_at): flooded streets, freeways, homes, lots or runways, roads closed by flooding, water rescues, creeks over their banks. False for general safety advice, forecasts, warnings with no flooding reported, a road that has reopened or cleared, an evacuation that was lifted or residents allowed home, landslides without water, posts mainly about a death or a body found, jokes, other regions, flooding from earlier storms or years, ads, and unrelated "flood" usage.
-- is_current: true if the flooding or closure was happening when the post was made (present tense, a live closure, "ongoing", "remains closed"). False if the post looks back ("last night", "Tuesday", a news recap or compilation, or footage someone recorded earlier).
+- is_current: true if the flooding or closure was happening when the post was made (present tense, a live closure, "ongoing", "remains closed"). False if the post looks back ("last night", "Tuesday", a news recap or compilation, footage someone recorded earlier, or a stated time well before created_at).
 - confidence: 0-1, your confidence in the flooding AND the location.
 - incident_key: a short lowercase hyphenated slug naming the ONE physical event shown or described (e.g. "waymo-stalled-oak-st", "moscone-ceiling-leak"). Reposts, quote-posts, replies or commentary about the same event MUST share the exact same key, even from different accounts or with different photos. Use a distinct key for each distinct event.
-Look carefully at the photos: read street signs, business names and storefronts, transit stops, and landmarks to locate the scene.
+Look carefully at the photos: read street signs, business names and storefronts, transit stops, and landmarks to locate the scene. If the photo is a screenshot of a map, use the roads and places labelled on it.
 Return null rather than guess. Never invent a neighborhood or street that isn't supported by the text or photo.`;
 
 function buildInput(city: ReportsCity, posts: RawPost[], withImages: boolean) {

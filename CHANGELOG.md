@@ -4,6 +4,11 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 6:29pm: Highway 17 closure and more flooded roads
+- **Highway 17 is closed from Highway 9 to the Santa Cruz County line due to flooding**, Caltrans says as of 6:27pm. The map only said water had flowed over it.
+- Added: westbound Highway 92 from US 101 to El Camino Real in San Mateo, and Pollard Road at York Avenue in Los Gatos. Highway 121 at Highway 12 is confirmed still closed.
+- Removed a post about Highway 17 that was pinned in San Mateo. Two reposts of earlier flooding are marked as looking back.
+
 ### 5:22pm: More accurate X summaries
 - Summaries and severity now describe the water only, not downed trees or power lines.
 - Posts sharing footage recorded earlier are marked as looking back. Two pins, in Santa Rosa and San Anselmo, are corrected.

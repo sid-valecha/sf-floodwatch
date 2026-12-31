@@ -119,7 +119,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   const [visibility, setVisibility] = useState<LayerVisibility>({
     reports: true,
     alerts: true,
-    radar: false, // loud, and easy to mistake for flooding: one tap away in Layers
+    radar: true,
     sfpuc: true,
     fema: true,
     hotspots: true,
@@ -143,7 +143,6 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   // Not remembered between visits: a filter left on would make a later visit look falsely quiet.
   const [windowKey, setWindowKey] = useState<WindowKey>("6h");
   const [windowOpen, setWindowOpen] = useState(false);
-  const [keyOpen, setKeyOpen] = useState(false);
   const [locateNote, setLocateNote] = useState("");
   const [noMatch, setNoMatch] = useState("");
 
@@ -621,7 +620,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           >
             <span className="min-w-0 flex-1">
               Evacuation order: near {r.neighborhood}
-              <span className="font-normal text-rose-100"> · {formatAge(r.createdAt, now)}</span>
+              <span className="block text-[11px] font-normal text-rose-100">Issued {formatAge(r.createdAt, now)}. Tap for the area and source.</span>
             </span>
             <span aria-hidden>›</span>
           </button>
@@ -694,7 +693,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             onShowOlder={() => setWindowKey("all")}
           />
         )}
-        {keyOpen && <div className="pointer-events-auto mb-1 block w-fit max-w-full space-y-1 rounded-lg bg-slate-950/80 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
+        <div className="pointer-events-auto mb-1 inline-block max-w-full space-y-1 rounded-lg bg-slate-950/80 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
           <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="w-14 font-semibold text-rose-300">Observed</span>
             <Key pin="x" />
@@ -705,6 +704,10 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             <span className="w-14 font-semibold text-amber-300">Official</span>
             <Key pin="road" />
             <Key pin="river" />
+            <span className={`inline-flex items-center gap-1 ${visibility.radar ? "" : "hidden"}`}>
+              <span aria-hidden className="h-3 w-4 rounded-sm bg-gradient-to-r from-sky-600 via-yellow-400 to-red-500 opacity-80" />
+              Rain now
+            </span>
           </p>
           <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="w-14 font-semibold text-sky-300">Modeled</span>
@@ -713,16 +716,9 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
               Flood-risk zone
             </span>
           </p>
-        </div>}
-        <p className="flex items-center gap-2 text-[11px] leading-tight text-slate-300 [text-shadow:0_1px_2px_#000]">
-          <button
-            onClick={() => setKeyOpen((o) => !o)}
-            aria-expanded={keyOpen}
-            className="pointer-events-auto min-h-10 shrink-0 rounded-xl bg-slate-950/80 px-3 text-xs font-medium text-slate-100 shadow-lg ring-1 ring-white/10 backdrop-blur"
-          >
-            Pin key {keyOpen ? "▾" : "▴"}
-          </button>
-          <span className="rounded-lg bg-slate-950/70 px-2 py-1">Not an official safety tool. No reports ≠ no flooding.</span>
+        </div>
+        <p className="text-[10px] leading-tight text-slate-300 [text-shadow:0_1px_2px_#000]">
+          {city.disclaimer}
         </p>
       </footer>
 

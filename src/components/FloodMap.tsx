@@ -256,7 +256,7 @@ export default function FloodMap(props: Props) {
         id: "alerts-line",
         type: "line",
         source: "alerts",
-        paint: { "line-color": COLORS.official, "line-width": 1, "line-opacity": 0.5, "line-dasharray": [2, 2] },
+        paint: { "line-color": COLORS.official, "line-width": 1.2, "line-opacity": 0.8, "line-dasharray": [2, 2] },
       });
 
       // MODELED: hand-placed hotspots (coastal for SF; known flood spots with a source for LA).
@@ -567,7 +567,7 @@ function applyRadar(map: MLMap, url: string | null) {
     if (src) map.removeSource("radar");
     map.addSource("radar", { type: "raster", tiles: [url], tileSize: 256, maxzoom: 7 });
     map.addLayer(
-      { id: "radar", type: "raster", source: "radar", paint: { "raster-opacity": 0.55 } },
+      { id: "radar", type: "raster", source: "radar", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.32, 12, 0.22] } },
       map.getLayer("alerts-fill") ? "alerts-fill" : undefined,
     );
   }

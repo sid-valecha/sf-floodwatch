@@ -89,6 +89,7 @@ export function ConditionsBanner({
       ? "NWS alerts unavailable"
       : "No active NWS alerts";
   const tideNow = tide.waterLevelFt != null ? `${tide.waterLevelFt.toFixed(1)} ft` : null;
+  const high = tide.nextHigh ? `High tide ${hour(tide.nextHigh.time, true)}` : null;
 
   return (
     <div className="space-y-1">
@@ -103,7 +104,8 @@ export function ConditionsBanner({
         </span>
         <span className={`min-w-0 flex-1 truncate ${top ? "font-semibold text-amber-300" : "text-slate-300"}`}>
           {alertLabel}
-          {rain && <span className="font-normal text-slate-300"> · Rain risk {rain.peakChance}%</span>}
+          {rain && <span className="font-normal text-slate-300"> · Rain {rain.peakChance}%</span>}
+          {(high || tideNow) && <span className="font-normal text-slate-300"> · {high ?? `Tide ${tideNow}`}</span>}
         </span>
         <span className="shrink-0 text-slate-400">{open ? "▴" : "▾"}</span>
       </button>

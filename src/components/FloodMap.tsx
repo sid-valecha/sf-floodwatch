@@ -256,7 +256,7 @@ export default function FloodMap(props: Props) {
         id: "alerts-line",
         type: "line",
         source: "alerts",
-        paint: { "line-color": COLORS.official, "line-width": 1.2, "line-opacity": 0.8, "line-dasharray": [2, 2] },
+        paint: { "line-color": COLORS.official, "line-width": 1, "line-opacity": 0.5, "line-dasharray": [2, 2] },
       });
 
       // MODELED: hand-placed hotspots (coastal for SF; known flood spots with a source for LA).

@@ -4,6 +4,11 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 8:53pm: Is my area okay? One tap
+- **"Near me" and search now open one card for your area**: risk level, closed or flooded roads within 5 miles, and reports within 3 miles. Your location is not saved or sent to us.
+- **The map starts with the last 6 hours.** "Show older" brings back the rest. Evacuation orders and confirmed closed roads stay visible whatever the time filter says.
+- The updates list starts with evacuations and closed roads, and the time filter is one small button.
+
 ### 8:19pm: Clearer pins
 - **Every pin now shows what it is**: X post, news, 311 call, flooded road or river gauge. The key at the bottom, the updates list and the cards use the same symbols.
 - **Tapping a crowded spot opens a list** of everything there, instead of numbered circles that only zoomed in.

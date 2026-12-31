@@ -32,7 +32,8 @@ It combines what people are reporting on X, official NWS/NOAA data, and modeled 
 | 🟡 Amber | **Official** | NWS alerts (banner and dashed polygons), the hourly rain chance, the tide at the San Francisco gauge (NOAA 9414290), live rain radar, road flooding from CHP and Caltrans (amber rings), and river gauges near or above flood stage (solid dots, NOAA National Water Prediction Service). |
 | 🔵 Blue fills | **Modeled** | FEMA flood zones and known flood spots everywhere; in San Francisco also the SFPUC 100-year storm flood-risk zone and storm drains (zoom in). |
 
-- **Pins fade with age:** full color under 2h old, faded at 2–6h, hidden after 12h (24h for news). Use **Last 30m · 1h · 3h · 6h · All** to show only fresh reports.
+- **Pins fade with age:** full color under 2h old, faded at 2–6h, hidden after 12h (24h for news). The map starts with the last 6 hours; tap **Last 6 hours** to change it or **Show older** for the rest. Evacuation orders and confirmed closed roads always stay visible.
+- **Near me:** tap it, or search a city, for one card with the area's risk, closed roads and nearby reports. Your location is not saved or sent to us.
 - **Tide outlook:** Layers → **Tide outlook** (or tap the high tide line in the banner) charts the next 10 days of NOAA high tides against the NWS minor coastal flood level. When NWS has a coastal flood alert out, its forecast **including storm surge** is shown as a separate mark.
 - **Transit:** Layers → **Transit** (or the "BART: possible weather impact" chip in the banner) lists official BART service advisories and elevator status, weather-related ones first. Muni, Caltrain and ferry alerts are coming soon.
 - **Sandbag sites, report-to-311 and alerts:** tap **?** for the Help sheet, or an amber sandbag pin for its hours.

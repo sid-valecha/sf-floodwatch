@@ -1,0 +1,16 @@
+name: Something is wrong on the map
+description: A misplaced pin, a wrong rating, missing data, or a broken screen
+body:
+  - type: markdown
+    attributes:
+      value: "**Emergency? Call 911.** This page is not monitored for emergencies. Please don't post home addresses."
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong?, description: Include the city or corner, the time, and a screenshot if you can. }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to a source that shows the right information (optional) }
+  - type: input
+    id: device
+    attributes: { label: Phone or browser (optional) }

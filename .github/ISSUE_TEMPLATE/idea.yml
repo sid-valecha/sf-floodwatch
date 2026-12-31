@@ -1,0 +1,10 @@
+name: Idea, data source or new city
+description: Suggest a feature, a public data feed, or a city to cover
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would help, and who would it help? }
+    validations: { required: true }
+  - type: input
+    id: feed
+    attributes: { label: Link to the public data feed, if there is one }

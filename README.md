@@ -50,6 +50,10 @@ Data: DataSF (SFPUC 100-yr storm flood risk zone, FEMA flood hazards, Analysis N
 
 See **[CHANGELOG.md](CHANGELOG.md)**. Every shipped improvement is logged there with a date and time.
 
+## Contributing
+
+Issues and pull requests are welcome: see **[CONTRIBUTING.md](CONTRIBUTING.md)**. You don't need any API keys to run it. Please report security problems [privately](SECURITY.md).
+
 ## Run locally
 
 ```bash

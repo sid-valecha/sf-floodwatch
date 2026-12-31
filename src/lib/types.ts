@@ -30,6 +30,8 @@ export interface Report {
   isFirsthand: boolean;
   /** An evacuation order confirmed by hand (never set from a post): shown at the top of the map for 12 h. */
   evacuation?: boolean;
+  /** A road closure checked by hand and still in effect: stays on the map whatever the time filter, until its entry is removed. */
+  closed?: boolean;
   /** The post looks back at earlier flooding, so its age is not the age of the flooding. */
   recap?: boolean;
   imageUrl?: string;

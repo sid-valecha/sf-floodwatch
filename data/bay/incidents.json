@@ -609,6 +609,7 @@
  },
  {
   "id": "caltrans-hwy92-wb-san-mateo",
+  "closed": true,
   "source": "news",
   "url": "https://roads.dot.ca.gov/?roadnumber=92",
   "createdAt": "2026-12-30T18:27:00-08:00",
@@ -628,6 +629,7 @@
  },
  {
   "id": "caltrans-hwy121-schellville",
+  "closed": true,
   "source": "news",
   "url": "https://roads.dot.ca.gov/?roadnumber=121",
   "createdAt": "2026-12-30T18:27:00-08:00",
@@ -647,6 +649,7 @@
  },
  {
   "id": "los-gatos-pollard-rd-closed",
+  "closed": true,
   "source": "news",
   "url": "https://www.losgatosca.gov/CivicAlerts.aspx?AID=3069",
   "createdAt": "2026-12-30T12:00:00-08:00",

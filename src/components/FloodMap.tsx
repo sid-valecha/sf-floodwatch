@@ -88,6 +88,8 @@ interface Props {
   /** Every pin under the tap: one opens its card, several open a list. */
   onSelectPins: (pins: PinRef[]) => void;
   onSelectNeighborhood: (name: string, lngLat: [number, number]) => void;
+  /** The phone's position after "Near me", or why there is none. */
+  onLocate: (at: [number, number] | "blocked" | "outside") => void;
   selectedNhood?: string | null;
   flyTo?: { lng: number; lat: number; zoom?: number; padBottom?: number; key: number } | null;
 }
@@ -104,8 +106,8 @@ function reportsToGeoJSON(reports: Report[]): GeoJSON.FeatureCollection {
         id: r.id,
         source: r.source,
         severity: r.severity,
-        opacity: freshnessOpacity(r.createdAt, now),
-        icon: `pin-${r.source}${r.approximate ? "-approx" : ""}`,
+        opacity: r.closed || r.evacuation ? 1 : freshnessOpacity(r.createdAt, now), // still in effect
+        icon: r.closed ? "pin-road" : `pin-${r.source}${r.approximate ? "-approx" : ""}`,
         at: Date.parse(r.createdAt),
       },
     })),
@@ -140,10 +142,11 @@ export default function FloodMap(props: Props) {
     mapRef.current = map;
     // Phones pinch to zoom; buttons only where there is a mouse.
     if (window.matchMedia("(pointer: fine)").matches) map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
-    map.addControl(
-      new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true } }),
-      "bottom-right",
-    );
+    const locate = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true, timeout: 15_000 }, fitBoundsOptions: { maxZoom: 13 } });
+    locate.on("geolocate", (e) => latest.current.onLocate([e.coords.longitude, e.coords.latitude]));
+    locate.on("outofmaxbounds", () => latest.current.onLocate("outside"));
+    locate.on("error", () => latest.current.onLocate("blocked"));
+    map.addControl(locate, "bottom-right");
 
     // The credit starts expanded and would cover the disclaimer on a phone: start it as the (i) button.
     map.once("load", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));

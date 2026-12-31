@@ -8,6 +8,7 @@ import type { CityConfig } from "@/lib/cities";
 import { PLACE_REGIONS, getRegion, type RegionId } from "@/lib/cities/regions";
 import { gaugeRank, type RiverGauge } from "@/lib/conditions/gauges";
 import { freshnessOpacity } from "@/lib/freshness";
+import { pinSvg, type PinKind } from "@/lib/pins";
 import type { Report } from "@/lib/types";
 import type { RoadIncident } from "@/lib/conditions/types";
 
@@ -24,7 +25,7 @@ const LAYER_IDS: Record<LayerKey, string[]> = {
   alerts: ["alerts-fill", "alerts-line"],
   drains: ["drains-dot"],
   sandbags: ["sandbags-dot"],
-  chp: ["chp-ring", "chp-dot"],
+  chp: ["chp-dot"],
   gauges: ["gauges-dot"],
 };
 
@@ -45,6 +46,34 @@ function esc(s: unknown): string {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
+/** Pins that can be tapped, by map layer. */
+const PIN_LAYERS = { "reports-dot": "report", "chp-dot": "road", "gauges-dot": "gauge", "sandbags-dot": "sandbag" } as const;
+export type PinRef = { kind: (typeof PIN_LAYERS)[keyof typeof PIN_LAYERS]; id: string };
+const TAP_PX = 14; // a fingertip covers several pins
+
+/** River pins get darker with the flood category (index = gaugeRank). */
+const RIVER_COLORS = ["#fde68a", "#fde68a", "#f59e0b", "#ea580c", "#c2410c"];
+const PIN_IMAGES: { id: string; kind: PinKind; approximate?: boolean; color?: string }[] = [
+  ...(["x", "news", "311"] as const).flatMap((kind) => [{ id: kind, kind }, { id: `${kind}-approx`, kind, approximate: true }]),
+  { id: "road", kind: "road" },
+  { id: "sandbag", kind: "sandbag" },
+  ...RIVER_COLORS.map((color, rank) => ({ id: `river-${rank}`, kind: "river" as const, color })),
+];
+const PIN_SIZE = ["interpolate", ["linear"], ["zoom"], 8, 0.75, 12, 1] as unknown as maplibregl.ExpressionSpecification;
+
+/** Draws the shared pin symbols (lib/pins.ts) into the map, sharp on phone screens. */
+async function addPinImages(map: MLMap) {
+  const scale = 3;
+  await Promise.all(
+    PIN_IMAGES.map(async ({ id, kind, ...opts }) => {
+      const img = new Image(24 * scale, 24 * scale);
+      img.src = `data:image/svg+xml;utf8,${encodeURIComponent(pinSvg(kind, { ...opts, size: 24 * scale }))}`;
+      await img.decode();
+      map.addImage(`pin-${id}`, img, { pixelRatio: scale });
+    }),
+  );
+}
+
 interface Props {
   city: CityConfig;
   visibility: LayerVisibility;
@@ -53,13 +82,11 @@ interface Props {
   alertsGeoJSON: GeoJSON.FeatureCollection | null;
   sandbagSites: { id: string; lng: number; lat: number }[];
   roadIncidents: RoadIncident[];
-  onSelectChp: (id: string) => void;
   gauges: RiverGauge[];
-  onSelectGauge: (id: string) => void;
   /** Region the map frames; `key` changes when the tab is tapped again. */
   frame: { region: RegionId; key: number };
-  onSelectSandbag: (id: string) => void;
-  onSelectReport: (r: Report) => void;
+  /** Every pin under the tap: one opens its card, several open a list. */
+  onSelectPins: (pins: PinRef[]) => void;
   onSelectNeighborhood: (name: string, lngLat: [number, number]) => void;
   selectedNhood?: string | null;
   flyTo?: { lng: number; lat: number; zoom?: number; padBottom?: number; key: number } | null;
@@ -78,7 +105,8 @@ function reportsToGeoJSON(reports: Report[]): GeoJSON.FeatureCollection {
         source: r.source,
         severity: r.severity,
         opacity: freshnessOpacity(r.createdAt, now),
-        approximate: r.approximate,
+        icon: `pin-${r.source}${r.approximate ? "-approx" : ""}`,
+        at: Date.parse(r.createdAt),
       },
     })),
   };
@@ -120,7 +148,9 @@ export default function FloodMap(props: Props) {
     // The credit starts expanded and would cover the disclaimer on a phone: start it as the (i) button.
     map.once("load", () => container.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
 
-    map.on("load", () => {
+    map.on("load", async () => {
+      await addPinImages(map);
+      if (mapRef.current !== map) return; // unmounted meanwhile
       // Insert data layers under the basemap labels so street names stay readable.
       const firstSymbol = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
 
@@ -273,84 +303,40 @@ export default function FloodMap(props: Props) {
       });
       map.addLayer({
         id: "reports-dot",
-        type: "circle",
+        type: "symbol",
         source: "reports",
-        paint: {
-          "circle-radius": ["match", ["get", "severity"], "high", 8, "med", 7, 6],
-          "circle-color": ["match", ["get", "source"], "news", COLORS.news, "311", COLORS.call311, COLORS.observed],
-          "circle-opacity": ["get", "opacity"],
-          "circle-stroke-color": "#fff",
-          "circle-stroke-width": ["case", ["get", "approximate"], 0.5, 1.5],
-          "circle-stroke-opacity": ["get", "opacity"],
-        },
+        layout: { "icon-image": ["get", "icon"], "icon-size": PIN_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["get", "at"] },
+        paint: { "icon-opacity": ["get", "opacity"] },
       });
 
-      // OFFICIAL: sandbag pickup sites (amber, dark stroke). Under report pins.
+      // OFFICIAL: sandbag pickup sites Under report pins.
       map.addSource("sandbags", { type: "geojson", data: sandbagsToGeoJSON(latest.current.sandbagSites) });
-      map.addLayer(
-        {
-          id: "sandbags-dot",
-          type: "circle",
-          minzoom: 9.5,
-          source: "sandbags",
-          paint: {
-            "circle-radius": 8,
-            "circle-color": COLORS.official,
-            "circle-stroke-color": "#0f172a",
-            "circle-stroke-width": 2.5,
-          },
-        },
-        "reports-halo",
-      );
+      map.addLayer({
+        id: "sandbags-dot",
+        type: "symbol",
+        minzoom: 9.5,
+        source: "sandbags",
+        layout: { "icon-image": "pin-sandbag", "icon-size": PIN_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true },
+      }, "reports-halo");
 
-      // OFFICIAL: CHP roadway flooding (amber ring + dot, distinct from solid sandbag pins). Under report pins.
+      // OFFICIAL: CHP roadway flooding. Under report pins.
       map.addSource("chp", { type: "geojson", data: chpToGeoJSON(latest.current.roadIncidents) });
-      map.addLayer(
-        {
-          id: "chp-ring",
-          type: "circle",
-          source: "chp",
-          paint: {
-            "circle-radius": 11,
-            "circle-color": COLORS.official,
-            "circle-opacity": ["*", 0.18, ["get", "opacity"]],
-            "circle-stroke-color": COLORS.official,
-            "circle-stroke-width": 2.5,
-            "circle-stroke-opacity": ["get", "opacity"],
-          },
-        },
-        "reports-halo",
-      );
-      map.addLayer(
-        {
-          id: "chp-dot",
-          type: "circle",
-          source: "chp",
-          paint: {
-            "circle-radius": 3.5,
-            "circle-color": COLORS.official,
-            "circle-opacity": ["get", "opacity"],
-          },
-        },
-        "reports-halo",
-      );
+      map.addLayer({
+        id: "chp-dot",
+        type: "symbol",
+        source: "chp",
+        layout: { "icon-image": "pin-road", "icon-size": PIN_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true },
+        paint: { "icon-opacity": ["get", "opacity"] },
+      }, "reports-halo");
 
-      // OFFICIAL: river gauges near or above flood stage. Bigger and darker = higher category.
+      // OFFICIAL: river gauges near or above flood stage. Darker = higher category.
       map.addSource("gauges", { type: "geojson", data: gaugesToGeoJSON(latest.current.gauges) });
-      map.addLayer(
-        {
-          id: "gauges-dot",
-          type: "circle",
-          source: "gauges",
-          paint: {
-            "circle-radius": ["match", ["get", "rank"], 4, 11, 3, 9.5, 2, 8, 6],
-            "circle-color": ["match", ["get", "rank"], 4, "#c2410c", 3, "#ea580c", 2, "#f59e0b", "#fde68a"],
-            "circle-stroke-color": "#e0f2fe",
-            "circle-stroke-width": 2,
-          },
-        },
-        "reports-halo",
-      );
+      map.addLayer({
+        id: "gauges-dot",
+        type: "symbol",
+        source: "gauges",
+        layout: { "icon-image": ["concat", "pin-river-", ["to-string", ["get", "rank"]]], "icon-size": PIN_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true },
+      }, "reports-halo");
 
       loaded.current = true;
       applyAll(map, latest.current);
@@ -391,26 +377,21 @@ export default function FloodMap(props: Props) {
       if (city.layers.drains) map.on("moveend", onDrainMove);
     });
 
-    // Report pins win over neighborhoods; neighborhoods open the risk card.
+    // Pins win over neighborhoods; neighborhoods open the risk card.
     map.on("click", (e) => {
       const hits = map.queryRenderedFeatures(
         [
-          [e.point.x - 10, e.point.y - 10],
-          [e.point.x + 10, e.point.y + 10],
+          [e.point.x - TAP_PX, e.point.y - TAP_PX],
+          [e.point.x + TAP_PX, e.point.y + TAP_PX],
         ],
-        { layers: ["reports-dot", "chp-ring", "chp-dot", "gauges-dot", "sandbags-dot", "hotspots-dot"].filter((id) => map.getLayer(id)) },
+        { layers: [...Object.keys(PIN_LAYERS), "hotspots-dot"].filter((id) => map.getLayer(id)) },
       );
-      const rep = hits.find((h) => h.layer.id === "reports-dot");
-      if (rep) {
-        const r = latest.current.reports.find((x) => x.id === rep.properties.id);
-        if (r) return latest.current.onSelectReport(r);
+      const pins = new Map<string, PinRef>();
+      for (const h of hits) {
+        const kind = PIN_LAYERS[h.layer.id as keyof typeof PIN_LAYERS];
+        if (kind) pins.set(`${kind}-${h.properties.id}`, { kind, id: String(h.properties.id) });
       }
-      const chp = hits.find((h) => h.layer.id === "chp-ring" || h.layer.id === "chp-dot");
-      if (chp) return latest.current.onSelectChp(String(chp.properties.id));
-      const ga = hits.find((h) => h.layer.id === "gauges-dot");
-      if (ga) return latest.current.onSelectGauge(String(ga.properties.id));
-      const sb = hits.find((h) => h.layer.id === "sandbags-dot");
-      if (sb) return latest.current.onSelectSandbag(String(sb.properties.id));
+      if (pins.size) return latest.current.onSelectPins([...pins.values()]);
       const hs = hits.find((h) => h.layer.id === "hotspots-dot");
       if (hs) {
         new maplibregl.Popup({ closeButton: false, className: "fw-popup" })
@@ -428,12 +409,10 @@ export default function FloodMap(props: Props) {
       const nh = map.queryRenderedFeatures(e.point, { layers: ["nhoods-fill"] })[0];
       if (nh) latest.current.onSelectNeighborhood(nh.properties.nhood, [e.lngLat.lng, e.lngLat.lat]);
     });
-    map.on("mousemove", "reports-dot", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "reports-dot", () => (map.getCanvas().style.cursor = ""));
-    map.on("mousemove", "chp-ring", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "chp-ring", () => (map.getCanvas().style.cursor = ""));
-    map.on("mousemove", "sandbags-dot", () => (map.getCanvas().style.cursor = "pointer"));
-    map.on("mouseleave", "sandbags-dot", () => (map.getCanvas().style.cursor = ""));
+    for (const id of Object.keys(PIN_LAYERS)) {
+      map.on("mousemove", id, () => (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", id, () => (map.getCanvas().style.cursor = ""));
+    }
 
     return () => {
       loaded.current = false;

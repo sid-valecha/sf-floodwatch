@@ -1,5 +1,7 @@
 "use client";
 
+import { PinIcon } from "./PinIcon";
+import type { PinKind } from "@/lib/pins";
 import type { CityConfig } from "@/lib/cities";
 import type { SandbagView } from "@/lib/resources";
 import type { RoadIncident } from "@/lib/conditions/types";
@@ -56,12 +58,22 @@ export function Head({ title, onClose }: { title: string; onClose: () => void })
   );
 }
 
+/** First line of a card: the pin's own symbol, who says so, and what it is. */
+export function Kind({ pin, children }: { pin: PinKind; children: React.ReactNode }) {
+  return (
+    <p className={`mt-1 flex items-center gap-1.5 text-xs font-semibold ${pin === "x" || pin === "news" || pin === "311" ? "text-rose-200" : "text-amber-200"}`}>
+      <PinIcon kind={pin} size={20} />
+      {children}
+    </p>
+  );
+}
+
 export function SandbagSheet({ city, site, onClose }: { city: CityConfig; site: SandbagView; onClose: () => void }) {
   return (
     <div className={shell}>
       <div className={card}>
         <Head title={site.name} onClose={onClose} />
-        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · sandbag pickup</p>
+        <Kind pin="sandbag">Official · Sandbag pickup</Kind>
         <p className={`mt-2 text-sm font-semibold ${site.status.open ? "text-emerald-300" : "text-slate-100"}`}>
           {site.status.label}
         </p>
@@ -93,8 +105,8 @@ export function ChpSheet({ incident, now, onClose }: { incident: RoadIncident; n
   return (
     <div className={shell}>
       <div className={card}>
-        <Head title="CHP: Roadway flooding" onClose={onClose} />
-        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · CHP incident feed</p>
+        <Head title="Road flooding" onClose={onClose} />
+        <Kind pin="road">Official · Highway Patrol (CHP)</Kind>
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-slate-400">
           <dt>Where</dt>
           <dd className="text-slate-200">{incident.location}</dd>
@@ -437,14 +449,14 @@ export function HelpSheet({
       <div className={card}>
         <Head title="Help" onClose={onClose} />
 
-        <p className="mb-1 mt-3 text-[10px] uppercase tracking-wide text-slate-400">What the colors mean</p>
+        <p className="mb-1 mt-3 text-[10px] uppercase tracking-wide text-slate-400">What the pins and colors mean</p>
         <ul className="space-y-1.5 text-sm">
           <li className="flex gap-2">
             <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" />
             <span>
               <b>Observed</b>{" "}
               <span className="text-slate-300">
-                · reports from X and news. Fades as it ages.
+                · posts on X, news reports and SF 311 calls. Pins fade as they age. A dashed edge means the spot is approximate.
               </span>
             </span>
           </li>

@@ -5,12 +5,22 @@ import type { RiverGauge } from "@/lib/conditions/gauges";
 import type { RoadIncident } from "@/lib/conditions/types";
 import { ageMs, formatAge, freshnessOpacity } from "@/lib/freshness";
 import type { Report } from "@/lib/types";
+import { PINS, type PinKind } from "@/lib/pins";
 import { gaugeStatus } from "./GaugeSheet";
+import { PinIcon } from "./PinIcon";
 
 export type FeedItem =
   | { kind: "report"; at: string; r: Report }
   | { kind: "road"; at: string; i: RoadIncident }
   | { kind: "gauge"; at: string; g: RiverGauge };
+
+function PinSlot({ kind }: { kind: PinKind }) {
+  return (
+    <span className="flex h-12 w-12 shrink-0 items-center justify-center">
+      <PinIcon kind={kind} size={28} />
+    </span>
+  );
+}
 
 function Thumb({ r }: { r: Report }) {
   const [bad, setBad] = useState(false);
@@ -18,23 +28,40 @@ function Thumb({ r }: { r: Report }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={r.imageUrl} alt="" referrerPolicy="no-referrer" onError={() => setBad(true)} className="h-12 w-12 shrink-0 rounded-md object-cover" />
   ) : (
-    <span className={`h-12 w-1 shrink-0 rounded ${r.source === "news" ? "bg-fuchsia-400" : r.source === "311" ? "bg-rose-300" : "bg-rose-500"}`} />
+    <PinSlot kind={r.source} />
   );
 }
 
-const CHIP = {
-  x: "bg-rose-500/25 text-rose-200",
-  news: "bg-fuchsia-500/25 text-fuchsia-200",
-  "311": "bg-rose-300/20 text-rose-100",
-  official: "bg-amber-400/20 text-amber-200",
-} as const;
-
 function row(it: FeedItem, now: number) {
   if (it.kind === "report")
-    return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${it.r.recap ? "earlier flooding, posted " : ""}${formatAge(it.at, now)}`, chip: it.r.source === "x" ? "X" : it.r.source, tone: it.r.source };
+    return { id: it.r.id, title: it.r.summary, sub: `${it.r.neighborhood} · ${it.r.recap ? "earlier flooding, posted " : ""}${formatAge(it.at, now)}`, pin: it.r.source as PinKind };
   if (it.kind === "road")
-    return { id: it.i.id, title: `Road flooding: ${it.i.location}`, sub: `${it.i.neighborhood ?? `CHP ${it.i.area} area`} · ${formatAge(it.at, now)}`, chip: "CHP", tone: "official" as const };
-  return { id: it.g.id, title: it.g.name, sub: `${gaugeStatus(it.g)} · ${it.g.stageFt.toFixed(1)} ft · ${formatAge(it.at, now)}`, chip: "river", tone: "official" as const };
+    return { id: it.i.id, title: `Road flooding: ${it.i.location}`, sub: `${it.i.neighborhood ?? `CHP ${it.i.area} area`} · ${formatAge(it.at, now)}`, pin: "road" as PinKind };
+  return { id: it.g.id, title: it.g.name, sub: `${gaugeStatus(it.g)} · ${it.g.stageFt.toFixed(1)} ft · ${formatAge(it.at, now)}`, pin: "river" as PinKind };
+}
+
+export const feedKey = (it: FeedItem) => (it.kind === "report" ? `report-${it.r.id}` : it.kind === "road" ? `road-${it.i.id}` : `gauge-${it.g.id}`);
+
+/** One update: photo or pin symbol, what happened, and what kind of source it is. */
+export function FeedRow({ item: it, now, onSelect }: { item: FeedItem; now: number; onSelect: (it: FeedItem) => void }) {
+  const x = row(it, now);
+  return (
+    <button
+      onClick={() => onSelect(it)}
+      style={{ opacity: it.kind === "gauge" ? 1 : Math.max(0.8, freshnessOpacity(it.at, now)) }}
+      className="flex min-h-14 w-full items-center gap-2 rounded-lg p-1.5 text-left hover:bg-white/5"
+    >
+      {it.kind === "report" ? <Thumb r={it.r} /> : <PinSlot kind={x.pin} />}
+      <span className="min-w-0 flex-1">
+        <span className="line-clamp-2 text-[13px] font-medium leading-snug">{x.title}</span>
+        <span className="flex min-w-0 items-center gap-1 text-[11px] text-slate-400">
+          {it.kind === "report" && it.r.imageUrl && <PinIcon kind={x.pin} size={12} />}
+          <span className={`shrink-0 font-semibold ${it.kind === "report" ? "text-rose-300" : "text-amber-300"}`}>{PINS[x.pin].short}</span>
+          <span className="truncate">· {x.sub}</span>
+        </span>
+      </span>
+    </button>
+  );
 }
 
 /** Everything happening in the current region, newest first, in one list. */
@@ -76,24 +103,12 @@ export function LiveFeed({
             </p>
           ) : (
             items.map((it, i) => {
-              const x = row(it, now);
               return (
-                <Fragment key={`${it.kind}-${x.id}`}>
+                <Fragment key={feedKey(it)}>
                 {i === firstOld && (
                   <p className="border-t border-white/10 px-2 pb-1 pt-3 text-[11px] font-semibold text-slate-400">Earlier: over 6 hours ago, may have changed</p>
                 )}
-                <button
-                  onClick={() => onSelect(it)}
-                  style={{ opacity: it.kind === "gauge" ? 1 : Math.max(0.6, freshnessOpacity(it.at, now)) }}
-                  className="flex min-h-14 w-full items-center gap-2 rounded-lg p-1.5 text-left hover:bg-white/5"
-                >
-                  {it.kind === "report" ? <Thumb r={it.r} /> : <span className="h-12 w-1 shrink-0 rounded bg-amber-400" />}
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-xs font-medium leading-snug">{x.title}</span>
-                    <span className="block truncate text-[11px] text-slate-400">{x.sub}</span>
-                  </span>
-                  <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${CHIP[x.tone]}`}>{x.chip}</span>
-                </button>
+                <FeedRow item={it} now={now} onSelect={onSelect} />
                 </Fragment>
               );
             })

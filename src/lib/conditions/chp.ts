@@ -115,6 +115,7 @@ export function parseChpFlooding(
         neighborhood,
         url: CHP_INCIDENT_URL,
       };
+      if (latest && /\ball lanes (?:are )?(?:now )?open\b/i.test(latest.text)) continue; // it has reopened
       if (latest?.text) inc.latestDetail = latest.text;
       out.push(inc);
     }

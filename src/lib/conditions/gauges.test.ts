@@ -52,6 +52,7 @@ test("live: one source down never hides the other, and old data is not shown as 
     now: () => now, schedule: (fn: () => Promise<unknown>) => void later.push(fn), warn: () => {},
     fetchCalls: async () => [],
     fetchChp: async () => { if (!chpUp) throw new Error("down"); return [{ id: "a" }] as never[]; },
+    fetchClosures: async () => [],
     fetchGauges: async () => { throw new Error("down"); },
   };
   const first = await serveLive(deps);

@@ -27,7 +27,7 @@ For anything bigger than a small fix, open an issue first so we can agree on the
 |---|---|
 | `src/components/` | The screen: `MapApp` holds the state, `FloodMap` draws the map, the rest are cards and sheets |
 | `src/app/api/` | Server routes. Browsers never call paid services directly |
-| `src/lib/conditions/` | Official sources and 311: alerts, tides, CHP, river gauges |
+| `src/lib/conditions/` | Official sources and 311: alerts, tides, CHP, Caltrans, river gauges |
 | `src/lib/reports/` | Finding, reading and placing X posts |
 | `src/lib/spend/` | Spending limits for paid calls |
 | `src/lib/cities/` | One config per region or city |

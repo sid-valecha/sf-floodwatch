@@ -29,7 +29,7 @@ It combines what people are reporting on X, official NWS/NOAA data, and modeled 
 | 🔴 Pink pins | **Observed** | Flood photos posted on X in the last 12 hours. Grok reads each post *and its photo* (street signs, storefronts, landmarks) to place it. Tap a pin to see the photo, the summary, how it was located, the confidence, and a link to the post. |
 | 🟣 Purple pins | **Observed (news)** | Incidents from news reports, with article links. |
 | 🌸 Light pink pins | **Observed (311)** | Street flooding that residents reported to SF 311 and the city has not closed yet. Not verified. Shown by block or corner, from the city's public Open311 feed. San Francisco only for now. |
-| 🟡 Amber | **Official** | NWS alerts (banner and dashed polygons), the hourly rain chance, the tide at the San Francisco gauge (NOAA 9414290), live rain radar, CHP roadway flooding (amber rings), and river gauges near or above flood stage (solid dots, NOAA National Water Prediction Service). |
+| 🟡 Amber | **Official** | NWS alerts (banner and dashed polygons), the hourly rain chance, the tide at the San Francisco gauge (NOAA 9414290), live rain radar, road flooding from CHP and Caltrans (amber rings), and river gauges near or above flood stage (solid dots, NOAA National Water Prediction Service). |
 | 🔵 Blue fills | **Modeled** | FEMA flood zones and known flood spots everywhere; in San Francisco also the SFPUC 100-year storm flood-risk zone and storm drains (zoom in). |
 
 - **Pins fade with age:** full color under 2h old, faded at 2–6h, hidden after 12h (24h for news). Use **Last 30m · 1h · 3h · 6h · All** to show only fresh reports.
@@ -61,7 +61,7 @@ Without keys, live X reports are off and everything else works. To turn them on,
 - **Regions:** `src/lib/cities/regions.ts` lists the tabs; `src/lib/cities/bay.ts` holds each region's local help. Data sources are in `data/bay/SOURCES.md`. A Los Angeles version is built but switched off (`src/lib/cities/la.ts`).
 - **Shared store:** in production, X reports and the daily X/Grok spending counts live in Upstash Redis (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Without it each server keeps its own, on a third of the limits.
 - **Outages:** high tide predictions are stored in `data/bay/tide-highs.json` (through June 2027; rebuild with `scripts/bay/tide-table.sh`). Alerts and live data older than 15 minutes on the page count as unavailable.
-- **Live city and road data:** `/api/live` serves CHP road flooding and river gauges for the nine counties, and SF 311 flooding calls. The 311 reader (`src/lib/conditions/open311.ts`) uses the Open311 standard but has only been fitted to San Francisco's feed.
+- **Live city and road data:** `/api/live` serves CHP road flooding, Caltrans flood closures and river gauges for the nine counties, and SF 311 flooding calls. The 311 reader (`src/lib/conditions/open311.ts`) uses the Open311 standard but has only been fitted to San Francisco's feed.
 - **Stack:** Next.js (App Router) + TypeScript + Tailwind + MapLibre GL, deployed on Vercel.
 
 ## Data and licenses
@@ -75,7 +75,7 @@ The **code** is [MIT](LICENSE). The **data files are not covered by it** and kee
 | Highway crossings (`data/bay/crossings.json`), geocoded places | © OpenStreetMap contributors | [ODbL](https://opendatacommons.org/licenses/odbl/) |
 | City and county outlines | US Census; San José and Oakland open data | See the sources file |
 
-Live data comes from NWS, NOAA, CHP, BART, SF 311 and RainViewer. The base map is by CARTO and OpenStreetMap. Details, processing steps and what we have not verified: [data/bay/SOURCES.md](data/bay/SOURCES.md) and [data/la/SOURCES.md](data/la/SOURCES.md).
+Live data comes from NWS, NOAA, CHP, Caltrans, BART, SF 311 and RainViewer. The base map is by CARTO and OpenStreetMap. Details, processing steps and what we have not verified: [data/bay/SOURCES.md](data/bay/SOURCES.md) and [data/la/SOURCES.md](data/la/SOURCES.md).
 
 ## Changelog
 

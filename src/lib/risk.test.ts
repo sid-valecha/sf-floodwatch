@@ -118,22 +118,22 @@ const chp = (id: string, ageH: number, neighborhood: string | null = "Mission") 
 
 test("fresh CHP incident inside bbox adds +1 with reason", () => {
   const r = scoreNeighborhood("Mission", base, noCond, [], NOW, [chp("a", 0.5)]);
-  const f = r.factors.find((x) => x.label === "CHP roadway flooding");
+  const f = r.factors.find((x) => x.label === "Road flooding (CHP, Caltrans)");
   assert.equal(f?.points, 1);
   assert.equal(f?.kind, "observed");
-  assert.equal(f?.detail, "CHP roadway flooding report nearby");
+  assert.equal(f?.detail, "Official road flooding report nearby");
   assert.equal(r.score, 1);
 });
 
 test("CHP contribution caps at +2", () => {
   const r = scoreNeighborhood("Mission", base, noCond, [], NOW, [chp("a", 0.1), chp("b", 0.2), chp("c", 0.3)]);
-  assert.equal(r.factors.find((x) => x.label === "CHP roadway flooding")?.points, 2);
+  assert.equal(r.factors.find((x) => x.label === "Road flooding (CHP, Caltrans)")?.points, 2);
   assert.equal(r.score, 2);
 });
 
 test("CHP incident older than 2h or outside bbox is ignored", () => {
   const r = scoreNeighborhood("Mission", base, noCond, [], NOW, [chp("old", 2.5), chp("far", 0.5, "Sunset"), chp("none", 0.5, null)]);
-  assert.equal(r.factors.some((x) => x.label === "CHP roadway flooding"), false);
+  assert.equal(r.factors.some((x) => x.label === "Road flooding (CHP, Caltrans)"), false);
   assert.equal(r.score, 0);
 });
 

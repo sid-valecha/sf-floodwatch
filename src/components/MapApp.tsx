@@ -33,7 +33,7 @@ function togglesFor(city: CityConfig): Toggle[] {
     { key: "reports", label: "Live reports", kind: "observed", show: true },
     { key: "alerts", label: "NWS alerts", kind: "official", show: true },
     { key: "sandbags", label: "Sandbag pickup", kind: "official", show: city.layers.sandbagPins },
-    { key: "chp", label: "Road flooding (CHP)", kind: "official", show: true },
+    { key: "chp", label: "Road flooding", kind: "official", show: true },
     { key: "gauges", label: "Rivers near flood stage", kind: "official", show: true },
     { key: "radar", label: "Rain radar", kind: "official", show: true },
     { key: "sfpuc", label: "Storm flood risk (SF only)", kind: "modeled", show: city.layers.sfpuc },
@@ -584,8 +584,9 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             loading={(!payload && !reportsFailed) || (!live && !liveFailed)}
             unavailable={[
               ...(reportsFailed && !payload ? ["X and news reports"] : []),
-              ...(liveFailed && !live ? ["CHP road flooding", "river gauges", "SF 311 calls"] : []),
+              ...(liveFailed && !live ? ["CHP road flooding", "Caltrans closures", "river gauges", "SF 311 calls"] : []),
               ...(live?.failed.includes("chp") ? ["CHP road flooding"] : []),
+              ...(live?.failed.includes("caltrans") ? ["Caltrans closures"] : []),
               ...(live?.failed.includes("gauges") ? ["river gauges"] : []),
               ...(live?.failed.includes("311") && (regionId === "bay" || regionId === "sf") ? ["SF 311 calls"] : []),
             ]}
@@ -637,7 +638,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           name={sheet.name}
           risk={risk}
           unavailable={riskUnavailable}
-          missing={(live?.failed ?? []).filter((f) => f !== "311" || nhoodRegion === "sf").map((f) => ({ chp: "CHP road reports", gauges: "river gauges", "311": "SF 311 calls" })[f])}
+          missing={(live?.failed ?? []).filter((f) => f !== "311" || nhoodRegion === "sf").map((f) => ({ chp: "CHP road reports", caltrans: "Caltrans closures", gauges: "river gauges", "311": "SF 311 calls" })[f])}
           reports={nhoodReports}
           reportsUnavailable={reportsFailed && !payload}
           now={now}

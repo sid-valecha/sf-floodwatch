@@ -51,9 +51,10 @@ export interface ConditionsPayload {
   roadIncidents?: RoadIncident[];
 }
 
-/** CHP roadway-flooding incident (OFFICIAL), from the public CHP CAD feed. */
+/** Road flooding (OFFICIAL): a CHP incident, or a Caltrans closure when `agency` says so. */
 export interface RoadIncident {
   id: string;
+  agency?: "caltrans";
   type: string;
   location: string;
   area: string;

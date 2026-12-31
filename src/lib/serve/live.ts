@@ -1,4 +1,4 @@
-// /api/live: road flooding (CHP), river gauges (NWPS) and 311 flooding calls for the whole Bay. Each source has its own cache.
+// /api/live: road flooding (CHP and Caltrans), river gauges (NWPS) and 311 flooding calls for the whole Bay. Each source has its own cache.
 // Cold start waits for data so nobody sees a false "nothing"; after that it is stale-while-revalidate.
 import type { RoadIncident } from "../conditions/types";
 import type { RiverGauge } from "../conditions/gauges";
@@ -18,12 +18,13 @@ export interface LivePayload {
   /** Open street-flooding calls to 311 (San Francisco only for now). */
   calls: Report[];
   /** Sources that have no usable data right now. */
-  failed: ("chp" | "gauges" | "311")[];
+  failed: ("chp" | "caltrans" | "gauges" | "311")[];
 }
 export interface LiveDeps {
   now: () => number;
   schedule: (fn: () => Promise<unknown>) => void;
   fetchChp: () => Promise<RoadIncident[]>;
+  fetchClosures: () => Promise<RoadIncident[]>;
   fetchGauges: () => Promise<RiverGauge[]>;
   fetchCalls: () => Promise<Report[]>;
   warn?: (msg: string) => void;
@@ -62,16 +63,18 @@ async function read<T>(id: string, load: () => Promise<T[]>, deps: LiveDeps): Pr
 }
 
 export async function serveLive(deps: LiveDeps): Promise<LivePayload> {
-  const [roads, gauges, calls] = await Promise.all([
+  const [chp, closures, gauges, calls] = await Promise.all([
     read("chp", deps.fetchChp, deps),
+    read("caltrans", deps.fetchClosures, deps),
     read("gauges", deps.fetchGauges, deps),
     read("311", deps.fetchCalls, deps),
   ]);
   const failed: LivePayload["failed"] = [];
-  if (!roads) failed.push("chp");
+  if (!chp) failed.push("chp");
+  if (!closures) failed.push("caltrans");
   if (!gauges) failed.push("gauges");
   if (!calls) failed.push("311");
-  return { roadIncidents: roads ?? [], gauges: gauges ?? [], calls: calls ?? [], failed };
+  return { roadIncidents: [...(closures ?? []), ...(chp ?? [])], gauges: gauges ?? [], calls: calls ?? [], failed };
 }
 
 /** Test hook. */

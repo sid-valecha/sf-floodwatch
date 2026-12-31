@@ -201,9 +201,9 @@ export function scoreNeighborhood(
   if (chpNear.length) {
     factors.push({
       kind: "observed",
-      label: "CHP roadway flooding",
+      label: "Road flooding (CHP, Caltrans)",
       points: Math.min(2, chpNear.length),
-      detail: "CHP roadway flooding report nearby",
+      detail: "Official road flooding report nearby",
     });
   }
 

@@ -4,6 +4,11 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 6:54pm: Live Caltrans flood closures
+- **Highways closed by flooding now come straight from Caltrans**, and leave the map when Caltrans reopens them. No more waiting for someone to add or remove them.
+- **US-101 in San José is closed both ways** between Story Road and Santa Clara Street / Alum Rock Avenue.
+- CHP incidents marked "all lanes open" no longer show as flooded roads.
+
 ### 6:52pm: Highway 17 open again, reposted videos no longer look new
 - **Caltrans lists no restrictions on Highway 17 as of 6:51pm**, so the closure pin is gone.
 - When someone reposts a flood video, it now joins the first post and keeps that post's time.

@@ -2,6 +2,7 @@ import { after, connection } from "next/server";
 import { getServerCity } from "@/lib/cities/server";
 import { regionAt } from "@/lib/cities/region-lookup";
 import { fetchChpFlooding, loadNeighborhoods, newestPerPlace } from "@/lib/conditions/chp";
+import { fetchClosures } from "@/lib/conditions/caltrans";
 import { fetchGauges } from "@/lib/conditions/gauges";
 import { fetch311 } from "@/lib/conditions/open311";
 import { findNeighborhood } from "@/lib/geo";
@@ -23,6 +24,13 @@ export async function GET() {
           return region ? [{ ...i, region }] : [];
         }),
       ),
+    fetchClosures: async () => {
+      const outlines = await loadNeighborhoods("bay");
+      return (await fetchClosures(Date.now(), (lng, lat) => findNeighborhood(lng, lat, outlines))).flatMap((i) => {
+        const region = regionAt(i.lng, i.lat);
+        return region ? [{ ...i, region }] : [];
+      });
+    },
     fetchGauges: () => fetchGauges(regionAt),
     fetchCalls: async () => {
       const outlines = await loadNeighborhoods("bay");

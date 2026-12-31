@@ -93,8 +93,8 @@ export function ChpSheet({ incident, now, onClose }: { incident: RoadIncident; n
   return (
     <div className={shell}>
       <div className={card}>
-        <Head title="CHP: Roadway flooding" onClose={onClose} />
-        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · CHP incident feed</p>
+        <Head title={incident.agency === "caltrans" ? `Caltrans: ${incident.type}` : "CHP: Roadway flooding"} onClose={onClose} />
+        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · {incident.agency === "caltrans" ? "Caltrans closures" : "CHP incident feed"}</p>
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-slate-400">
           <dt>Where</dt>
           <dd className="text-slate-200">{incident.location}</dd>
@@ -104,7 +104,7 @@ export function ChpSheet({ incident, now, onClose }: { incident: RoadIncident; n
               <dd className="text-slate-200">{incident.area}</dd>
             </>
           )}
-          <dt>Reported</dt>
+          <dt>{incident.agency === "caltrans" ? "Confirmed" : "Reported"}</dt>
           <dd className="text-slate-200">{formatAge(incident.createdAt, now)}</dd>
           {incident.latestDetail && (
             <>
@@ -114,7 +114,7 @@ export function ChpSheet({ incident, now, onClose }: { incident: RoadIncident; n
           )}
         </dl>
         <a href={incident.url} target="_blank" rel="noopener noreferrer" className={`mt-3 inline-block text-sm ${LINK}`}>
-          Source: CHP incident feed ↗
+          Source: {incident.agency === "caltrans" ? "Caltrans road conditions" : "CHP incident feed"} ↗
         </a>
       </div>
     </div>

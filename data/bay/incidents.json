@@ -608,25 +608,6 @@
   "approximate": true
  },
  {
-  "id": "caltrans-hwy17-closed",
-  "source": "news",
-  "url": "https://roads.dot.ca.gov/?roadnumber=17",
-  "createdAt": "2026-12-30T18:27:00-08:00",
-  "author": "Caltrans",
-  "summary": "Highway 17 closed from Highway 9 to the Santa Cruz County line due to flooding.",
-  "severity": "high",
-  "neighborhood": "Los Gatos",
-  "region": "south-bay",
-  "crossStreet": "Hwy 17, Hwy 9 to county line",
-  "locationEvidence": "text",
-  "locationDetail": "Caltrans: SR 17 closed from SR 9 to the Santa Clara/Santa Cruz county line",
-  "confidence": 0.9,
-  "isFirsthand": false,
-  "lng": -121.983448,
-  "lat": 37.1883031,
-  "approximate": true
- },
- {
   "id": "caltrans-hwy92-wb-san-mateo",
   "source": "news",
   "url": "https://roads.dot.ca.gov/?roadnumber=92",

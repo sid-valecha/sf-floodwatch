@@ -99,3 +99,14 @@ test("a post about flooding happening now is kept over a look back at it", () =>
   ]);
   assert.equal(out[0].recap, undefined);
 });
+
+test("a reposted video joins the first post and keeps its time", () => {
+  const out = mergeIncidents([
+    { report: mk("2", { imageUrl: "v", createdAt: "2026-11-18T14:00:00Z" }), incidentKey: "other-name" },
+    { report: mk("1", { imageUrl: "v", createdAt: "2026-11-18T10:00:00Z" }), incidentKey: "k" },
+    { report: mk("3", { imageUrl: "w", createdAt: "2026-11-18T13:00:00Z" }) },
+  ]);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].createdAt, "2026-11-18T10:00:00Z");
+  assert.equal(out[0].alsoReportedBy, 1);
+});

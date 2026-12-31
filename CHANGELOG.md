@@ -4,6 +4,10 @@ Newest first. Times are PT. Each entry is something that shipped to https://sf-f
 
 ## 2026-12-30
 
+### 6:52pm: Highway 17 open again, reposted videos no longer look new
+- **Caltrans lists no restrictions on Highway 17 as of 6:51pm**, so the closure pin is gone.
+- When someone reposts a flood video, it now joins the first post and keeps that post's time.
+
 ### 6:29pm: Highway 17 closure and more flooded roads
 - **Highway 17 is closed from Highway 9 to the Santa Cruz County line due to flooding**, Caltrans says as of 6:27pm. The map only said water had flowed over it.
 - Added: westbound Highway 92 from US 101 to El Camino Real in San Mateo, and Pollard Road at York Avenue in Los Gatos. Highway 121 at Highway 12 is confirmed still closed.

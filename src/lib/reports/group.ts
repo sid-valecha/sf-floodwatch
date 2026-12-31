@@ -26,13 +26,22 @@ const streetId = (s: string | null) =>
 export function mergeIncidents(items: { report: Report; incidentKey?: string | null }[]): Report[] {
   const groups = new Map<string, { report: Report }[]>();
   const byStreet = new Map<string, string>();
-  items.forEach((it, i) => {
+  // The same photo or video posted again is not new flooding: it joins the first post and keeps that post's time.
+  const firstSeen = new Map<string, string>();
+  const byImage = new Map<string, string>();
+  for (const { report: r } of items) {
+    const seen = r.imageUrl && firstSeen.get(r.imageUrl);
+    if (r.imageUrl && (!seen || Date.parse(r.createdAt) < Date.parse(seen))) firstSeen.set(r.imageUrl, r.createdAt);
+  }
+  items.map((it) => ({ ...it, report: { ...it.report, createdAt: firstSeen.get(it.report.imageUrl ?? "") ?? it.report.createdAt } })).forEach((it, i) => {
     // Agencies repeat the same closure for hours, and each batch may name it differently: same street and place = same incident.
     const street = streetId(it.report.crossStreet);
     const known = street ? byStreet.get(`${it.report.neighborhood}\u0000${street}`) : undefined;
     const k = known ?? norm(it.incidentKey);
     if (street && k) byStreet.set(`${it.report.neighborhood}\u0000${street}`, k);
-    const gk = k ? `${it.report.neighborhood}\u0000${k}` : `\u0001solo-${i}`;
+    const image = it.report.imageUrl;
+    const gk = (image && byImage.get(image)) || (k ? `${it.report.neighborhood}\u0000${k}` : `\u0001solo-${i}`);
+    if (image) byImage.set(image, gk);
     const g = groups.get(gk);
     if (g) g.push(it);
     else groups.set(gk, [it]);

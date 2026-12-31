@@ -4,7 +4,7 @@ import { useState } from "react";
 import { formatAge } from "@/lib/freshness";
 import type { Report } from "@/lib/types";
 import type { CityConfig } from "@/lib/cities";
-import { ReportFloodingButton } from "./HelpSheet";
+import { Kind, ReportFloodingButton } from "./HelpSheet";
 
 const LOCATED_BY: Record<Report["locationEvidence"], string> = {
   text: "Located from post text",
@@ -25,10 +25,8 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
           <img src={r.imageUrl} alt="" className="max-h-40 w-full rounded-t-2xl object-cover" referrerPolicy="no-referrer" onError={() => setImgBad(true)} />
         )}
         <div className="space-y-2 p-4">
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-wide">
-            <span className={isNews ? "text-fuchsia-300" : "text-rose-300"}>
-              {is311 ? "Observed · 311 call, not verified" : `Observed · ${isNews ? "news report" : "X post"} · ${r.severity} severity`}
-            </span>
+          <div className="flex items-center justify-between">
+            <Kind pin={r.source}>{is311 ? "Observed · 311 call, not verified" : `Observed · ${isNews ? "News report" : "X post"} · ${r.severity} severity`}</Kind>
             <button onClick={onClose} className="-m-2 p-2 text-slate-400" aria-label="Close">
               ✕
             </button>

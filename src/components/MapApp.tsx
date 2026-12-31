@@ -2,11 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { LayerKey, LayerVisibility } from "./FloodMap";
+import type { LayerKey, LayerVisibility, PinRef } from "./FloodMap";
 import { ReportSheet } from "./ReportSheet";
 import { ConditionsBanner } from "./ConditionsBanner";
 import { RiskCard } from "./RiskCard";
 import { GaugeSheet } from "./GaugeSheet";
+import { PileSheet } from "./PileSheet";
+import { PinIcon } from "./PinIcon";
 import { LiveFeed, type FeedItem } from "./LiveFeed";
 import { RegionBar } from "./RegionBar";
 import { ChpSheet, HelpSheet, SandbagSheet, TideSheet, TransitSheet } from "./HelpSheet";
@@ -19,6 +21,7 @@ import { useConditions, useLive, useRadarTileUrl } from "@/lib/conditions/client
 import { useTransit } from "@/lib/transit/client";
 import { gaugeRank } from "@/lib/conditions/gauges";
 import { ageMs, formatAge, maxAgeMs } from "@/lib/freshness";
+import { PINS, type PinKind } from "@/lib/pins";
 import type { Report, ReportsPayload } from "@/lib/types";
 
 const FloodMap = dynamic(() => import("./FloodMap"), {
@@ -121,6 +124,8 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   const [payload, setPayload] = useState<ReportsPayload | null>(null);
   const [reportsFailed, setReportsFailed] = useState(false);
   const [sheet, setSheet] = useState<Sheet>(null);
+  /** Pins that sat under one tap. Stays while one of them is open, so closing that card returns to the list. */
+  const [pile, setPile] = useState<FeedItem[] | null>(null);
   const [feedOpen, setFeedOpen] = useState(false);
   const [now, setNow] = useState(0);
   const [stats, setStats] = useState<Record<string, PlaceStats> | null>(null);
@@ -269,21 +274,20 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   const fly = useCallback((lng: number, lat: number, zoom: number) => {
     setFlyTo({ lng, lat, zoom, padBottom: Math.round(window.innerHeight * 0.38), key: Date.now() });
   }, []);
-  const openReport = useCallback(
-    (r: Report) => {
-      setFeedOpen(false);
-      setLayersOpen(false);
-      setSearchOpen(false);
-      setSheet({ type: "report", report: r });
-      fly(r.lng, r.lat, 15);
-    },
-    [fly],
-  );
   const closeOverlays = useCallback(() => {
+    setPile(null);
     setFeedOpen(false);
     setLayersOpen(false);
     setSearchOpen(false);
   }, []);
+  const openReport = useCallback(
+    (r: Report) => {
+      closeOverlays();
+      setSheet({ type: "report", report: r });
+      fly(r.lng, r.lat, 15);
+    },
+    [fly, closeOverlays],
+  );
   const openSandbag = useCallback(
     (id: string) => {
       closeOverlays();
@@ -320,6 +324,25 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
       fly(it.g.lng, it.g.lat, 12.5);
     }
   };
+  const openFromPile = (it: FeedItem) => {
+    openFeedItem(it);
+    setPile(pile);
+  };
+  const openPins = (pins: PinRef[]) => {
+    if (pins.length === 1 && pins[0].kind === "sandbag") return openSandbag(pins[0].id);
+    const items = feeds.bay.filter((it) => {
+      const id = it.kind === "report" ? it.r.id : it.kind === "road" ? it.i.id : it.g.id;
+      return pins.some((p) => p.kind === it.kind && p.id === id);
+    });
+    if (!items.length) {
+      const bag = pins.find((p) => p.kind === "sandbag");
+      return bag ? openSandbag(bag.id) : undefined;
+    }
+    if (items.length === 1) return openFeedItem(items[0]);
+    closeOverlays();
+    setSheet(null);
+    setPile(items);
+  };
   const chooseRegion = (id: RegionId) => {
     const path = getRegion(id).path;
     if (window.location.pathname !== path) window.history.pushState(null, "", path);
@@ -348,15 +371,13 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   }, [closeOverlays]);
   const openNhood = useCallback(
     (name: string, opts?: { fly?: boolean }) => {
-      setFeedOpen(false);
-      setLayersOpen(false);
-      setSearchOpen(false);
+      closeOverlays();
       setSheet({ type: "nhood", name });
       setNow(Date.now());
       const c = stats?.[name]?.centroid;
       if (opts?.fly && c) fly(c[0], c[1], 13.5);
     },
-    [fly, stats],
+    [fly, stats, closeOverlays],
   );
   const finishSearch = (name: string) => {
     // Searching from one region's tab for a place in another: move the tab, list and link along with the map.
@@ -417,18 +438,15 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
         city={MAP}
         frame={frame}
         gauges={gauges}
-        onSelectGauge={openGauge}
         visibility={visibility}
         reports={reports}
         radarTileUrl={radarTileUrl}
         alertsGeoJSON={bayConditions?.alertsGeoJSON ?? null}
         selectedNhood={nhoodName}
         roadIncidents={roadIncidents}
-        onSelectChp={openChp}
         sandbagSites={sandbagPins}
-        onSelectSandbag={openSandbag}
         flyTo={flyTo}
-        onSelectReport={openReport}
+        onSelectPins={openPins}
         onSelectNeighborhood={(n) => openNhood(n)}
       />
 
@@ -575,7 +593,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
       </header>
 
       {/* Legend + disclaimer */}
-      <footer className={`pointer-events-none absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)] left-3 right-14 min-w-0 ${sheet ? "hidden" : ""}`}>
+      <footer className={`pointer-events-none absolute bottom-[calc(3.5rem+env(safe-area-inset-bottom)+0.5rem)] left-3 right-[4.75rem] min-w-0 ${sheet || pile ? "hidden" : ""}`}>
         {now > 0 && (
           <LiveFeed
             regionName={region.name}
@@ -596,10 +614,25 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             onSelect={openFeedItem}
           />
         )}
-        <div className="pointer-events-auto mb-1 inline-flex max-w-full flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-950/75 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
-          <Legend dot="bg-rose-500" label="Observed" sub="X / news / 311" />
-          <Legend dot="bg-amber-400" label="Official" sub="NWS / NOAA" />
-          <Legend dot="bg-sky-400" label="Modeled" sub="risk zones" />
+        <div className="pointer-events-auto mb-1 inline-block max-w-full space-y-1 rounded-lg bg-slate-950/80 px-2.5 py-1.5 text-[11px] ring-1 ring-white/10 backdrop-blur">
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="w-14 font-semibold text-rose-300">Observed</span>
+            <Key pin="x" />
+            <Key pin="news" />
+            <Key pin="311" />
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="w-14 font-semibold text-amber-300">Official</span>
+            <Key pin="road" />
+            <Key pin="river" />
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="w-14 font-semibold text-sky-300">Modeled</span>
+            <span className="inline-flex items-center gap-1">
+              <span aria-hidden className="h-3 w-4 rounded-sm bg-blue-600/60 ring-1 ring-blue-400" />
+              Flood-risk zone
+            </span>
+          </p>
         </div>
         <p className="text-[10px] leading-tight text-slate-300 [text-shadow:0_1px_2px_#000]">
           {city.disclaimer}
@@ -608,6 +641,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
 
       <RegionBar current={regionId} counts={counts} onSelect={chooseRegion} />
 
+      {pile && !sheet && <PileSheet items={pile} now={now} onSelect={openFromPile} onClose={() => setPile(null)} />}
       {sheet?.type === "report" && <ReportSheet city={getCity(regionOfReport(sheet.report) ?? regionId)} report={sheet.report} onClose={() => setSheet(null)} />}
       {sheet?.type === "chp" &&
         (() => {
@@ -650,12 +684,11 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
   );
 }
 
-function Legend({ dot, label, sub }: { dot: string; label: string; sub: string }) {
+function Key({ pin }: { pin: PinKind }) {
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className={`h-2 w-2 rounded-full ${dot}`} />
-      <span className="font-medium">{label}</span>
-      <span className="hidden text-slate-400 sm:inline">{sub}</span>
+    <span className="inline-flex items-center gap-1">
+      <PinIcon kind={pin} size={16} />
+      {PINS[pin].short}
     </span>
   );
 }

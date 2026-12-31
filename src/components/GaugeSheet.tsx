@@ -2,7 +2,7 @@
 
 import type { GaugeCategory, RiverGauge } from "@/lib/conditions/gauges";
 import { formatAge } from "@/lib/freshness";
-import { Head, LINK, card, shell } from "./HelpSheet";
+import { Head, Kind, LINK, card, shell } from "./HelpSheet";
 
 export const GAUGE_LABEL: Record<GaugeCategory, string> = {
   action: "Near flood stage",
@@ -20,7 +20,7 @@ export function GaugeSheet({ gauge: g, now, onClose }: { gauge: RiverGauge; now:
     <div className={shell}>
       <div className={card}>
         <Head title={g.name} onClose={onClose} />
-        <p className="mt-1 text-[11px] uppercase tracking-wide text-amber-300">Official · NOAA / NWS river gauge</p>
+        <Kind pin="river">Official · River gauge (NOAA / NWS)</Kind>
         <p className="mt-2 text-sm font-semibold text-amber-200">{gaugeStatus(g)}</p>
         <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-slate-400">
           <dt>Water level</dt>

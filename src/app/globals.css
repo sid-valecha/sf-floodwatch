@@ -40,3 +40,29 @@ body {
 .maplibregl-ctrl-bottom-left {
   bottom: calc(3.5rem + env(safe-area-inset-bottom)) !important;
 }
+/* The locate button says what it does. */
+.maplibregl-ctrl-group:has(.maplibregl-ctrl-geolocate) {
+  background: rgb(2 6 23 / 0.9);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+  border-radius: 12px;
+}
+.maplibregl-ctrl-group button.maplibregl-ctrl-geolocate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 52px;
+  color: #e2e8f0;
+  font: 600 11px var(--font-sans, sans-serif);
+}
+.maplibregl-ctrl-group button.maplibregl-ctrl-geolocate .maplibregl-ctrl-icon {
+  width: 26px;
+  height: 26px;
+  background-size: 26px;
+  filter: invert(1);
+}
+.maplibregl-ctrl-group button.maplibregl-ctrl-geolocate::after {
+  content: "Near me";
+  white-space: nowrap;
+}

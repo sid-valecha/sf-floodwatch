@@ -2,6 +2,13 @@
 
 Newest first. Times are PT. Each entry is something that shipped to https://sf-floodwatch.vercel.app.
 
+## 2026-12-31
+
+### 11:22pm: Live evacuation orders
+- **Evacuation orders now come straight from the state's public evacuation map.** They show while a county keeps them in effect and leave when it lifts them.
+- **Fixed: the order for Thousand Trails and Uvas Pines campgrounds near Morgan Hill dropped off the map after 12 hours** while it was still in effect.
+- Removed seven X pins that were safety tips, an old anniversary, a duplicate or in the wrong place. Two posts about earlier flooding are marked as looking back.
+
 ## 2026-12-30
 
 ### 8:53pm: Is my area okay? One tap

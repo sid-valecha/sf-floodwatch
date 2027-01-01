@@ -237,6 +237,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
     () =>
       (now > 0 ? [...(payload?.reports ?? []), ...(live?.calls ?? [])] : [])
         .filter((r) => ageMs(r.createdAt, now) < maxAgeMs(r.source))
+        .concat(now > 0 ? (live?.evacuations ?? []) : []) // in effect until the county lifts them, however old
         .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)),
     [payload, live, now],
   );
@@ -262,10 +263,10 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
     [allRoads, now, windowDef],
   );
   const gauges = useMemo(() => live?.gauges ?? [], [live]);
-  // Hand-confirmed evacuation orders, whatever the time filter says.
+  // Evacuation orders in effect, whatever the time filter says.
   const evacuations = useMemo(
-    () => allReports.filter((r) => r.evacuation && ageMs(r.createdAt, now) < maxAgeMs("x") && (regionId === "bay" || r.region === regionId)),
-    [allReports, now, regionId],
+    () => allReports.filter((r) => r.evacuation && (regionId === "bay" || r.region === regionId)),
+    [allReports, regionId],
   );
   const regionOfReport = useCallback((r: Report) => r.region ?? stats?.[r.neighborhood]?.region ?? null, [stats]);
   // Everything live, per region: evacuations, closed roads, rivers flooding now, then newest first.
@@ -483,13 +484,13 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
       nearby(items, spotOf, origin, nhoodName, miles).sort((a, b) => rank(b) - rank(a) || Date.parse(b.at) - Date.parse(a.at));
     const all: FeedItem[] = allReports.map((r) => ({ kind: "report", at: r.createdAt, r }));
     const isRoad = (it: FeedItem) => it.kind === "report" && !!it.r.closed;
-    const isEvac = (it: FeedItem) => it.kind === "report" && !!it.r.evacuation && ageMs(it.at, now) < maxAgeMs("x");
+    const isEvac = (it: FeedItem) => it.kind === "report" && !!it.r.evacuation;
     return {
       evacuations: near(all.filter(isEvac), NEAR.evacuations),
       roads: near([...all.filter(isRoad), ...allRoads.map((i): FeedItem => ({ kind: "road", at: i.createdAt, i }))], NEAR.roads),
       reports: near([...all.filter((it) => !isRoad(it) && !isEvac(it)), ...gauges.map((g): FeedItem => ({ kind: "gauge", at: g.observedAt, g }))], NEAR.reports),
     };
-  }, [nhoodName, nhoodAt, stats, allReports, allRoads, gauges, now]);
+  }, [nhoodName, nhoodAt, stats, allReports, allRoads, gauges]);
 
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#0b0f17] text-slate-100">
@@ -620,7 +621,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           >
             <span className="min-w-0 flex-1">
               Evacuation order: near {r.neighborhood}
-              <span className="block text-[11px] font-normal text-rose-100">Issued {formatAge(r.createdAt, now)}. Tap for the area and source.</span>
+              <span className="block text-[11px] font-normal text-rose-100">In effect, updated {formatAge(r.createdAt, now)}. Tap for the area and source.</span>
             </span>
             <span aria-hidden>›</span>
           </button>
@@ -679,7 +680,8 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
             loading={(!payload && !reportsFailed) || (!live && !liveFailed)}
             unavailable={[
               ...(reportsFailed && !payload ? ["X and news reports"] : []),
-              ...(liveFailed && !live ? ["CHP road flooding", "Caltrans closures", "river gauges", "SF 311 calls"] : []),
+              ...(liveFailed && !live ? ["evacuation orders", "CHP road flooding", "Caltrans closures", "river gauges", "SF 311 calls"] : []),
+              ...(live?.failed.includes("evacuations") ? ["evacuation orders"] : []),
               ...(live?.failed.includes("chp") ? ["CHP road flooding"] : []),
               ...(live?.failed.includes("caltrans") ? ["Caltrans closures"] : []),
               ...(live?.failed.includes("gauges") ? ["river gauges"] : []),
@@ -753,7 +755,7 @@ export default function MapApp({ initialRegion }: { initialRegion: RegionId }) {
           unavailable={riskUnavailable}
           key={sheet.name}
           located={!!sheet.at}
-          missing={[...(reportsFailed && !payload ? ["X and news reports"] : []), ...(live?.failed ?? []).filter((f) => f !== "311" || nhoodRegion === "sf").map((f) => ({ chp: "CHP road reports", caltrans: "Caltrans closures", gauges: "river gauges", "311": "SF 311 calls" })[f])]}
+          missing={[...(reportsFailed && !payload ? ["X and news reports"] : []), ...(live?.failed ?? []).filter((f) => f !== "311" || nhoodRegion === "sf").map((f) => ({ evacuations: "evacuation orders", chp: "CHP road reports", caltrans: "Caltrans closures", gauges: "river gauges", "311": "SF 311 calls" })[f])]}
           items={nhoodItems}
           loading={(!payload && !reportsFailed) || (!live && !liveFailed)}
           now={now}

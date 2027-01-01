@@ -26,7 +26,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
         )}
         <div className="space-y-2 p-4">
           <div className="flex items-center justify-between">
-            <Kind pin={r.closed ? "road" : r.source}>{r.closed ? "Official · Road closed" : is311 ? "Observed · 311 call, not verified" : `Observed · ${isNews ? "News report" : "X post"} · ${r.severity} severity`}</Kind>
+            <Kind pin={r.closed ? "road" : r.source}>{r.evacuation ? "Official · Evacuation order" : r.closed ? "Official · Road closed" : is311 ? "Observed · 311 call, not verified" : `Observed · ${isNews ? "News report" : "X post"} · ${r.severity} severity`}</Kind>
             <button onClick={onClose} className="-m-2 p-2 text-slate-400" aria-label="Close">
               ✕
             </button>
@@ -47,7 +47,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
             {r.neighborhood}
           </p>
           <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-400">
-            <dt>{r.closed ? "Confirmed" : is311 ? "Reported" : "Posted"}</dt>
+            <dt>{r.evacuation ? "Updated" : r.closed ? "Confirmed" : is311 ? "Reported" : "Posted"}</dt>
             <dd className="text-slate-200">{formatAge(r.createdAt)}</dd>
             <dt>Location</dt>
             <dd className="text-slate-200">
@@ -86,7 +86,7 @@ export function ReportSheet({ city, report: r, onClose }: { city: CityConfig; re
             rel="noopener noreferrer"
             className="mt-1 inline-block rounded-lg bg-white/10 px-3 py-1.5 text-sm font-medium hover:bg-white/15"
           >
-            {is311 ? "Open the 311 record ↗" : isNews ? "Open article ↗" : "Open source ↗"}{r.author ? ` ${isNews ? "· " : "@"}${r.author}` : ""}
+            {r.evacuation ? "Check your zone ↗" : is311 ? "Open the 311 record ↗" : isNews ? "Open article ↗" : "Open source ↗"}{r.author ? ` ${isNews ? "· " : "@"}${r.author}` : ""}
           </a>
           <ReportFloodingButton city={city} />
         </div>

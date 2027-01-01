@@ -17,8 +17,10 @@ export interface LivePayload {
   gauges: RiverGauge[];
   /** Open street-flooding calls to 311 (San Francisco only for now). */
   calls: Report[];
+  /** Evacuation orders in effect now. */
+  evacuations: Report[];
   /** Sources that have no usable data right now. */
-  failed: ("chp" | "caltrans" | "gauges" | "311")[];
+  failed: ("evacuations" | "chp" | "caltrans" | "gauges" | "311")[];
 }
 export interface LiveDeps {
   now: () => number;
@@ -27,6 +29,7 @@ export interface LiveDeps {
   fetchClosures: () => Promise<RoadIncident[]>;
   fetchGauges: () => Promise<RiverGauge[]>;
   fetchCalls: () => Promise<Report[]>;
+  fetchEvacuations: () => Promise<Report[]>;
   warn?: (msg: string) => void;
 }
 
@@ -63,18 +66,20 @@ async function read<T>(id: string, load: () => Promise<T[]>, deps: LiveDeps): Pr
 }
 
 export async function serveLive(deps: LiveDeps): Promise<LivePayload> {
-  const [chp, closures, gauges, calls] = await Promise.all([
+  const [chp, closures, gauges, calls, evacuations] = await Promise.all([
     read("chp", deps.fetchChp, deps),
     read("caltrans", deps.fetchClosures, deps),
     read("gauges", deps.fetchGauges, deps),
     read("311", deps.fetchCalls, deps),
+    read("evacuations", deps.fetchEvacuations, deps),
   ]);
   const failed: LivePayload["failed"] = [];
+  if (!evacuations) failed.push("evacuations");
   if (!chp) failed.push("chp");
   if (!closures) failed.push("caltrans");
   if (!gauges) failed.push("gauges");
   if (!calls) failed.push("311");
-  return { roadIncidents: [...(closures ?? []), ...(chp ?? [])], gauges: gauges ?? [], calls: calls ?? [], failed };
+  return { roadIncidents: [...(closures ?? []), ...(chp ?? [])], gauges: gauges ?? [], calls: calls ?? [], evacuations: evacuations ?? [], failed };
 }
 
 /** Test hook. */
